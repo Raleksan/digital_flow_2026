@@ -6,7 +6,7 @@ export PDK_DIR                  = $(PWD)/../PDK/
 # ============================================================
 # Design settings
 # ============================================================
-export ENV_DESIGN               = s13207
+export ENV_DESIGN               = processing_unit
 export ENV_DESIGN_DIR           = $(PWD)/data/$(ENV_DESIGN)
 export ENV_MMMC                 = $(ENV_DESIGN_DIR)/mmmc.view
 export ENV_DEFINE               =
@@ -48,7 +48,7 @@ export LEC_FILE                 = $(GENUS_OUTPUT_DIR)/rtl2final.lec.do
 # ============================================================
 export TECH_SIZE                = 130
 export ENV_NETLIST              = $(GENUS_OUTPUT_DIR)/syn_opt/$(ENV_DESIGN).v
-export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/s13207.fp
+export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/$(ENV_DESIGN).fp
 export ENV_LEF_FILES            = $(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lef/sg13g2_tech.lef $(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lef/sg13g2_stdcell.lef
 export ENV_POWER_NETS           = VDD
 export ENV_GROUND_NETS          = VSS
@@ -145,6 +145,10 @@ lec: $(GENUS_RUN_DIR)
 	@echo "Script: $(LEC_FILE)"
 	cd $(GENUS_RUN_DIR) && $(LEC) $(LEC_OPTS) -Dofile $(LEC_FILE)
 
+lec_nogui: $(GENUS_RUN_DIR)
+	@echo "=== Starting LEC (no GUI) ==="
+	cd $(GENUS_RUN_DIR) && $(LEC) -NOgui $(LEC_OPTS) -Dofile $(LEC_FILE)
+
 # ----------------------------------------
 # Interactive Innovus Floorplan
 # ----------------------------------------
@@ -218,6 +222,24 @@ innovus.debug: $(INNOVUS_DEBUG_RUN_DIR)
 	cd $(INNOVUS_DEBUG_RUN_DIR) && $(ENV_INNOVUS_DEBUG) $(INNOVUS_DEBUG_OPTS) \
 		-files $(INNOVUS_DEBUG_SCRIPT)
 
+innovus.fp5: | $(INNOVUS_FP_RUN_DIR)
+	@test -r "$(ENV_NETLIST)" || { \
+		echo "Netlist is missing or unreadable: $(ENV_NETLIST)" >&2; \
+		echo "Run make genus.syn from lab4 first." >&2; \
+		exit 1; \
+	}
+	@cd "$(INNOVUS_FP_RUN_DIR)" && \
+		for level in 4 5; do \
+			log="$(INNOVUS_FP_LOG_DIR)/innovus.fp$$level.log"; \
+			echo "=== Innovus floorplan $$level ==="; \
+			if ! LAB3_FP_LEVEL=$$level $(ENV_INNOVUS_FP) -no_gui $(INNOVUS_FP_OPTS) \
+				-files "$(FLOW_DIR)/flow.innovus.lab3.tcl" > "$$log" 2>&1; then \
+				cat "$$log"; \
+				exit 1; \
+			fi; \
+			echo "Log saved to: $$log"; \
+		done
+
 # ----------------------------------------
 # Clean
 # ----------------------------------------
@@ -230,4 +252,4 @@ clean:
 	       $(INNOVUS_DEBUG_LOG_DIR) $(INNOVUS_DEBUG_REPORT_DIR) $(INNOVUS_DEBUG_OUTPUT_DIR) $(INNOVUS_DEBUG_RUN_DIR) \
 	       *.session *.cmd *.history *.wlf *.vcd
 
-.PHONY: all genus genus.syn lec innovus.fp.gui innovus innovus.impl innovus.debug clean
+.PHONY: all genus genus.syn lec innovus.fp.gui innovus innovus.impl innovus.debug clean lec_nogui innovus.fp5

@@ -4,10 +4,25 @@
 #  | || | | | | |_ 
 # |___|_| |_|_|\__|
 
+file mkdir ./db ./reports ./out
+
 source $::env(FLOW_DIR)/steps.innovus.tcl
 
+user_init_design
+user_read_floorplan
+global_net
 
-gui_show
-gui_fit
+user_preplace
+user_place
+user_clock_tree_synthesis
+user_route
+user_extract_rc
+user_sta
 
-
+user_write_lef TopMetal2
+user_write_gds
+user_write_def
+user_write_spef
+user_write_netlist
+user_write_sdf view_worst
+user_write_lib {view_worst} {view_best}
