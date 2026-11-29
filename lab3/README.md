@@ -91,6 +91,17 @@ run/genus/outputs/syn_opt/blockA.v
 
 Проверьте также пути к LEF-файлам и файлам, на которые ссылается `mmmc.view`: временным библиотекам, SDC и RC-данным.
 
+Для автоматического выполнения задания на 5 для `processing_unit` запустите
+из каталога `lab3`:
+
+```bash
+make genus.syn
+make innovus.fp5
+```
+
+Genus сохраняет итоговый netlist в `lab3/run/genus/outputs/syn_opt/processing_unit.v`.
+Innovus использует этот файл для обоих вариантов floorplan.
+
 ## 3.2. Запуск Innovus
 
 Не забудьде в терминале запустить лицензию 
