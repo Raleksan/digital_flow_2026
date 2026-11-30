@@ -148,7 +148,6 @@ proc ::lab3::build5 {} {
     require_design
     clear_level4
 
-    # Allow a full 48th row after Innovus snaps the Y dimensions.
     create_floorplan -site CoreSite -die_size \
         212.160 212.520 15.360 15.360 15.360 15.360
     lassign [geometry] die core

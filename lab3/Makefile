@@ -128,6 +128,12 @@ innovus: $(INNOVUS_FP_RUN_DIR)
 	@echo "=== Starting Interactive Innovus ==="
 	cd $(INNOVUS_FP_RUN_DIR) && $(ENV_INNOVUS_FP) $(INNOVUS_FP_OPTS)
 
+# source $::env(FLOW_DIR)/steps.innovus.tcl
+# user_init_design
+# read_floorplan processing_unit_floorplan_5.fp
+# gui_fit
+
+
 innovus.fp5: | $(INNOVUS_FP_RUN_DIR)
 	@test -r "$(ENV_NETLIST)" || { \
 		echo "Netlist is missing or unreadable: $(ENV_NETLIST)" >&2; \
