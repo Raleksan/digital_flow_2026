@@ -1,0 +1,1866 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.10-p003_1, built Thu Feb 1 13:54:57 PST 2024
+Options:	-stylus -files /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/eco_batch.tcl 
+Date:		Sun Dec 13 19:05:44 2026
+Host:		miet-cad-edu (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (32cores*32cpus*Common KVM processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[19:05:44.357307] Configured Lic search path (23.02-s003): 5280@srv-eda-01:5280@srv-eda-05:1717@srv-eda-01
+
+		invs	Innovus Implementation System	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/innovus_temp_19632_miet-cad-edu_a.ryabov_HJEQzq.
+
+The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+
+**INFO:  MMMC transition support version v31-84 
+
+#@ Processing -files option
+@innovus 1> source /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/eco_batch.tcl
+#@ Begin verbose source (pre): source /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/eco_batch.tcl
+@file 1: # one-shot batch: steps 2+3 of eco.tcl from the insert DB, path pictures via eco_finish
+@@file 2: read_db $::env(ENV_DB)
+#% Begin load design ... (date=12/13 19:06:14, mem=1485.6M)
+Set Default Input Pin Transition as 0.1 ps.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_aocv_enable_gba_combine_launch_capture' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_aocv_enable_gba_combine_launch_capture' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_aocv_enable_gba_combine_launch_capture' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_backward_compatible_latch_thru_mt_mode' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_backward_compatible_latch_thru_mt_mode' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_backward_compatible_latch_thru_mt_mode' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Set Default Input Pin Transition as 0.1 ps.
+Set Using Default Delay Limit as 1000.
+##  Process: 130           (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 130nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.4.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(extract_rc_cap_filter_mode option of the set_db) is 'relative_and_coupling' for all engines.
+	The accuracy mode for post_route extract_rc_effort_level low extraction will be set to 'standard'.
+	Default value for EffortLevel(extract_rc_effort_level option of the set_db) in post_route extraction mode is 'low'.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_aocv_enable_gba_combine_launch_capture' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_backward_compatible_latch_thru_mt_mode' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_separate_device_slew_effect_sensitivities' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_aocv_enable_gba_combine_launch_capture' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_aocv_enable_gba_combine_launch_capture' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_aocv_enable_gba_combine_launch_capture' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_backward_compatible_latch_thru_mt_mode' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_backward_compatible_latch_thru_mt_mode' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_backward_compatible_latch_thru_mt_mode' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+Loading design 'blockB' saved by 'Innovus' '23.10-p003_1' on 'Sun Dec 13 16:33:01 2026'.
+Reading typ timing library '/home/a.ryabov/work/digital_flow_2026/PDK/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib' ...
+Read 78 cells in library 'sg13g2_stdcell_typ_1p20V_25C' 
+typ
+typ
+
+Loading LEF file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/libs/lef/sg13g2_tech.lef ...
+
+Loading LEF file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/libs/lef/sg13g2_stdcell.lef ...
+Set DBUPerIGU to M1 pitch 480.
+**WARN: (IMPLF-200):	Pin 'A' in macro 'sg13g2_antennanp' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Loading view definition file from /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/viewDefinition.tcl
+% Begin Load netlist data ... (date=12/13 19:06:16, mem=1502.8M)
+*** Begin netlist parsing (mem=1604.8M) ***
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_xor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_xor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_xnor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_xnor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_tielo' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_tielo' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_tiehi' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_tiehi' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_slgcp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_slgcp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_sighold' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_sighold' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_sdfbbp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_sdfbbp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or4_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or4_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or4_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or4_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or3_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or3_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (EMS-27):	Message (IMPVL-159) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+Created 78 new cells from 1 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.v.bin'
+
+*** Memory Usage v#2 (Current mem = 1614.773M, initial mem = 799.633M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1614.8M) ***
+% End Load netlist data ... (date=12/13 19:06:16, total cpu=0:00:00.0, real=0:00:00.0, peak res=1507.2M, current mem=1507.2M)
+Set top cell to blockB.
+Hooked 78 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell blockB ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 79 modules.
+** info: there are 742 stdCell insts.
+** info: there are 0 insts with no signal pins.
+
+*** Memory Usage v#2 (Current mem = 1671.746M, initial mem = 799.633M) ***
+*info: set bottom ioPad orient R0
+Adjust TopMetal1 preferred direction offset from 1.64 to 0.
+Start create_tracks
+Generated pitch 2.52 in TopMetal1 is different from 2.28 defined in technology file in preferred direction.
+Loading preference file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/gui.pref.tcl ...
+##  Process: 130           (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 130nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.4.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(extract_rc_cap_filter_mode option of the set_db) is 'relative_and_coupling' for all engines.
+	The accuracy mode for post_route extract_rc_effort_level low extraction will be set to 'standard'.
+	Default value for EffortLevel(extract_rc_effort_level option of the set_db) in post_route extraction mode is 'low'.
+Effort level <high> specified for tdgp_reg2reg_default path_group
+Slack adjustment of -0 applied on tdgp_reg2reg_default path_group
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+Change floorplan default-technical-site to 'CoreSite'.
+*Info: initialize multi-corner CTS.
+Total number of combinational cells: 56
+Total number of sequential cells: 10
+Total number of tristate cells: 6
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 6
+List of usable buffers: sg13g2_buf_1 sg13g2_buf_16 sg13g2_buf_2 sg13g2_buf_4 sg13g2_buf_8
+Total number of usable buffers: 5
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: sg13g2_inv_1 sg13g2_inv_16 sg13g2_inv_2 sg13g2_inv_4 sg13g2_inv_8
+Total number of usable inverters: 5
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: sg13g2_dlygate4sd2_1 sg13g2_dlygate4sd1_1 sg13g2_dlygate4sd3_1
+Total number of identified usable delay cells: 3
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+Reading floorplan file - /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.fp.gz (mem = 1969.2M).
+% Begin Load floorplan data ... (date=12/13 19:06:18, mem=1851.0M)
+*info: reset 892 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 200160 199920)
+Adjust TopMetal1 preferred direction offset from 1.64 to 0.
+Start create_tracks
+Generated pitch 2.52 in TopMetal1 is different from 2.28 defined in technology file in preferred direction.
+ ... processed partition successfully.
+Reading binary special route file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.fp.spr.gz (Created by Innovus v23.10-p003_1 on Sun Dec 13 16:32:59 2026, version: 1)
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1851.8M, current mem=1851.8M)
+There are 3 nets with weight being set
+There are 3 nets with bottomPreferredRoutingLayer being set
+There are 3 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+**WARN: (IMPTR-2104):	Layer M6: Pitch=2280 is less than min width=1640 + min spacing=1640.
+**WARN: (IMPTR-2108):	For layer M6, the gaps of 78 out of 78 tracks are narrower than 3.280um (space 1.640 + width 1.640).
+Type 'man IMPTR-2108' for more detail.
+ As a result, your trialRoute congestion could be incorrect.
+Pin and blockage extraction finished
+Delete all existing relative floorplan constraints.
+% End Load floorplan data ... (date=12/13 19:06:18, total cpu=0:00:00.1, real=0:00:00.0, peak res=1852.1M, current mem=1852.1M)
+Reading congestion map file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.route.congmap.gz ...
+% Begin Load SymbolTable ... (date=12/13 19:06:18, mem=1852.2M)
+Suppress "**WARN ..." messages.
+Un-suppress "**WARN ..." messages.
+% End Load SymbolTable ... (date=12/13 19:06:18, total cpu=0:00:00.1, real=0:00:00.0, peak res=1852.6M, current mem=1852.6M)
+Loading place ...
+% Begin Load placement data ... (date=12/13 19:06:18, mem=1852.6M)
+Reading placement file - /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v23.10-p003_1 on Sun Dec 13 16:32:59 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** applyConnectGlobalNets disabled.
+*** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=1973.3M) ***
+Total net length = 2.491e+04 (1.728e+04 7.629e+03) (ext = 1.702e+04)
+% End Load placement data ... (date=12/13 19:06:18, total cpu=0:00:00.0, real=0:00:00.0, peak res=1853.3M, current mem=1853.1M)
+Reading PG file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.pg.gz, version#2, (Created by Innovus v23.10-p003_1 on       Sun Dec 13 16:32:59 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:01.0 mem=1970.3M) ***
+% Begin Load routing data ... (date=12/13 19:06:19, mem=1853.2M)
+Reading routing file - /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.route.gz.
+Reading Innovus routing data (Created by Innovus v23.10-p003_1 on Sun Dec 13 16:32:59 2026 Format: 23.1) ...
+*** Total 892 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1970.3M) ***
+% End Load routing data ... (date=12/13 19:06:19, total cpu=0:00:00.1, real=0:00:00.0, peak res=1854.7M, current mem=1853.7M)
+TAT_INFO: ::restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+Reading property file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1973.3M) ***
+Reading dirtyarea snapshot file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.db.da.gz (Create by Innovus v23.10-p003_1 on Sun Dec 13 16:33:00 2026, version: 7).
+typ
+Change floorplan default-technical-site to 'CoreSite'.
+Extraction setup Started for TopCell blockB 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+**WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+Type 'man IMPEXT-2773' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M5 and M6 is not defined in the capacitance table file. The via resistance of 4 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M6 and M7 is not defined in the capacitance table file. The via resistance of 2.2 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.135 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M6 is not defined in the cap table. Therefore, the LEF value 0.021 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M7 is not defined in the cap table. Therefore, the LEF value 0.0145 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+Summary of Active RC-Corners : 
+ 
+ Analysis View: typ
+    RC-Corner Name        : typ
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+**WARN: (IMPTR-2104):	Layer M6: Pitch=2280 is less than min width=1640 + min spacing=1640.
+**WARN: (IMPTR-2108):	For layer M6, the gaps of 78 out of 78 tracks are narrower than 3.280um (space 1.640 + width 1.640).
+Type 'man IMPTR-2108' for more detail.
+ As a result, your trialRoute congestion could be incorrect.
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/13 19:06:19, mem=1860.2M)
+source /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB_power_constraints.tcl
+'set_default_switching_activity' finished successfully.
+% End Load power constraints ... (date=12/13 19:06:19, total cpu=0:00:00.0, real=0:00:00.0, peak res=1866.7M, current mem=1866.7M)
+typ
+% Begin load AAE data ... (date=12/13 19:06:19, mem=1881.3M)
+**WARN: (IMPESI-3505):	set_db delaycal_eng_enablePrePlacedFlow false (default=false) will be obsoleted along with its sgs2set equivalent.  This parameter will continue to be supported in the current release, but will be removed in the next major release of the software.
+AAE DB initialization (MEM=2020.75 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/13 19:06:20, total cpu=0:00:00.6, real=0:00:01.0, peak res=1886.7M, current mem=1886.7M)
+Restoring CCOpt config...
+  Extracting original clock gating for clk...
+    clock_tree clk contains 112 sinks and 0 clock gates.
+  Extracting original clock gating for clk done.
+  The skew group clk/func was created. It contains 112 sinks and 1 sources.
+  The skew group clk/func was created. It contains 112 sinks and 1 sources.
+Restoring CCOpt config done.
+Total number of combinational cells: 56
+Total number of sequential cells: 10
+Total number of tristate cells: 6
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 6
+List of usable buffers: sg13g2_buf_1 sg13g2_buf_16 sg13g2_buf_2 sg13g2_buf_4 sg13g2_buf_8
+Total number of usable buffers: 5
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: sg13g2_inv_1 sg13g2_inv_16 sg13g2_inv_2 sg13g2_inv_4 sg13g2_inv_8
+Total number of usable inverters: 5
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: sg13g2_dlygate4sd2_1 sg13g2_dlygate4sd1_1 sg13g2_dlygate4sd3_1
+Total number of identified usable delay cells: 3
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+**WARN: (IMPCTE-107):	The following globals have been obsoleted since version . They will be removed in the next release. 
+timing_aocv_enable_gba_combine_launch_capture
+timing_enable_backward_compatible_latch_thru_mt_mode
+timing_enable_separate_device_slew_effect_sensitivities
+#% End load design ... (date=12/13 19:06:20, total cpu=0:00:05.5, real=0:00:06.0, peak res=1911.8M, current mem=1890.1M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPDBTCL-321        15  The attribute '%s' still works but will ...
+WARNING   IMPEXT-2766          7  The sheet resistance for layer %s is not...
+WARNING   IMPEXT-2773          1  The via resistance between layers %s and...
+WARNING   IMPEXT-2776          6  The via resistance between layers %s and...
+WARNING   IMPVL-159          156  Pin '%s' of cell '%s' is defined in LEF ...
+WARNING   IMPESI-3505          1  set_db delaycal_eng_%s (default=%s) will...
+WARNING   IMPTR-2104           2  Layer %s: Pitch=%d is less than min widt...
+WARNING   IMPTR-2108           2  For layer M%d, the gaps of %d out of %d ...
+WARNING   NRDB-407             1  pitch for %s %s is defined too small, re...
+WARNING   IMPCTE-107           1  The following globals have been obsolete...
+WARNING   IMPTCM-77            1  Option "%s" for command %s is obsolete a...
+*** Message Summary: 194 warning(s), 0 error(s)
+
+@file 3: source $::env(FLOW_DIR)/show_path.tcl
+#@ Begin verbose source /home/a.ryabov/work/digital_flow_2026/lab4/flow_scripts/show_path.tcl (pre)
+@file 1: # Highlight one timing path in the Innovus GUI and save a screenshot.
+@file 2: # Usage (Innovus console, design DB already open):
+@file 3: #   source $::env(FLOW_DIR)/show_path.tcl
+@file 4: #   show_path {data_in[0]} {summator_reg[11]/D} ./reports/path_pre_eco.gif
+@file 5: # Optional 4th arg: extra instance(s) to mark in another color, e.g. the ECO buffer.
+@file 6:
+@file 7: proc show_path {from to gif {mark {}}} {
+    set tp [report_timing -from $from -to $to -late -collection]
+    if {[llength $tp] == 0} { error "no timing path $from -> $to" }
+    set pins  [get_db $tp .timing_points.pin]
+    # startpoint/endpoint may be ports, which have no .inst attribute
+    set insts [lsort -unique [get_db [get_db $pins -if {.obj_type == pin}] .inst]]
+    set nets  [lsort -unique [get_db $pins .net]]
+
+    # command names differ between Innovus versions/modes: use whichever exists
+    set hl [lindex [concat [info commands gui_highlight] [info commands highlight]] 0]
+    set cl [lindex [concat [info commands gui_clear_highlight] [info commands dehighlight]] 0]
+    if {$hl eq ""} { error "no highlight command; run: info commands *highlight*" }
+
+    gui_show
+    if {$cl ne ""} { $cl -all }
+    deselect_obj -all
+    $hl $nets  -color yellow
+    $hl $insts -color red
+    if {$mark ne ""} { $hl [get_db insts $mark] -color cyan }
+    # no select_obj: selection draws cyan fly-lines that hide the path
+    gui_fit                                ;# whole block, path stands out in color
+    # hide ordinary routing and fillers so the highlighted path stands out (same prefs as user_reports)
+    set_layer_preference node_net -is_visible 0
+    set_layer_preference phyCell  -is_visible 0
+    write_to_gif $gif
+    set_layer_preference node_net -is_visible 1
+    set_layer_preference phyCell  -is_visible 1
+    # no slack here: after read_db the session uses pre-route RC; take slacks from reports/ECO.*
+    puts "path $from -> $to: [llength $insts] insts -> $gif"
+}
+#@ End verbose source /home/a.ryabov/work/digital_flow_2026/lab4/flow_scripts/show_path.tcl
+@file 4: source $::env(FLOW_DIR)/eco.tcl
+#@ Begin verbose source /home/a.ryabov/work/digital_flow_2026/lab4/flow_scripts/eco.tcl (pre)
+@file 1: #  _____ ____ ___
+@file 2: # | ____/ ___/ _ \   Grade-5 ECO experiments (lab4 Â§7.2)
+@file 3: # |  _|| |  | | | |  Run AFTER opening the post-route DB interactively:
+@file 4: # | |__| |__| |_| |    make innovus.debug   (no ENV_DESIGN override: Makefile sets blockB)
+@file 5: # |_____\____\___/   then:  source $::env(FLOW_DIR)/eco.tcl  (or paste block-by-block)
+@file 6: #
+@file 7: # Reference recipe: README.extra.md Â§5.4.
+@file 8:
+@file 9: # ---- Experiment parameters (blockB, worst setup path) -----------------------
+@file 10: # Names come from the Nov 9 route DB; after re-running impl, check them against
+@file 11: # reports/final/timing_late.rpt before sourcing.
+@file 12: set eco_view     typ
+@file 13: set eco_start    {data_in[0]}         ;
+@file 13: # startpoint: input port
+@file 14: set eco_end      {summator_reg[11]/D} ;
+@file 14: # endpoint
+@file 15: set eco_sink_pin {g7350__5107/A}      ;
+@file 15: # nand2 input on the path, driven by FE_DBTN4_n_0 (fanout 32)
+@file 16: set eco_ins_cell sg13g2_buf_4         ;
+@file 16: # inserted non-inverting buffer
+@file 17: set eco_inst2    FE_DBTC4_n_0         ;
+@file 17: # sg13g2_inv_1 on the path, largest delay (0.374 ns)
+@file 18: set eco_new_cell sg13g2_inv_4         ;
+@file 18: # same function (inverter), higher drive
+@file 19:
+@file 20: # ---- Common finish: place -> route -> fillers -> checks -> RC -> timing -----
+@file 21: # Runs the full physical close + signoff for one experiment and saves its DB.
+@file 22: proc eco_finish {tag} {
+    global eco_start eco_end eco_view
+    set rdir ./reports/ECO.$tag
+    file mkdir $rdir ./db
+    place_detail -eco true
+    check_place
+    route_eco
+    add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER
+    check_place
+    check_connectivity -type all      -out_file $rdir/connectivity.rpt
+    check_drc          -check_only all -out_file $rdir/drc.rpt
+    reset_parasitics
+    extract_rc
+    time_design -post_route -report_only -expanded_views       -report_dir $rdir -report_prefix setup
+    time_design -post_route -report_only -expanded_views -hold -report_dir $rdir -report_prefix hold
+    report_timing -from $eco_start -to $eco_end -view $eco_view -late  -path_type full_clock > $rdir/path_late.rpt
+    report_timing -from $eco_start -to $eco_end -view $eco_view -early -path_type full_clock > $rdir/path_early.rpt
+    write_db ./db/DB.[get_db current_design .name].ECO.$tag.enc
+    # path picture for the report, when show_path.tcl was sourced first
+    if {[info commands show_path] ne ""} { show_path $eco_start $eco_end ./reports/path_$tag.gif }
+    puts "ECO '$tag' done. Reports: $rdir  DB: ./db/DB.[get_db current_design .name].ECO.$tag.enc"
+}
+@file 44:
+@file 45: # ---- 0. Baseline checkpoint (save ONCE, before the first edit) -------------
+@file 46: # skipped when it already exists, so re-sourcing from an ECO DB keeps the true baseline
+@file 47: set eco_base_db ./db/DB.[get_db current_design .name].pre_eco.enc
+@file 48: if {![file exists $eco_base_db]} {...}
+@file 55: if {[llength [get_db insts $eco_inst2]] == 0} {...}
+@file 56:
+@file 57: # ---- ECO mode (safe: honor design protections; defer place/timing) ---------
+@@file 58: set_db eco_honor_dont_touch          true
+@@file 59: set_db eco_honor_dont_use            true
+@@file 60: set_db eco_honor_fixed_status        true
+@@file 61: set_db eco_honor_fixed_wires         true
+@@file 62: set_db eco_inherit_net_attribute     true
+@@file 63: set_db eco_check_logical_equivalence true
+@@file 64: set_db eco_refine_place              false
+@@file 65: set_db eco_update_timing             false
+@@file 66: set_db eco_prefix ECO
+@file 67:
+@file 68: # ---- 1. Insert a non-inverting buffer --------------------------------------
+@file 69: # Done (open DB.blockB.pre_eco.enc to repeat): created FE_ECOC0_FE_DBTN4_n_0
+@file 70: # delete_filler -prefix FILLER
+@file 71: # eco_add_repeater -cells $eco_ins_cell -pins $eco_sink_pin
+@file 72: # eco_finish insert_buf4_01
+@file 73:
+@file 74: # ---- 2. Delete that buffer -------------------------------------------------
+@file 75: # Run from DB.blockB.ECO.insert_buf4_01.enc (instance created in step 1):
+@file 76: set eco_inst FE_ECOC0_FE_DBTN4_n_0
+@@file 77: delete_filler -prefix FILLER
+Deleted 2934 physical insts (cell - / prefix FILLER).
+@@file 78: eco_delete_repeater -insts $eco_inst
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Delete FE_ECOC0_FE_DBTN4_n_0 (sg13g2_buf_4).
+siFlow : Timing analysis mode is single, using late cdB files
+@file 79: eco_finish delete_buf4_01
+Estimated cell power/ground rail width = 0.531 um
+*** Starting place_detail (0:00:51.0 mem=2374.9M) ***
+Max route layer is changed from 127 to 7 because there is no routing track above this layer
+Max route layer is changed from 127 to 7 because there is no routing track above this layer
+Max route layer is changed from 127 to 7 because there is no routing track above this layer
+Move report: Detail placement moves 0 insts, mean move: 0.00 um, max move: 0.00 um 
+	Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 2374.9MB
+Summary Report:
+Instances move: 0 (out of 739 movable)
+Instances flipped: 0
+Mean displacement: 0.00 um
+Max displacement: 0.00 um 
+Physical-only instances move: 0 (out of 0 movable physical-only)
+Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 2374.9MB
+*** Finished place_detail (0:00:51.0 mem=2374.9M) ***
+Begin checking placement ... (start mem=2374.9M, init mem=2374.9M)
+*info: Placed = 741            (Fixed = 2)
+*info: Unplaced = 0           
+Placement Density:44.08%(11187/25376)
+Placement Density (including fixed std cells):44.08%(11187/25376)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=2374.9M)
+**INFO: User settings:
+design_process_node                                                                 130
+route_detail_antenna_factor                                                         1.0
+route_detail_exp_enable_adv_polygon_checker                                         false
+route_detail_post_route_spread_wire                                                 auto
+route_detail_use_min_spacing_for_blockage                                           auto
+route_extract_third_party_compatible                                                false
+route_global_exp_timing_driven_std_delay                                            25.2
+route_global_exp_timing_driven_use_tif_timing_engine_for_import_design              false
+route_strict_honor_route_rule                                                       false
+setNanoRouteMode -drouteStartIteration                                              0
+setActiveLogicViewMode -keepHighFanoutCriticalInsts                                 false
+getDelayCalMode -engine                                                             aae
+getIlmMode -keepHighFanoutCriticalInsts                                             false
+getImportMode -config                                                               true
+get_power_analysis_mode -honor_net_activity_for_tcf                                 false
+get_power_analysis_mode -honor_sublevel_activity                                    true
+getNanoRouteMode -drouteStartIteration                                              0
+
+route_global_detail
+
+#Start route_global_detail on Sun Dec 13 19:06:20 2026
+#
+#WARNING (NRDB-407) pitch for LAYER TopMetal1 is defined too small, reset to 2280
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#NanoRoute Version 23.10-p003_1 NR240109-1512/23_10-UB
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Skip comparing routing design signature in db-snapshot flow
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Total number of trivial nets (e.g. < 2 pins) = 90 (skipped).
+#Total number of routable nets = 801.
+#Total number of nets in the design = 891.
+#1 routable net do not has any wires.
+#800 routable nets have routed wires.
+#1 net will be global routed.
+#3 detail routed (routable) nets have been constrained (e.g. have preferred extra spacing, require shielding etc.)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Start routing data preparation on Sun Dec 13 19:06:20 2026
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Restoring pin access data from file /home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/blockB.apa ...
+#Done restoring pin access data
+#Initial pin access analysis.
+#Detail pin access analysis.
+# Metal1       V   Track-Pitch = 0.4800    Line-2-Via Pitch = 0.3650
+# Metal2       H   Track-Pitch = 0.4200    Line-2-Via Pitch = 0.4100
+# Metal3       V   Track-Pitch = 0.4800    Line-2-Via Pitch = 0.4100
+# Metal4       H   Track-Pitch = 0.4200    Line-2-Via Pitch = 0.4100
+# Metal5       V   Track-Pitch = 0.4800    Line-2-Via Pitch = 0.4100
+# TopMetal1    H   Track-Pitch = 2.5200    Line-2-Via Pitch = 3.2800
+#WARNING (NRAG-44) Track pitch is too small compared with line-2-via pitch.
+# TopMetal2    V   Track-Pitch = 4.0000    Line-2-Via Pitch = 4.0000
+#Bottom routing layer index=1(Metal1), bottom routing layer for shielding=1(Metal1), bottom shield layer=1(Metal1)
+#shield_bottom_stripe_layer=1(Metal1), shield_top_stripe_layer=7(TopMetal2)
+#pin_access_rlayer=2(Metal2)
+#shield_top_dpt_rlayer=-1 top_rlayer=7 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#enable_dpt_layer_shield=F
+#has_line_end_grid=F
+#Processed 1/0 dirty instance, 2/0 dirty terms, 0/0 dirty fterms, 0/0 dirty pgterms, 0/0 misc dirty regions(0 insts marked dirty, reset pre-exisiting dirty flag on 0 insts, 0 nets marked need extraction)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1927.01 (MB), peak = 1928.27 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.4800.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:10, elapsed time = 00:00:10, memory = 2067.94 (MB), peak = 2068.44 (MB)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#
+#Finished routing data preparation on Sun Dec 13 19:06:30 2026
+#
+#Cpu time = 00:00:10
+#Elapsed time = 00:00:10
+#Increased memory = 151.67 (MB)
+#Total memory = 2068.03 (MB)
+#Peak memory = 2068.44 (MB)
+#
+#
+#Start global routing on Sun Dec 13 19:06:30 2026
+#
+#
+#Start global routing initialization on Sun Dec 13 19:06:30 2026
+#
+#Number of eco nets is 1
+#
+#Start global routing data preparation on Sun Dec 13 19:06:30 2026
+#
+#Start routing resource analysis on Sun Dec 13 19:06:30 2026
+#
+#Routing resource analysis is done on Sun Dec 13 19:06:30 2026
+#
+#  Resource Analysis:
+#
+#               Routing  #Avail      #Track     #Total     %Gcell
+#  Layer      Direction   Track     Blocked      Gcell    Blocked
+#  --------------------------------------------------------------
+#  Metal1         V         138         278         784    64.54%
+#  Metal2         H         316         159         784     0.00%
+#  Metal3         V         291         125         784     0.00%
+#  Metal4         H         378          97         784     0.00%
+#  Metal5         V         384          32         784     0.00%
+#  TopMetal1       H          40          16         784    19.64%
+#  TopMetal2       V          42           8         784    14.03%
+#  --------------------------------------------------------------
+#  Total                   1590      28.85%        5488    14.03%
+#
+#
+#
+#
+#Global routing data preparation is done on Sun Dec 13 19:06:30 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2068.39 (MB), peak = 2068.44 (MB)
+#
+#
+#Global routing initialization is done on Sun Dec 13 19:06:30 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2068.46 (MB), peak = 2068.46 (MB)
+#
+#start global routing iteration 1...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2069.09 (MB), peak = 2069.09 (MB)
+#
+#start global routing iteration 2...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2069.09 (MB), peak = 2069.09 (MB)
+#
+#
+#Total number of trivial nets (e.g. < 2 pins) = 90 (skipped).
+#Total number of routable nets = 801.
+#Total number of nets in the design = 891.
+#
+#801 routable nets have routed wires.
+#3 detail routed (routable) nets have been constrained (e.g. have preferred extra spacing, require shielding etc.)
+#
+#Routed net constraints summary:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default               1  
+#     CTS_2W2S               0  
+#-----------------------------
+#        Total               1  
+#-----------------------------
+#
+#Routing constraints summary of the whole design:
+#---------------------------------------------------------
+#        Rules   Pref Layer   Avoid Detour   Unconstrained  
+#---------------------------------------------------------
+#      Default            0              0             798  
+#     CTS_2W2S            3              3               0  
+#---------------------------------------------------------
+#        Total            3              3             798  
+#---------------------------------------------------------
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon          
+#                  #Gcell    %Gcell
+#     Layer           (1)   OverCon
+#  --------------------------------
+#  Metal1        0(0.00%)   (0.00%)
+#  Metal2        0(0.00%)   (0.00%)
+#  Metal3        0(0.00%)   (0.00%)
+#  Metal4        0(0.00%)   (0.00%)
+#  Metal5        0(0.00%)   (0.00%)
+#  TopMetal1      0(0.00%)   (0.00%)
+#  TopMetal2      0(0.00%)   (0.00%)
+#  --------------------------------
+#     Total      0(0.00%)   (0.00%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 1
+#  Overflow after GR: 0.00% H + 0.00% V
+#
+#Complete Global Routing.
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29077 um.
+#Total half perimeter of net bounding box = 26627 um.
+#Total wire length on LAYER Metal1 = 697 um.
+#Total wire length on LAYER Metal2 = 7308 um.
+#Total wire length on LAYER Metal3 = 8832 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4654
+#Up-Via Summary (total 4654):
+#           
+#-----------------------
+# Metal1           2475
+# Metal2           1728
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4654 
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Max overcon = 0 track.
+#Total overcon = 0.00%.
+#Worst layer Gcell overcon rate = 0.00%.
+#
+#Global routing statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 1.46 (MB)
+#Total memory = 2069.49 (MB)
+#Peak memory = 2069.64 (MB)
+#
+#Finished global routing on Sun Dec 13 19:06:30 2026
+#
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2069.50 (MB), peak = 2069.64 (MB)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Start Track Assignment.
+#Done with 0 horizontal wires in 1 hboxes and 0 vertical wires in 1 hboxes.
+#Done with 0 horizontal wires in 1 hboxes and 0 vertical wires in 1 hboxes.
+#Complete Track Assignment.
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29077 um.
+#Total half perimeter of net bounding box = 26627 um.
+#Total wire length on LAYER Metal1 = 697 um.
+#Total wire length on LAYER Metal2 = 7308 um.
+#Total wire length on LAYER Metal3 = 8832 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4654
+#Up-Via Summary (total 4654):
+#           
+#-----------------------
+# Metal1           2475
+# Metal2           1728
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4654 
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2069.71 (MB), peak = 2070.13 (MB)
+#
+#number of short segments in preferred routing layers
+#	
+#	
+#
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:10
+#Elapsed time = 00:00:10
+#Increased memory = 153.48 (MB)
+#Total memory = 2069.72 (MB)
+#Peak memory = 2070.13 (MB)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#
+#Start Detail Routing..
+#start initial detail routing ...
+# ECO: 4.00% of the total area was rechecked for DRC, and 4.00% required routing.
+#   number of violations = 0
+#0 out of 741 instances (0.0%) need to be verified(marked ipoed), dirty area = 0.0%.
+#0.00% of the total area is being checked for drcs
+#0.0% of the total area was checked
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2080.26 (MB), peak = 2112.37 (MB)
+#Complete Detail Routing.
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29073 um.
+#Total half perimeter of net bounding box = 26627 um.
+#Total wire length on LAYER Metal1 = 697 um.
+#Total wire length on LAYER Metal2 = 7304 um.
+#Total wire length on LAYER Metal3 = 8832 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4653
+#Up-Via Summary (total 4653):
+#           
+#-----------------------
+# Metal1           2475
+# Metal2           1727
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4653 
+#
+#Total number of DRC violations = 0
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 10.44 (MB)
+#Total memory = 2080.18 (MB)
+#Peak memory = 2112.37 (MB)
+#
+#start routing for process antenna violation fix ...
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (EMS-27) Message (NRIF-95) has exceeded the current message display limit of 20.
+#To increase the message display limit, refer to the product command reference manual.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2078.76 (MB), peak = 2112.37 (MB)
+#
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29073 um.
+#Total half perimeter of net bounding box = 26627 um.
+#Total wire length on LAYER Metal1 = 697 um.
+#Total wire length on LAYER Metal2 = 7304 um.
+#Total wire length on LAYER Metal3 = 8832 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4653
+#Up-Via Summary (total 4653):
+#           
+#-----------------------
+# Metal1           2475
+# Metal2           1727
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4653 
+#
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#
+#
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29073 um.
+#Total half perimeter of net bounding box = 26627 um.
+#Total wire length on LAYER Metal1 = 697 um.
+#Total wire length on LAYER Metal2 = 7304 um.
+#Total wire length on LAYER Metal3 = 8832 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4653
+#Up-Via Summary (total 4653):
+#           
+#-----------------------
+# Metal1           2475
+# Metal2           1727
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4653 
+#
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#
+#route_detail Statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 9.15 (MB)
+#Total memory = 2078.88 (MB)
+#Peak memory = 2112.37 (MB)
+#
+#route_global_detail statistics:
+#Cpu time = 00:00:11
+#Elapsed time = 00:00:11
+#Increased memory = 112.95 (MB)
+#Total memory = 2019.21 (MB)
+#Peak memory = 2112.37 (MB)
+#Number of warnings = 23
+#Total number of warnings = 24
+#Number of fails = 0
+#Total number of fails = 0
+#Complete route_global_detail on Sun Dec 13 19:06:31 2026
+#
+#
+#  Scalability Statistics
+#
+#-------------------------+---------+-------------+------------+
+#  ecoRoute               | cpu time| elapsed time| scalability|
+#-------------------------+---------+-------------+------------+
+#  Pre Callback           | 00:00:00|     00:00:00|         1.0|
+#  Post Callback          | 00:00:00|     00:00:00|         1.0|
+#  Timing Data Generation | 00:00:00|     00:00:00|         1.0|
+#  DB Import              | 00:00:00|     00:00:00|         1.0|
+#  DB Export              | 00:00:00|     00:00:00|         1.0|
+#  Cell Pin Access        | 00:00:00|     00:00:00|         1.0|
+#  Data Preparation       | 00:00:10|     00:00:10|         1.0|
+#  Global Routing         | 00:00:00|     00:00:00|         1.0|
+#  Track Assignment       | 00:00:00|     00:00:00|         1.0|
+#  Detail Routing         | 00:00:00|     00:00:00|         1.0|
+#  Antenna Fixing         | 00:00:00|     00:00:00|         1.0|
+#  Entire Command         | 00:00:11|     00:00:11|         1.0|
+#-------------------------+---------+-------------+------------+
+#
+**WARN: (IMPSP-5217):	add_fillers command is running on a postRoute database. It is recommended to be followed by eco_route -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+INFO: Restore Filler Flow is ON!
+*INFO: Total 2934 filler insts restored.
+For 2934 new insts, *INFO: Adding fillers to top-module.
+*INFO:   Added 1628 filler insts (cell sg13g2_decap_4 / prefix FILLER).
+*INFO:   Added 1308 filler insts (cell sg13g2_fill_1 / prefix FILLER).
+*INFO: Total 2936 filler insts added - prefix FILLER (CPU: 0:00:00.1).
+For 2 new insts, Begin checking placement ... (start mem=2463.3M, init mem=2463.5M)
+*info: Placed = 3677           (Fixed = 2)
+*info: Unplaced = 0           
+Placement Density:100.00%(25376/25376)
+Placement Density (including fixed std cells):100.00%(25376/25376)
+Finished check_place (total: cpu=0:00:00.1, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=2463.5M)
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sun Dec 13 19:06:31 2026
+
+Design Name: blockB
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (200.1600, 199.9200)
+Error Limit = 1000; Warning Limit = 50
+Check all nets
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Sun Dec 13 19:06:31 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+#-check_only all                         # enums={all regular special selected_net selected cell default}, default=regular+special, user setting
+#-check_same_via_cell true               # bool, default=false, user setting
+#-report ./reports/ECO.delete_buf4_01/drc.rpt # string, default="", user setting
+ *** Starting Verify DRC (MEM: 2463.5) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+
+  Verification Complete : 0 Viols.
+
+ *** End Verify DRC (CPU TIME: 0:00:00.2  ELAPSED TIME: 0:00:00.0  MEM: 260.1M) ***
+
+Extraction called for design 'blockB' of instances=3677 and nets=891 using extraction engine 'pre_route' .
+pre_route RC Extraction called for design blockB.
+RC Extraction called in multi-corner(1) mode.
+**WARN: (IMPEXT-6197):	The Cap table file is not specified. This will result in lower parasitic accuracy when using pre_route extraction or post_route extraction with effort level 'low'. It is recommended to generate the Cap table file using the 'write_cap_table' command and specify it before extraction using 'create_rc_corner/update_rc_corner -cap_table'.
+Type 'man IMPEXT-6197' for more detail.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.0  Real Time: 0:00:00.0  MEM: 2741.535M)
+**WARN: (IMPOPT-3542):	Option '-post_route' is ignored when used with '-report_only'. The two options used are not compatible. To avoid this message just use the '-report_only' option alone.
+*** time_design #1 [begin] () : totSession cpu/real = 0:01:02.2/0:00:45.9 (1.4), mem = 2741.5M
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2078.17)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2101.17 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2099.77 CPU=0:00:00.4 REAL=0:00:00.0)
+*** Done Building Timing Graph (cpu=0:00:00.6 real=0:00:01.0 totSessionCpu=0:01:03 mem=2523.4M)
+
+------------------------------------------------------------------
+         time_design Summary
+------------------------------------------------------------------
+
+Setup views included:
+ typ 
+
++--------------------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):|  2.854  |  4.551  |  2.854  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+|          All Paths:|   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+|typ                 |  2.854  |  4.551  |  2.854  |
+|                    |  0.000  |  0.000  |  0.000  |
+|                    |    0    |    0    |    0    |
+|                    |   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      9 (9)       |    -30     |     11 (11)      |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 44.087%
+       (100.000% with Fillers)
+------------------------------------------------------------------
+Reported timing to dir ./reports/ECO.delete_buf4_01
+Total CPU time: 1.23 sec
+Total Real time: 2.0 sec
+Total Memory Usage: 2462.582031 Mbytes
+*** time_design #1 [finish] () : cpu/real = 0:00:01.2/0:00:02.1 (0.6), totSession cpu/real = 0:01:03.4/0:00:47.9 (1.3), mem = 2462.6M
+**WARN: (IMPOPT-3542):	Option '-post_route' is ignored when used with '-report_only'. The two options used are not compatible. To avoid this message just use the '-report_only' option alone.
+*** time_design #2 [begin] () : totSession cpu/real = 0:01:03.4/0:00:47.9 (1.3), mem = 2462.6M
+Saving timing graph ...
+Done save timing graph
+OPTC: user 20.0
+Starting delay calculation for Hold views
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2139.73)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2150.46 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2150.46 CPU=0:00:00.2 REAL=0:00:00.0)
+*** Done Building Timing Graph (cpu=0:00:00.5 real=0:00:00.0 totSessionCpu=0:01:04 mem=2535.3M)
+Restoring timing graph ...
+AAE_INFO: Resetting and re-constructing cache for AAE clocks ...
+Done restore timing graph
+
+------------------------------------------------------------------
+         time_design Summary
+------------------------------------------------------------------
+
+Hold views included:
+ typ 
+
++--------------------+---------+---------+---------+
+|     Hold mode      |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):|  0.122  |  0.296  |  0.122  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+|          All Paths:|   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+|typ                 |  0.122  |  0.296  |  0.122  |
+|                    |  0.000  |  0.000  |  0.000  |
+|                    |    0    |    0    |    0    |
+|                    |   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+
+Density: 44.087%
+       (100.000% with Fillers)
+------------------------------------------------------------------
+Reported timing to dir ./reports/ECO.delete_buf4_01
+Total CPU time: 1.7 sec
+Total Real time: 2.0 sec
+Total Memory Usage: 2456.347656 Mbytes
+*** time_design #2 [finish] () : cpu/real = 0:00:01.7/0:00:01.9 (0.9), totSession cpu/real = 0:01:05.1/0:00:49.8 (1.3), mem = 2456.3M
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2152.98)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2164.21 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2164.21 CPU=0:00:00.2 REAL=0:00:00.0)
+#% Begin save design ... (date=12/13 19:06:36, mem=2158.9M)
+% Begin Save ccopt configuration ... (date=12/13 19:06:36, mem=2158.9M)
+% End Save ccopt configuration ... (date=12/13 19:06:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=2160.6M, current mem=2160.6M)
+% Begin Save netlist data ... (date=12/13 19:06:36, mem=2160.6M)
+Writing Binary DB to ./db/DB.blockB.ECO.delete_buf4_01.enc/blockB.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/13 19:06:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=2160.7M, current mem=2160.7M)
+Saving symbol-table file ...
+Saving congestion map file ./db/DB.blockB.ECO.delete_buf4_01.enc/blockB.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/13 19:06:37, mem=2161.3M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/13 19:06:37, total cpu=0:00:00.1, real=0:00:00.0, peak res=2184.8M, current mem=2162.8M)
+Saving preference file ./db/DB.blockB.ECO.delete_buf4_01.enc/gui.pref.tcl ...
+Saving mode setting ...
+Saving root attributes to be loaded post write_db ...
+Saving global file ...
+Saving root attributes to be loaded previous write_db ...
+% Begin Save floorplan data ... (date=12/13 19:06:38, mem=2170.6M)
+Saving floorplan file ...
+Convert 0 swires and 0 svias from compressed groups
+% End Save floorplan data ... (date=12/13 19:06:38, total cpu=0:00:00.1, real=0:00:00.0, peak res=2171.0M, current mem=2171.0M)
+Saving PG file ./db/DB.blockB.ECO.delete_buf4_01.enc/blockB.pg.gz, version#2, (Created by Innovus v23.10-p003_1 on Sun Dec 13 19:06:38 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2497.1M) ***
+*info - save blackBox cells to lef file ./db/DB.blockB.ECO.delete_buf4_01.enc/blockB.bbox.lef
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/13 19:06:38, mem=2171.1M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/13 19:06:38, total cpu=0:00:00.0, real=0:00:00.0, peak res=2171.1M, current mem=2171.1M)
+% Begin Save routing data ... (date=12/13 19:06:38, mem=2171.1M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2497.1M) ***
+% End Save routing data ... (date=12/13 19:06:38, total cpu=0:00:00.0, real=0:00:00.0, peak res=2171.3M, current mem=2171.3M)
+Saving property file ./db/DB.blockB.ECO.delete_buf4_01.enc/blockB.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2500.1M) ***
+#Saving pin access data to file ./db/DB.blockB.ECO.delete_buf4_01.enc/blockB.apa ...
+#
+% Begin Save power constraints data ... (date=12/13 19:06:39, mem=2171.9M)
+% End Save power constraints data ... (date=12/13 19:06:39, total cpu=0:00:00.0, real=0:00:00.0, peak res=2172.0M, current mem=2172.0M)
+typ
+**WARN: (GLOBAL-100):	Global 'timing_enable_backward_compatible_mmmc_mode' has become obsolete. It will be removed in the next release.
+**WARN: (GLOBAL-100):	Global 'timing_enable_backward_compatible_mmmc_mode' has become obsolete. It will be removed in the next release.
+Generated self-contained design DB.blockB.ECO.delete_buf4_01.enc
+typ
+typ
+func
+#% End save design ... (date=12/13 19:06:39, total cpu=0:00:02.2, real=0:00:03.0, peak res=2198.7M, current mem=2174.9M)
+/home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/mmmc/modes/func/func.sdc
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   GLOBAL-100           2  Global '%s' has become obsolete. It will...
+*** Message Summary: 2 warning(s), 0 error(s)
+
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2172.93)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2185.4 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2185.4 CPU=0:00:00.2 REAL=0:00:00.0)
+path data_in[0] -> summator_reg[11]/D: 35 insts -> ./reports/path_delete_buf4_01.gif
+ECO 'delete_buf4_01' done. Reports: ./reports/ECO.delete_buf4_01  DB: ./db/DB.blockB.ECO.delete_buf4_01.enc
+@file 80:
+@file 81: # ---- 3. Resize a cell to another drive (same logic function) ---------------
+@file 82: # inv_1 -> inv_4 on FE_DBTC4_n_0 (set above), continues from the step-2 state:
+@@file 83: delete_filler -prefix FILLER
+Deleted 2936 physical insts (cell - / prefix FILLER).
+@@file 84: eco_update_cell -insts $eco_inst2 -cells $eco_new_cell
+**WARN: (TCLCMD-1681):	The software has performed a full/partial timing reset. All existing timing path and timing point collection references have been invalidated and may no longer be referenced.
+Resize FE_DBTC4_n_0 (sg13g2_inv_1) to sg13g2_inv_4.
+@file 85: eco_finish resize_inv4_01
+*** Starting place_detail (0:01:09 mem=2638.0M) ***
+Max route layer is changed from 127 to 7 because there is no routing track above this layer
+Max route layer is changed from 127 to 7 because there is no routing track above this layer
+Max route layer is changed from 127 to 7 because there is no routing track above this layer
+Move report: Detail placement moves 1 insts, mean move: 9.48 um, max move: 9.48 um 
+	Max move on inst (FE_DBTC4_n_0): (96.48, 160.02) --> (98.40, 167.58)
+	Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 2641.1MB
+Summary Report:
+Instances move: 1 (out of 739 movable)
+Instances flipped: 0
+Mean displacement: 9.48 um
+Max displacement: 9.48 um (Instance: FE_DBTC4_n_0) (96.48, 160.02) -> (98.4, 167.58)
+	Length: 6 sites, height: 1 rows, site name: CoreSite, cell type: sg13g2_inv_4
+Physical-only instances move: 0 (out of 0 movable physical-only)
+Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 2641.1MB
+*** Finished place_detail (0:01:09 mem=2641.1M) ***
+Begin checking placement ... (start mem=2624.1M, init mem=2624.1M)
+*info: Placed = 741            (Fixed = 2)
+*info: Unplaced = 0           
+Placement Density:44.10%(11193/25376)
+Placement Density (including fixed std cells):44.10%(11193/25376)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:01.0; vio checks: cpu=0:00:00.0, real=0:00:01.0; mem=2624.1M)
+**INFO: User settings:
+design_process_node                                                                 130
+route_detail_antenna_factor                                                         1.0
+route_detail_exp_enable_adv_polygon_checker                                         false
+route_detail_post_route_spread_wire                                                 auto
+route_detail_use_min_spacing_for_blockage                                           auto
+route_extract_third_party_compatible                                                false
+route_global_exp_timing_driven_std_delay                                            25.2
+route_global_exp_timing_driven_use_tif_timing_engine_for_import_design              false
+route_strict_honor_route_rule                                                       false
+setNanoRouteMode -drouteStartIteration                                              0
+setActiveLogicViewMode -keepHighFanoutCriticalInsts                                 false
+getDelayCalMode -engine                                                             aae
+getIlmMode -keepHighFanoutCriticalInsts                                             false
+getImportMode -config                                                               true
+get_power_analysis_mode -honor_net_activity_for_tcf                                 false
+get_power_analysis_mode -honor_sublevel_activity                                    true
+get_power_analysis_mode -report_power_quiet                                         false
+getNanoRouteMode -drouteStartIteration                                              0
+
+route_global_detail
+
+#Start route_global_detail on Sun Dec 13 19:06:41 2026
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#NanoRoute Version 23.10-p003_1 NR240109-1512/23_10-UB
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Skip comparing routing design signature in db-snapshot flow
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Total number of trivial nets (e.g. < 2 pins) = 90 (skipped).
+#Total number of routable nets = 801.
+#Total number of nets in the design = 891.
+#2 routable nets do not have any wires.
+#799 routable nets have routed wires.
+#2 nets will be global routed.
+#3 detail routed (routable) nets have been constrained (e.g. have preferred extra spacing, require shielding etc.)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Start routing data preparation on Sun Dec 13 19:06:41 2026
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Initial pin access analysis.
+#Detail pin access analysis.
+# Metal1       V   Track-Pitch = 0.4800    Line-2-Via Pitch = 0.3650
+# Metal2       H   Track-Pitch = 0.4200    Line-2-Via Pitch = 0.4100
+# Metal3       V   Track-Pitch = 0.4800    Line-2-Via Pitch = 0.4100
+# Metal4       H   Track-Pitch = 0.4200    Line-2-Via Pitch = 0.4100
+# Metal5       V   Track-Pitch = 0.4800    Line-2-Via Pitch = 0.4100
+# TopMetal1    H   Track-Pitch = 2.5200    Line-2-Via Pitch = 3.2800
+#WARNING (NRAG-44) Track pitch is too small compared with line-2-via pitch.
+# TopMetal2    V   Track-Pitch = 4.0000    Line-2-Via Pitch = 4.0000
+#Bottom routing layer index=1(Metal1), bottom routing layer for shielding=1(Metal1), bottom shield layer=1(Metal1)
+#shield_bottom_stripe_layer=1(Metal1), shield_top_stripe_layer=7(TopMetal2)
+#pin_access_rlayer=2(Metal2)
+#shield_top_dpt_rlayer=-1 top_rlayer=7 top_trim_metal_rlayer=-1 rlayer_lowest=1 bottom_rlayer=1
+#enable_trim_layer_shield=F enable_dpt_layer_shield=F has_line_end_grid=F
+#enable_dpt_layer_shield=F
+#has_line_end_grid=F
+#Processed 2/0 dirty instances, 0/0 dirty terms, 0/0 dirty fterms, 0/0 dirty pgterms, 0/0 misc dirty regions(1 inst marked dirty, reset pre-exisiting dirty flag on 1 inst, 0 nets marked need extraction)
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2250.70 (MB), peak = 2284.27 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.4800.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:10, elapsed time = 00:00:10, memory = 2362.02 (MB), peak = 2362.52 (MB)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#
+#Finished routing data preparation on Sun Dec 13 19:06:50 2026
+#
+#Cpu time = 00:00:10
+#Elapsed time = 00:00:10
+#Increased memory = 115.51 (MB)
+#Total memory = 2362.02 (MB)
+#Peak memory = 2362.52 (MB)
+#
+#
+#Start global routing on Sun Dec 13 19:06:50 2026
+#
+#
+#Start global routing initialization on Sun Dec 13 19:06:50 2026
+#
+#Number of eco nets is 2
+#
+#Start global routing data preparation on Sun Dec 13 19:06:50 2026
+#
+#Start routing resource analysis on Sun Dec 13 19:06:50 2026
+#
+#Routing resource analysis is done on Sun Dec 13 19:06:50 2026
+#
+#  Resource Analysis:
+#
+#               Routing  #Avail      #Track     #Total     %Gcell
+#  Layer      Direction   Track     Blocked      Gcell    Blocked
+#  --------------------------------------------------------------
+#  Metal1         V         138         278         784    64.54%
+#  Metal2         H         316         159         784     0.00%
+#  Metal3         V         291         125         784     0.00%
+#  Metal4         H         378          97         784     0.00%
+#  Metal5         V         384          32         784     0.00%
+#  TopMetal1       H          40          16         784    19.64%
+#  TopMetal2       V          42           8         784    14.03%
+#  --------------------------------------------------------------
+#  Total                   1590      28.85%        5488    14.03%
+#
+#
+#
+#
+#Global routing data preparation is done on Sun Dec 13 19:06:50 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2362.37 (MB), peak = 2362.52 (MB)
+#
+#
+#Global routing initialization is done on Sun Dec 13 19:06:50 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2362.37 (MB), peak = 2362.52 (MB)
+#
+#start global routing iteration 1...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2362.71 (MB), peak = 2362.71 (MB)
+#
+#start global routing iteration 2...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2362.71 (MB), peak = 2362.71 (MB)
+#
+#
+#Total number of trivial nets (e.g. < 2 pins) = 90 (skipped).
+#Total number of routable nets = 801.
+#Total number of nets in the design = 891.
+#
+#801 routable nets have routed wires.
+#3 detail routed (routable) nets have been constrained (e.g. have preferred extra spacing, require shielding etc.)
+#
+#Routed nets constraints summary:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default               2  
+#     CTS_2W2S               0  
+#-----------------------------
+#        Total               2  
+#-----------------------------
+#
+#Routing constraints summary of the whole design:
+#---------------------------------------------------------
+#        Rules   Pref Layer   Avoid Detour   Unconstrained  
+#---------------------------------------------------------
+#      Default            0              0             798  
+#     CTS_2W2S            3              3               0  
+#---------------------------------------------------------
+#        Total            3              3             798  
+#---------------------------------------------------------
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon          
+#                  #Gcell    %Gcell
+#     Layer           (1)   OverCon
+#  --------------------------------
+#  Metal1        0(0.00%)   (0.00%)
+#  Metal2        0(0.00%)   (0.00%)
+#  Metal3        0(0.00%)   (0.00%)
+#  Metal4        0(0.00%)   (0.00%)
+#  Metal5        0(0.00%)   (0.00%)
+#  TopMetal1      0(0.00%)   (0.00%)
+#  TopMetal2      0(0.00%)   (0.00%)
+#  --------------------------------
+#     Total      0(0.00%)   (0.00%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 1
+#  Overflow after GR: 0.00% H + 0.00% V
+#
+#Complete Global Routing.
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29080 um.
+#Total half perimeter of net bounding box = 26638 um.
+#Total wire length on LAYER Metal1 = 696 um.
+#Total wire length on LAYER Metal2 = 7304 um.
+#Total wire length on LAYER Metal3 = 8839 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4655
+#Up-Via Summary (total 4655):
+#           
+#-----------------------
+# Metal1           2476
+# Metal2           1728
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4655 
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Max overcon = 0 track.
+#Total overcon = 0.00%.
+#Worst layer Gcell overcon rate = 0.00%.
+#
+#Global routing statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.70 (MB)
+#Total memory = 2362.71 (MB)
+#Peak memory = 2363.13 (MB)
+#
+#Finished global routing on Sun Dec 13 19:06:50 2026
+#
+#
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2362.71 (MB), peak = 2363.13 (MB)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#Start Track Assignment.
+#Done with 0 horizontal wires in 1 hboxes and 1 vertical wires in 1 hboxes.
+#Done with 0 horizontal wires in 1 hboxes and 0 vertical wires in 1 hboxes.
+#Complete Track Assignment.
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29080 um.
+#Total half perimeter of net bounding box = 26638 um.
+#Total wire length on LAYER Metal1 = 696 um.
+#Total wire length on LAYER Metal2 = 7304 um.
+#Total wire length on LAYER Metal3 = 8839 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4655
+#Up-Via Summary (total 4655):
+#           
+#-----------------------
+# Metal1           2476
+# Metal2           1728
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4655 
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2365.30 (MB), peak = 2365.73 (MB)
+#
+#number of short segments in preferred routing layers
+#	
+#	
+#
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:10
+#Elapsed time = 00:00:10
+#Increased memory = 118.82 (MB)
+#Total memory = 2365.33 (MB)
+#Peak memory = 2365.73 (MB)
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#
+#Start Detail Routing..
+#start initial detail routing ...
+# ECO: 4.00% of the total area was rechecked for DRC, and 4.00% required routing.
+#   number of violations = 0
+#1 out of 741 instances (0.1%) need to be verified(marked ipoed), dirty area = 0.0%.
+#0.00% of the total area is being checked for drcs
+#0.0% of the total area was checked
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2371.93 (MB), peak = 2404.46 (MB)
+#Complete Detail Routing.
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29082 um.
+#Total half perimeter of net bounding box = 26638 um.
+#Total wire length on LAYER Metal1 = 695 um.
+#Total wire length on LAYER Metal2 = 7309 um.
+#Total wire length on LAYER Metal3 = 8838 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4656
+#Up-Via Summary (total 4656):
+#           
+#-----------------------
+# Metal1           2477
+# Metal2           1728
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4656 
+#
+#Total number of DRC violations = 0
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 6.20 (MB)
+#Total memory = 2371.53 (MB)
+#Peak memory = 2404.46 (MB)
+#
+#start routing for process antenna violation fix ...
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "7".
+#WARNING (EMS-27) Message (NRIF-95) has exceeded the current message display limit of 20.
+#To increase the message display limit, refer to the product command reference manual.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2371.73 (MB), peak = 2404.46 (MB)
+#
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29082 um.
+#Total half perimeter of net bounding box = 26638 um.
+#Total wire length on LAYER Metal1 = 695 um.
+#Total wire length on LAYER Metal2 = 7309 um.
+#Total wire length on LAYER Metal3 = 8838 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4656
+#Up-Via Summary (total 4656):
+#           
+#-----------------------
+# Metal1           2477
+# Metal2           1728
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4656 
+#
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#
+#
+#Total number of nets with non-default rule or having extra spacing = 3
+#Total wire length = 29082 um.
+#Total half perimeter of net bounding box = 26638 um.
+#Total wire length on LAYER Metal1 = 695 um.
+#Total wire length on LAYER Metal2 = 7309 um.
+#Total wire length on LAYER Metal3 = 8838 um.
+#Total wire length on LAYER Metal4 = 12061 um.
+#Total wire length on LAYER Metal5 = 179 um.
+#Total wire length on LAYER TopMetal1 = 0 um.
+#Total wire length on LAYER TopMetal2 = 0 um.
+#Total number of vias = 4656
+#Up-Via Summary (total 4656):
+#           
+#-----------------------
+# Metal1           2477
+# Metal2           1728
+# Metal3            434
+# Metal4             17
+#-----------------------
+#                  4656 
+#
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#
+#route_detail Statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 6.40 (MB)
+#Total memory = 2371.73 (MB)
+#Peak memory = 2404.46 (MB)
+#
+#route_global_detail statistics:
+#Cpu time = 00:00:10
+#Elapsed time = 00:00:10
+#Increased memory = 46.91 (MB)
+#Total memory = 2293.90 (MB)
+#Peak memory = 2404.46 (MB)
+#Number of warnings = 22
+#Total number of warnings = 48
+#Number of fails = 0
+#Total number of fails = 0
+#Complete route_global_detail on Sun Dec 13 19:06:51 2026
+#
+#
+#  Scalability Statistics
+#
+#-------------------------+---------+-------------+------------+
+#  ecoRoute               | cpu time| elapsed time| scalability|
+#-------------------------+---------+-------------+------------+
+#  Pre Callback           | 00:00:00|     00:00:00|         1.0|
+#  Post Callback          | 00:00:00|     00:00:00|         1.0|
+#  Timing Data Generation | 00:00:00|     00:00:00|         1.0|
+#  DB Import              | 00:00:00|     00:00:00|         1.0|
+#  DB Export              | 00:00:00|     00:00:00|         1.0|
+#  Cell Pin Access        | 00:00:00|     00:00:00|         1.0|
+#  Data Preparation       | 00:00:10|     00:00:10|         1.0|
+#  Global Routing         | 00:00:00|     00:00:00|         1.0|
+#  Track Assignment       | 00:00:00|     00:00:00|         1.0|
+#  Detail Routing         | 00:00:00|     00:00:00|         1.0|
+#  Antenna Fixing         | 00:00:00|     00:00:00|         1.0|
+#  Entire Command         | 00:00:10|     00:00:10|         1.0|
+#-------------------------+---------+-------------+------------+
+#
+**WARN: (IMPSP-5217):	add_fillers command is running on a postRoute database. It is recommended to be followed by eco_route -target command to make the DRC clean.
+Type 'man IMPSP-5217' for more detail.
+**Info: (IMPSP-2055): Transparent Filler Flow is OFF !
+
+INFO: Restore Filler Flow is ON!
+*INFO: Total 2934 filler insts restored.
+For 2934 new insts, *INFO: Adding fillers to top-module.
+*INFO:   Added 1626 filler insts (cell sg13g2_decap_4 / prefix FILLER).
+*INFO:   Added 1313 filler insts (cell sg13g2_fill_1 / prefix FILLER).
+*INFO: Total 2939 filler insts added - prefix FILLER (CPU: 0:00:00.1).
+For 5 new insts, Begin checking placement ... (start mem=2639.5M, init mem=2639.6M)
+*info: Placed = 3680           (Fixed = 2)
+*info: Unplaced = 0           
+Placement Density:100.00%(25376/25376)
+Placement Density (including fixed std cells):100.00%(25376/25376)
+Finished check_place (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=2639.6M)
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sun Dec 13 19:06:51 2026
+
+Design Name: blockB
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (200.1600, 199.9200)
+Error Limit = 1000; Warning Limit = 50
+Check all nets
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Sun Dec 13 19:06:51 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+#-check_only all                         # enums={all regular special selected_net selected cell default}, default=regular+special, user setting
+#-check_same_via_cell true               # bool, default=false, user setting
+#-report ./reports/ECO.resize_inv4_01/drc.rpt # string, default="", user setting
+ *** Starting Verify DRC (MEM: 2639.6) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+
+  Verification Complete : 0 Viols.
+
+ *** End Verify DRC (CPU TIME: 0:00:00.2  ELAPSED TIME: 0:00:00.0  MEM: 260.1M) ***
+
+Extraction called for design 'blockB' of instances=3680 and nets=891 using extraction engine 'pre_route' .
+pre_route RC Extraction called for design blockB.
+RC Extraction called in multi-corner(1) mode.
+**WARN: (IMPEXT-6197):	The Cap table file is not specified. This will result in lower parasitic accuracy when using pre_route extraction or post_route extraction with effort level 'low'. It is recommended to generate the Cap table file using the 'write_cap_table' command and specify it before extraction using 'create_rc_corner/update_rc_corner -cap_table'.
+Type 'man IMPEXT-6197' for more detail.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.0  Real Time: 0:00:00.0  MEM: 2917.676M)
+**WARN: (IMPOPT-3542):	Option '-post_route' is ignored when used with '-report_only'. The two options used are not compatible. To avoid this message just use the '-report_only' option alone.
+*** time_design #3 [begin] () : totSession cpu/real = 0:01:20.3/0:01:05.9 (1.2), mem = 2917.7M
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2318.22)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2332.27 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2332.27 CPU=0:00:00.2 REAL=0:00:00.0)
+*** Done Building Timing Graph (cpu=0:00:00.4 real=0:00:01.0 totSessionCpu=0:01:21 mem=2758.4M)
+
+------------------------------------------------------------------
+         time_design Summary
+------------------------------------------------------------------
+
+Setup views included:
+ typ 
+
++--------------------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):|  3.106  |  4.802  |  3.106  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+|          All Paths:|   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+|typ                 |  3.106  |  4.802  |  3.106  |
+|                    |  0.000  |  0.000  |  0.000  |
+|                    |    0    |    0    |    0    |
+|                    |   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      9 (9)       |    -30     |     11 (11)      |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 44.108%
+       (100.000% with Fillers)
+------------------------------------------------------------------
+Reported timing to dir ./reports/ECO.resize_inv4_01
+Total CPU time: 0.82 sec
+Total Real time: 2.0 sec
+Total Memory Usage: 2694.640625 Mbytes
+*** time_design #3 [finish] () : cpu/real = 0:00:00.8/0:00:01.7 (0.5), totSession cpu/real = 0:01:21.1/0:01:07.6 (1.2), mem = 2694.6M
+**WARN: (IMPOPT-3542):	Option '-post_route' is ignored when used with '-report_only'. The two options used are not compatible. To avoid this message just use the '-report_only' option alone.
+*** time_design #4 [begin] () : totSession cpu/real = 0:01:21.1/0:01:07.6 (1.2), mem = 2694.6M
+Saving timing graph ...
+Done save timing graph
+OPTC: user 20.0
+Starting delay calculation for Hold views
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2351.28)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2361.56 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2361.56 CPU=0:00:00.2 REAL=0:00:00.0)
+*** Done Building Timing Graph (cpu=0:00:00.5 real=0:00:01.0 totSessionCpu=0:01:22 mem=2765.3M)
+Restoring timing graph ...
+AAE_INFO: Resetting and re-constructing cache for AAE clocks ...
+Done restore timing graph
+
+------------------------------------------------------------------
+         time_design Summary
+------------------------------------------------------------------
+
+Hold views included:
+ typ 
+
++--------------------+---------+---------+---------+
+|     Hold mode      |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):|  0.122  |  0.296  |  0.122  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+|          All Paths:|   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+|typ                 |  0.122  |  0.296  |  0.122  |
+|                    |  0.000  |  0.000  |  0.000  |
+|                    |    0    |    0    |    0    |
+|                    |   224   |   112   |   224   |
++--------------------+---------+---------+---------+
+
+Density: 44.108%
+       (100.000% with Fillers)
+------------------------------------------------------------------
+Reported timing to dir ./reports/ECO.resize_inv4_01
+Total CPU time: 1.75 sec
+Total Real time: 2.0 sec
+Total Memory Usage: 2686.453125 Mbytes
+*** time_design #4 [finish] () : cpu/real = 0:00:01.8/0:00:01.9 (0.9), totSession cpu/real = 0:01:22.9/0:01:09.5 (1.2), mem = 2686.5M
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2331.03)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2343.08 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2343.08 CPU=0:00:00.2 REAL=0:00:00.0)
+#% Begin save design ... (date=12/13 19:06:56, mem=2308.2M)
+% Begin Save ccopt configuration ... (date=12/13 19:06:56, mem=2308.2M)
+% End Save ccopt configuration ... (date=12/13 19:06:56, total cpu=0:00:00.1, real=0:00:00.0, peak res=2308.8M, current mem=2308.8M)
+% Begin Save netlist data ... (date=12/13 19:06:56, mem=2308.8M)
+Writing Binary DB to ./db/DB.blockB.ECO.resize_inv4_01.enc/blockB.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/13 19:06:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=2308.8M, current mem=2308.8M)
+Saving symbol-table file ...
+Saving congestion map file ./db/DB.blockB.ECO.resize_inv4_01.enc/blockB.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/13 19:06:56, mem=2309.0M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/13 19:06:56, total cpu=0:00:00.3, real=0:00:00.0, peak res=2309.7M, current mem=2309.7M)
+Saving preference file ./db/DB.blockB.ECO.resize_inv4_01.enc/gui.pref.tcl ...
+Saving mode setting ...
+Saving root attributes to be loaded post write_db ...
+Saving global file ...
+Saving root attributes to be loaded previous write_db ...
+% Begin Save floorplan data ... (date=12/13 19:06:58, mem=2311.7M)
+Saving floorplan file ...
+Convert 0 swires and 0 svias from compressed groups
+% End Save floorplan data ... (date=12/13 19:06:58, total cpu=0:00:00.0, real=0:00:00.0, peak res=2311.7M, current mem=2311.7M)
+Saving PG file ./db/DB.blockB.ECO.resize_inv4_01.enc/blockB.pg.gz, version#2, (Created by Innovus v23.10-p003_1 on Sun Dec 13 19:06:58 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2689.2M) ***
+*info - save blackBox cells to lef file ./db/DB.blockB.ECO.resize_inv4_01.enc/blockB.bbox.lef
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/13 19:06:58, mem=2311.7M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/13 19:06:58, total cpu=0:00:00.0, real=0:00:00.0, peak res=2311.7M, current mem=2311.7M)
+% Begin Save routing data ... (date=12/13 19:06:58, mem=2311.7M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2689.2M) ***
+% End Save routing data ... (date=12/13 19:06:58, total cpu=0:00:00.1, real=0:00:00.0, peak res=2311.8M, current mem=2311.8M)
+Saving property file ./db/DB.blockB.ECO.resize_inv4_01.enc/blockB.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2692.2M) ***
+#Saving pin access data to file ./db/DB.blockB.ECO.resize_inv4_01.enc/blockB.apa ...
+#
+% Begin Save power constraints data ... (date=12/13 19:06:59, mem=2312.0M)
+% End Save power constraints data ... (date=12/13 19:06:59, total cpu=0:00:00.1, real=0:00:00.0, peak res=2312.0M, current mem=2312.0M)
+typ
+**WARN: (GLOBAL-100):	Global 'timing_enable_backward_compatible_mmmc_mode' has become obsolete. It will be removed in the next release.
+**WARN: (GLOBAL-100):	Global 'timing_enable_backward_compatible_mmmc_mode' has become obsolete. It will be removed in the next release.
+Generated self-contained design DB.blockB.ECO.resize_inv4_01.enc
+typ
+typ
+func
+#% End save design ... (date=12/13 19:06:59, total cpu=0:00:02.5, real=0:00:03.0, peak res=2312.8M, current mem=2312.8M)
+/home/a.ryabov/work/digital_flow_2026/lab4/run/innovus_debug/db/DB.blockB.ECO.insert_buf4_01.enc/mmmc/modes/func/func.sdc
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   GLOBAL-100           2  Global '%s' has become obsolete. It will...
+*** Message Summary: 2 warning(s), 0 error(s)
+
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: blockB
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in Single mode...
+Start delay calculation (fullDC) (1 T). (MEM=2309.61)
+Total number of fetched objects 889
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2320.57 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2320.57 CPU=0:00:00.2 REAL=0:00:01.0)
+path data_in[0] -> summator_reg[11]/D: 35 insts -> ./reports/path_resize_inv4_01.gif
+ECO 'resize_inv4_01' done. Reports: ./reports/ECO.resize_inv4_01  DB: ./db/DB.blockB.ECO.resize_inv4_01.enc
+@file 86:
+@file 87: # ---- After the series: restore auto place/timing for ad-hoc edits ----------
+@file 88: # set_db eco_refine_place  true
+@file 89: # set_db eco_update_timing true
+#@ End verbose source /home/a.ryabov/work/digital_flow_2026/lab4/flow_scripts/eco.tcl
+@file 5: exit
+
+*** Memory Usage v#2 (Current mem = 2771.488M, initial mem = 799.633M) ***
+*** Message Summary: 256 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:01:28, real=0:01:16, mem=2771.5M) ---

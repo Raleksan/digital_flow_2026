@@ -26,6 +26,15 @@ user_preplace
 # place std cells with opt, report setup hold time
 user_place
 
+# tie cells: netlist ties all 112 flop RESET_B pins to 1'b1 (sync reset in RTL);
+# without tie cells those pins stay physically unconnected (IMPDB-2136)
+set_db add_tieoffs_cells      {sg13g2_tiehi sg13g2_tielo}
+set_db add_tieoffs_max_fanout 8
+add_tieoffs
+set n_tie [llength [get_db insts -if {.base_cell.name == sg13g2_tie*}]]
+puts "Tie cells inserted: $n_tie"
+if {$n_tie == 0} { error "add_tieoffs inserted no tie cells" }
+
 # run CTS with opt
 user_clock_tree_synthesis
 
