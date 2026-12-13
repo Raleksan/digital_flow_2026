@@ -1,0 +1,83 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 21.14-s109_1 (64bit) 06/29/2022 09:53 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-13 20:33:38 (2026-Dec-13 17:33:38 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: processing_unit
+*
+*	Liberty Libraries used: 
+*	        view_worst: /home/d.zavarnitsyn/digital_flow_2026/lab4/../PDK//IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:       1.08 
+*
+*       Power View : view_worst
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile ./reports/R.Clock_tree_synthesis/report_power.rep
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.44075902 	   54.6127%
+Total Switching Power:       0.36540200 	   45.2755%
+Total Leakage Power:         0.00090246 	    0.1118%
+Total Power:                 0.80706347 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                        0.1152    0.005369   8.414e-05      0.1207       14.96 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                     0.3255        0.36   0.0008183      0.6864       85.04 
+Clock (Combinational)                  0           0           0           0           0 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                             0.4408      0.3654   0.0009025      0.8071         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                      1.08     0.4408      0.3654   0.0009025      0.8071         100 
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:     mul_18_31_g6885__5526 (sg13g2_xnor2_1):         0.004401 
+*                Highest Leakage Power:             valid_out_reg (sg13g2_dfrbp_1):        2.556e-06 
+*          Total Cap:      1.31551e-11 F
+*          Total instances in design:  1359
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

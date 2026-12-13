@@ -26,13 +26,16 @@ proc user_clock_tree_synthesis {args} \
 
     create_clock_tree_spec -out_file ccopt_default.spec
     source ccopt_default.spec  
-    clock_opt_design 
+    ccopt_design
 
     # ------------------
     # reports
     # ------------------
     time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
     time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    report_timing -late -path_type full_clock -max_paths 1 > ./reports/R.${STAGE}/setup_full_clock.rpt
+    report_timing -early -path_type full_clock -max_paths 1 > ./reports/R.${STAGE}/hold_full_clock.rpt
 
     user_reports
 
@@ -63,7 +66,9 @@ proc user_route {args} \
 
 
     route_design -global_detail
-    add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER 
+    add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER
+    route_eco -fix_drc
+    user_extract_rc
 
     # ------------------
     # reports
@@ -82,8 +87,18 @@ proc user_route {args} \
 
 proc user_write_spef {args} \
 {
-    all_rc_corners -active
-    write_parasitics -spef_file ./out/[get_db current_design .name].typ.spef.gz -rc_corner typ
+    set active_corners [all_rc_corners -active]
+    if {[llength $active_corners] == 0} {
+        error "SPEF export requires an active RC corner"
+    }
+    set rc_corner [lindex $active_corners 0]
+    if {"typ" in $active_corners} {
+        set rc_corner typ
+    }
+    puts "Active RC corners: $active_corners"
+    puts "SPEF RC corner: $rc_corner"
+    set design_name [get_db current_design .name]
+    write_parasitics -spef_file ./out/${design_name}.${rc_corner}.spef.gz -rc_corner $rc_corner
 }
 
 
@@ -215,6 +230,8 @@ proc user_extract_rc {args} \
     puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
         - [set STAGE "extract_rc"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
                   
+    set_db extract_rc_engine post_route
+    set_db extract_rc_effort_level low
     reset_parasitics
     extract_rc
 }
@@ -222,8 +239,19 @@ proc user_extract_rc {args} \
 
 proc user_sta {args} \
 {
-    time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta 
-    time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta -hold
+    set report_dir ./reports/final
+    file mkdir $report_dir
+
+    time_design -post_route -report_only -expanded_views \
+        -report_dir $report_dir -report_prefix final_setup
+    time_design -post_route -report_only -expanded_views -hold \
+        -report_dir $report_dir -report_prefix final_hold
+
+    report_timing -late -path_type full_clock -max_paths 1 > $report_dir/setup_full_clock.rpt
+    report_timing -early -path_type full_clock -max_paths 1 > $report_dir/hold_full_clock.rpt
+    check_place > $report_dir/check_place.rpt
+    check_connectivity -type all -out_file $report_dir/connectivity.rpt
+    check_drc -check_only all -out_file $report_dir/drc.rpt
 }
 
 proc user_write_netlist {args} \
@@ -243,21 +271,24 @@ proc user_write_sdf {sdf_view} \
 
 
 
-proc user_write_lib {setup_views hold_views } \
+proc user_write_lib {setup_views hold_views} \
 {
+    set design_name [get_db current_design .name]
+    set model_views [lsort -unique [concat $setup_views $hold_views]]
 
-    set_analysis_view -setup $setup_views -hold $hold_views
-
-    set list [concat $setup_views $hold_views]
-
-    foreach view $list {
-    write_timing_model \
-        -view $view \
-        -blackbox_2d -force -include_power_ground \
-        -lib_name [get_db current_design .name]_${view} -cell_name [get_db current_design .name] \
-        ./out/[get_db current_design .name]_${view}.lib
+    try {
+        foreach view $model_views {
+            set_analysis_view -setup [list $view] -hold [list $view]
+            user_extract_rc
+            write_timing_model \
+                -view $view \
+                -blackbox_2d -force -include_power_ground \
+                -lib_name ${design_name}_${view} -cell_name $design_name \
+                ./out/${design_name}_${view}.lib
+        }
+    } finally {
+        set_analysis_view -setup $setup_views -hold $hold_views
     }
-    
 }
 
 
@@ -328,6 +359,9 @@ proc user_place {args} \
     # ------------------
     time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
     time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    check_place > ./reports/R.${STAGE}/check_place.rpt
+    report_congestion -overflow > ./reports/R.${STAGE}/congestion.rpt
 
     user_reports
 

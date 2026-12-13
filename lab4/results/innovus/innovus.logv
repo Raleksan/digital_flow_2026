@@ -1,0 +1,53 @@
+[12/13 19:20:42      0s] 
+[12/13 19:20:42      0s] Cadence Innovus(TM) Implementation System.
+[12/13 19:20:42      0s] Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/13 19:20:42      0s] 
+[12/13 19:20:42      0s] Version:	v21.14-s109_1, built Wed Jun 29 09:53:08 PDT 2022
+[12/13 19:20:42      0s] Options:	-stylus 
+[12/13 19:20:42      0s] Date:		Sun Dec 13 19:20:42 2026
+[12/13 19:20:42      0s] Host:		miet-cad-edu (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (32cores*32cpus*Common KVM processor 512KB)
+[12/13 19:20:42      0s] OS:		CentOS Linux release 7.9.2009 (Core)
+[12/13 19:20:42      0s] 
+[12/13 19:20:42      0s] License:
+[12/13 19:20:42      0s] 		[19:20:42.185233] Configured Lic search path (21.01-s002): 5280@srv-eda-05
+[12/13 19:20:42      0s] 
+[12/13 19:20:42      0s] 		invs	Innovus Implementation System	21.1	checkout succeeded
+[12/13 19:20:42      0s] 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+[12/13 19:20:53     20s] 
+[12/13 19:20:53     20s] 
+[12/13 19:20:57     29s] Reset Parastics called with the command setExtractRCMode -reset[12/13 19:20:59     30s] **WARN: (IMPOPT-801):	Genus executable not found in PATH. Install Genus, add the path to the genus executable in the PATH variable and rerun Innovus.
+@(#)CDS: Innovus v21.14-s109_1 (64bit) 06/29/2022 09:53 (Linux 3.10.0-693.el7.x86_64)
+[12/13 19:21:00     32s] @(#)CDS: NanoRoute 21.14-s109_1 NR220628-1629/21_14-UB (database version 18.20.582) {superthreading v2.17}
+[12/13 19:21:00     32s] @(#)CDS: AAE 21.14-s031 (64bit) 06/29/2022 (Linux 3.10.0-693.el7.x86_64)
+[12/13 19:21:00     32s] @(#)CDS: CTE 21.14-s031_1 () Jun 22 2022 10:32:17 ( )
+[12/13 19:21:00     32s] @(#)CDS: SYNTECH 21.14-s014_1 () May 29 2022 20:47:50 ( )
+[12/13 19:21:00     32s] @(#)CDS: CPE v21.14-s062
+[12/13 19:21:00     32s] @(#)CDS: IQuantus/TQuantus 21.1.1-w001 (64bit) Wed Jun 1 22:42:35 PDT 2022 (Linux 3.10.0-693.el7.x86_64)
+[12/13 19:21:00     32s] @(#)CDS: OA 22.60-p074 Tue Apr 12 12:08:19 2022
+[12/13 19:21:00     32s] @(#)CDS: SGN 20.10-d001 (01-Jun-2020) (64 bit executable, Qt5.9.0)
+[12/13 19:21:00     32s] @(#)CDS: RCDB 11.15.0
+[12/13 19:21:00     32s] @(#)CDS: STYLUS 21.12-s008_1 (04/27/2022 03:28 PDT)
+[12/13 19:21:00     32s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_15362_miet-cad-edu_d.zavarnitsyn_pz77XB.
+
+[12/13 19:21:00     32s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_15362_miet-cad-edu_d.zavarnitsyn_pz77XB.
+[12/13 19:21:00     32s] 
+[12/13 19:21:00     32s] The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+[12/13 19:21:03     34s] 
+[12/13 19:21:03     34s] **INFO:  MMMC transition support version v31-84 
+[12/13 19:21:03     34s] 
+[12/13 19:21:06     37s] @innovus 1> 
+[12/13 19:21:21     39s] --------------------------------------------------------------------------------
+[12/13 19:21:21     39s] Exiting Innovus on Sun Dec 13 19:21:21 2026
+[12/13 19:21:21     39s]   Total CPU time:     0:00:40
+[12/13 19:21:21     39s]   Total real time:    0:00:41
+[12/13 19:21:21     39s]   Peak memory (main): 809.49MB
+[12/13 19:21:21     39s] 
+[12/13 19:21:21     39s] 
+[12/13 19:21:21     39s] *** Memory Usage v#1 (Current mem = 935.887M, initial mem = 376.109M) ***
+[12/13 19:21:21     39s] 
+[12/13 19:21:21     39s] *** Summary of all messages that are not suppressed in this session:
+[12/13 19:21:21     39s] Severity  ID               Count  Summary                                  
+[12/13 19:21:21     39s] WARNING   IMPOPT-801           1  Genus executable not found in PATH%s. In...
+[12/13 19:21:21     39s] *** Message Summary: 1 warning(s), 0 error(s)
+[12/13 19:21:21     39s] 
+[12/13 19:21:21     39s] --- Ending "Innovus" (totcpu=0:00:39.5, real=0:00:39.0, mem=935.9M) ---
