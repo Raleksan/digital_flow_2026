@@ -1,0 +1,586 @@
+#######################################################
+#                                                     
+#  Innovus Command Logging File                     
+#  Created on Sun Nov 29 18:21:26 2026                
+#                                                     
+#######################################################
+
+#@(#)CDS: Innovus v21.14-s109_1 (64bit) 06/29/2022 09:53 (Linux 3.10.0-693.el7.x86_64)
+#@(#)CDS: NanoRoute 21.14-s109_1 NR220628-1629/21_14-UB (database version 18.20.582) {superthreading v2.17}
+#@(#)CDS: AAE 21.14-s031 (64bit) 06/29/2022 (Linux 3.10.0-693.el7.x86_64)
+#@(#)CDS: CTE 21.14-s031_1 () Jun 22 2022 10:32:17 ( )
+#@(#)CDS: SYNTECH 21.14-s014_1 () May 29 2022 20:47:50 ( )
+#@(#)CDS: CPE v21.14-s062
+#@(#)CDS: IQuantus/TQuantus 21.1.1-w001 (64bit) Wed Jun 1 22:42:35 PDT 2022 (Linux 3.10.0-693.el7.x86_64)
+
+#@ source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/flow.innovus.fp.tcl
+#@ Begin verbose source (pre): source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/flow.innovus.fp.tcl
+#@ source $::env(FLOW_DIR)/steps.innovus.tcl
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/steps.innovus.tcl (pre)
+proc user_init_design {} \
+{
+ 
+    # ------------------
+    # Init design
+    # ------------------
+    if {[info exists ::env(TECH_SIZE)] && $::env(TECH_SIZE) ne ""} {
+        set_db design_process_node $::env(TECH_SIZE)
+    }
+
+    set_db init_netlist_files  $::env(ENV_NETLIST)
+    set_db init_lef_files      $::env(ENV_LEF_FILES)
+    set_db init_power_nets     $::env(ENV_POWER_NETS)
+    set_db init_ground_nets    $::env(ENV_GROUND_NETS)
+    set_db init_mmmc_files     $::env(ENV_MMMC)
+
+    read_mmmc     $::env(ENV_MMMC)
+    read_physical -lef $::env(ENV_LEF_FILES)
+
+    read_netlist  $::env(ENV_NETLIST) -top $::env(ENV_DESIGN)
+    init_design
+
+
+}
+proc user_read_floorplan {} {
+    # ----------------------------------------------------------
+    # Floorplan file Ã¡Ã¥Ã°Â¸Ã¬ Ã¨Ã§ ENV_FLOORPLAN_FILE (Ã±Ã¬. Makefile)
+    # ENV_INNOVUS_FP Â Ã½Ã²Ã® Ã¨Ã¬Ã¿ Ã§Ã Ã¯Ã³Ã±ÃªÃ Ã¥Ã¬Ã®Ã© Ã³Ã²Ã¨Ã«Ã¨Ã²Ã», ÃÃ Ã´Ã Ã©Ã« floorplan
+    # ----------------------------------------------------------
+    set fp_file ""
+
+    if {[info exists ::env(ENV_FLOORPLAN_FILE)] && $::env(ENV_FLOORPLAN_FILE) ne ""} {
+        set fp_file $::env(ENV_FLOORPLAN_FILE)
+    }
+
+    if {$fp_file eq ""} {
+        puts "WARN: ENV_FLOORPLAN_FILE is not set, skip read_floorplan"
+        return
+    }
+
+    if {![file exists $fp_file]} {
+        puts "WARN: floorplan file not found: $fp_file"
+        return
+    }
+
+    # ÃÃ¨Ã²Ã Ã¥Ã¬ floorplan
+    read_floorplan $fp_file
+
+    # ÃÃ®Ã¯Ã¨Ã°Ã³Ã¥Ã¬ Ã¨Ã±ÃµÃ®Ã¤Ã­Ã»Ã© .fp Ã¨ Ã¥Ã£Ã® .spr (Ã¥Ã±Ã«Ã¨ Ã¥Ã±Ã²Ã¼) Ã¢ ./in
+proc global_net {} \
+{
+    connect_global_net VDD -type pg_pin -pin_base_name vdd -inst_base_name *
+    connect_global_net VSS -type pg_pin -pin_base_name gnd -inst_base_name *
+    connect_global_net VSS -type pg_pin -pin_base_name vss -inst_base_name *
+
+
+
+}
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/steps.innovus.tcl
+user_init_design
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/data/processing_unit/mmmc.view (pre)
+set lib_list_worst {}
+lappend lib_list_worst " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib"
+create_rc_corner -name worst -temperature {125} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+create_library_set -name worst -timing $lib_list_worst
+create_opcond -name worst -process {1} -voltage {1.08} -temperature {125}
+create_timing_condition -name worst -opcond {worst} -library_sets {worst}
+create_delay_corner -name worst -timing_condition {worst} -rc_corner {worst}
+set lib_list_typ {}
+lappend lib_list_typ  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
+create_rc_corner -name typ -temperature {25} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+create_library_set -name typ -timing $lib_list_typ
+create_opcond -name typ -process {1} -voltage {1.20} -temperature {25}
+create_timing_condition -name typ -opcond {typ} -library_sets {typ}
+create_delay_corner -name typ -timing_condition {typ} -rc_corner {typ}
+set lib_list_best {}
+lappend lib_list_best  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_fast_1p32V_m40C.lib"
+create_rc_corner -name best -temperature {-40} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+create_library_set -name best -timing $lib_list_best
+create_opcond -name best -process {1} -voltage {1.32} -temperature {-40}
+create_timing_condition -name best -opcond {best} -library_sets {best}
+create_delay_corner -name best -timing_condition {best} -rc_corner {best}
+create_constraint_mode -name func -sdc_files "$::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc"
+create_analysis_view -name view_worst -constraint_mode {func} -delay_corner {worst}
+create_analysis_view -name view_best -constraint_mode {func} -delay_corner {best}
+set_analysis_view -setup {view_worst} -hold {view_best}
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/data/processing_unit/mmmc.view
+user_read_floorplan
+global_net
+gui_show
+gui_fit
+#@ End verbose source: /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/flow.innovus.fp.tcl
+set_layer_preference instanceCell -is_visible 1
+set_layer_preference instanceCell -is_selectable 1
+set_layer_preference instanceFunction -is_visible 1
+set_layer_preference instanceFunction -is_selectable 1
+set_layer_preference instanceStatus -is_visible 1
+set_layer_preference instanceStatus -is_selectable 1
+set_layer_preference layerBlk -is_visible 1
+set_layer_preference layerBlk -is_selectable 1
+gui_pan 2.44200 5.75900
+set_io_flow_flag 0
+create_floorplan -core_margins_by die -site CoreSite -stdcell_density_size 1 0.5 20.0 20.0 20.0 20.0
+set_io_flow_flag 0
+create_floorplan -site CoreSite -stdcell_density_size 0.968913612565 0.49961 20.16 20.16 20.16 20.16
+gui_pan -9.73200 123.56100
+gui_select -rect {37.87600 182.25300 80.50600 172.26500}
+set_db edit_wire_type regular
+gui_select -point {-131.42800 260.69300}
+set_db edit_wire_nets VDD
+edit_add_route_point 219.847 213.921
+edit_add_route_point 131.907 5.397
+edit_add_route_point 7.913 12.705
+edit_add_route_point 7.426 213.921
+edit_add_route_point 220.578 212.947
+edit_add_route_point 223.988 209.049
+edit_add_route_point 217.655 202.959
+edit_add_route_point 211.565 219.768
+edit_add_route_point 144.971 207.445
+edit_add_route_point 178.632 209.539
+edit_add_route_point 179.979 206.847
+edit_add_route_point 179.53 202.957
+edit_add_route_point 181.175 197.422
+edit_add_route_point 215.434 202.059
+edit_add_route_point -29.166 242.901
+eval_legacy { report_via -name_only -special }
+eval_legacy { report_via -name_only -special }
+eval_legacy { report_via -name_only -special }
+set_db edit_wire_type special
+set_db edit_wire_type patch
+set_db edit_wire_type regular
+set_db edit_wire_type special
+set_db edit_wire_type regular
+set_db edit_wire_via_rows 2
+set_db edit_wire_via_columns 2
+edit_add_route_point 14.817 208.941
+edit_add_route_point 47.58 207.595
+edit_add_route_point 48.328 210.287
+edit_add_route_point 48.328 210.287
+edit_add_route_point 73.162 207.894
+edit_add_route_point 78.997 207.744
+edit_add_route_point 21.4 198.918
+edit_add_route_point 21.1 201.76
+edit_add_route_point 24.691 210.287
+edit_add_route_point 71.965 206.099
+edit_add_route_point 105.776 204.752
+edit_add_route_point 103.831 212.232
+gui_select -next -point {103.831 211.035}
+edit_add_route_point 70.619 207.295
+edit_add_route_point 112.657 208.791
+gui_select -next -point {112.657 208.791}
+gui_select -next -point {112.657 208.791}
+gui_select -point {109.51600 208.49200}
+edit_add_route_point 12.872 209.39
+edit_add_route_point 48.777 207.894
+edit_add_route_point 52.068 203.705
+edit_add_route_point 223.214 213.279
+edit_add_route_point 168.609 211.035
+edit_add_route_point 92.611 215.374
+edit_add_route_point 96.949 204.004
+edit_add_route_point 81.39 183.957
+edit_add_route_point 81.989 201.76
+edit_add_route_point 81.989 202.209
+edit_end_route_point 81.989 202.209
+edit_add_route_point 99.193 204.154
+edit_add_route_point 92.91 202.957
+edit_add_route_point 100.988 201.461
+edit_move_routes -dx 17.118 -dy -6.341
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+set_db edit_wire_type special
+set_db edit_wire_width_horizontal 4
+set_db edit_wire_width_vertical 4
+edit_add_route_point 40.611 208.094
+edit_add_route_point 77.578 205.392
+edit_end_route_point 77.578 205.392
+edit_add_route_point 103.412 210.904
+edit_add_route_point 101.142 182.368
+edit_end_route_point 101.142 182.368
+gui_select -point {79.58200 192.15800}
+gui_pan -68.64400 146.72200
+gui_pan 8.90100 147.72500
+edit_add_route_point 82.501 171.348
+edit_add_route_point 79.83 150.492
+edit_add_route_point 79.83 150.492
+edit_add_route_point 80.339 173.383
+edit_add_route_point 77.414 148.839
+edit_end_route_point 77.414 148.839
+edit_add_route_point 71.819 159.649
+edit_end_route_point 71.819 159.649
+edit_add_route_point 95.345 159.776
+edit_add_route_point 65.333 160.92
+edit_end_route_point 65.333 160.92
+edit_add_route_point 92.569 153.777
+edit_add_route_point 69.942 153.777
+edit_add_route_point 69.942 153.777
+edit_add_route_point 69.942 153.777
+edit_add_route_point 91.553 155.752
+edit_add_route_point 71.353 155.413
+edit_end_route_point 71.353 155.413
+gui_select -point {80.58500 155.52700}
+gui_select -point {80.50300 155.44500}
+gui_select -rect {80.50300 155.97500 80.70700 153.61100}
+gui_select -point {89.39100 154.71100}
+delete_selected_from_floorplan
+gui_select -point {59.75200 166.16700}
+edit_add_route_point 64.359 169.102
+edit_add_route_point 100.887 169.959
+edit_end_route_point 100.887 169.959
+gui_select -point {80.58200 169.28400}
+gui_select -point {80.62100 168.76200}
+gui_select -point {89.48900 160.77500}
+gui_select -point {78.88500 172.52900}
+gui_select -point {73.70400 169.07500}
+gui_select -point {77.54200 163.02900}
+gui_select -point {79.22100 163.22100}
+gui_select -append -point {74.23200 168.49900}
+update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -selected_blocks 1 -add_vias 1 -top_layer TopMetal2
+update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -selected_blocks 1 -add_vias 1 -top_layer TopMetal2
+update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -selected_blocks 1 -add_vias 1 -top_layer TopMetal2
+gui_select -point {55.13700 165.57200}
+gui_select -point {78.40600 169.69800}
+gui_select -point {79.98900 169.02700}
+gui_select -point {80.08500 168.88300}
+gui_select -point {90.88000 168.73900}
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+gui_select -point {81.09200 166.14800}
+set_db edit_wire_type patch
+set_db edit_wire_type special
+set_db edit_wire_create_via_on_pin 0
+set_db edit_wire_create_crossover_vias 0
+gui_select -point {44.67800 177.90200}
+gui_select -point {79.84500 169.41000}
+delete_selected_from_floorplan
+edit_add_route_point 51.923 172.337
+edit_add_route_point 75.287 171.138
+edit_end_route_point 75.383 171.138
+edit_add_route_point 64.876 178.958
+edit_add_route_point 65.452 164.469
+edit_end_route_point 65.452 164.469
+gui_select -rect {51.26900 182.27300 81.66900 159.98400}
+update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -area {51.2 182.238 82.119 161.648} -add_vias 1 -top_layer TopMetal2
+update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -area {51.2 182.238 82.119 161.648} -add_vias 1 -top_layer TopMetal2
+gui_pan -1.00300 109.70200
+gui_select -point {65.35000 173.67500}
+gui_select -point {65.54100 173.54600}
+gui_select -point {65.60900 173.51200}
+gui_select -point {66.45600 174.31000}
+gui_select -point {66.53700 175.02000}
+gui_select -point {67.92300 173.53900}
+gui_select -point {65.80700 175.20500}
+gui_select -point {68.16200 173.29300}
+gui_select -point {65.73900 175.42300}
+gui_select -point {68.03200 173.29300}
+gui_select -point {65.27900 176.16400}
+gui_select -point {69.52600 172.81000}
+gui_select -point {69.37200 176.91800}
+gui_select -point {71.15000 167.48100}
+gui_pan 54.08400 182.55600
+gui_select -point {71.18000 180.85900}
+gui_select -point {71.18000 180.85900}
+gui_select -rect {44.34300 186.60200 91.05200 156.17200}
+delete_selected_from_floorplan
+set_db add_rings_target default
+set_db add_rings_extend_over_row 0
+set_db add_rings_ignore_rows 0
+set_db add_rings_avoid_short 0
+set_db add_rings_skip_shared_inner_ring none
+set_db add_rings_stacked_via_top_layer TopMetal2
+set_db add_rings_stacked_via_bottom_layer Metal1
+set_db add_rings_via_using_exact_crossover_size 1
+set_db add_rings_orthogonal_only true
+set_db add_rings_skip_via_on_pin {  standardcell }
+set_db add_rings_skip_via_on_wire_shape {  noshape }
+add_rings -nets {VDD VSS} -type core_rings -follow core -layer {top TopMetal1 bottom TopMetal1 left TopMetal2 right TopMetal2} -width {top 5 bottom 5 left 5 right 5} -spacing {top 1.64 bottom 1.64 left 2 right 2} -offset {top 5 bottom 5 left 5 right  5} -center 0 -threshold 0 -jog_distance 0 -snap_wire_center_to_grid none
+gui_pan 33.16200 123.90000
+gui_pan 7.25400 122.04700
+gui_pan -2.58200 163.57400
+set_db route_special_via_connect_to_shape { noshape }
+route_special -connect {block_pin pad_pin pad_ring core_pin floating_stripe} -layer_change_range { Metal1(1) TopMetal2(7) } -block_pin_target nearest_target -pad_pin_port_connect {all_port one_geom} -pad_pin_target nearest_target -core_pin_target first_after_row_end -floating_stripe_target {block_ring pad_ring ring stripe ring_pin block_pin followpin} -allow_jogging 1 -crossover_via_layer_range { Metal1(1) TopMetal2(7) } -nets { VDD VSS } -allow_layer_change 1 -block_pin use_lef -target_via_layer_range { Metal1(1) TopMetal2(7) }
+set_db route_special_via_connect_to_shape { noshape }
+route_special -connect {block_pin pad_pin pad_ring core_pin floating_stripe} -layer_change_range { Metal1(1) TopMetal2(7) } -block_pin_target nearest_target -pad_pin_port_connect {all_port one_geom} -pad_pin_target nearest_target -core_pin_target first_after_row_end -floating_stripe_target {block_ring pad_ring ring stripe ring_pin block_pin followpin} -allow_jogging 1 -crossover_via_layer_range { Metal1(1) TopMetal2(7) } -nets { VDD VSS } -allow_layer_change 1 -block_pin use_lef -target_via_layer_range { Metal1(1) TopMetal2(7) }
+gui_pan 75.03300 205.15900
+gui_select -point {16.59800 197.83900}
+gui_select -point {16.59800 197.83900}
+gui_select -point {31.77800 197.67600}
+gui_pan 79.28600 157.01100
+gui_select -point {230.23500 116.08800}
+gui_pan 4.35300 128.16800
+split_row -area 122.655 32.76 166.806 73.802
+split_row -area 122.655 32.76 166.806 73.802
+gui_select -point {-14.30000 117.52900}
+gui_select -point {1095131.08500 -404249.62900}
+set_layer_preference Metal1 -is_visible 0
+set_layer_preference Metal1 -is_visible 1
+set_layer_preference Metal1 -is_visible 0
+gui_pan -1.64600 33.68000
+split_row -area 90.197 41.224 146.706 94.114
+gui_select -point {-15.45900 157.50100}
+gui_select -rect {66.82300 119.50200 69.51500 118.45500}
+gui_select -point {93.45200 95.41600}
+gui_select -point {92.70400 96.01400}
+gui_select -point {91.80600 95.26600}
+gui_select -rect {89.26300 93.62100 112.90000 78.96000}
+init_core_rows
+gui_select -point {-51.03400 40.17900}
+gui_select -point {102.92400 45.78200}
+gui_select -point {-91.47300 -29.49200}
+init_core_rows
+set_layer_preference Metal1 -is_visible 1
+set_layer_preference Metal1 -is_visible 0
+set_layer_preference Metal1 -is_visible 1
+gui_select -point {284.45800 112.87000}
+gui_pan 13.04500 108.57100
+set_partition_pin_status -partition processing_unit -pins {data_a[0]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[1]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[2]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[3]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[4]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[5]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[6]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[7]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[8]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[9]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[10]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[11]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[12]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[13]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[14]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_a[15]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[0]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[1]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[2]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[3]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[4]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[5]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[6]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[7]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[8]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[9]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[10]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[11]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[12]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[13]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[14]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {data_b[15]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {operation[0]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins {operation[1]} -status unplaced -quiet
+set_partition_pin_status -partition processing_unit -pins valid_in -status unplaced -quiet
+gui_select -point {-0.79100 65.15900}
+gui_select -point {0.42700 62.96700}
+set_db assign_pins_edit_in_batch true
+edit_pin -fix_overlap 1 -spread_direction clockwise -side Left -layer 1 -spread_type side -pin {{data_a[0]} {data_a[1]} {data_a[2]} {data_a[3]} {data_a[4]} {data_a[5]} {data_a[6]} {data_a[7]} {data_a[8]} {data_a[9]} {data_a[10]} {data_a[11]} {data_a[12]} {data_a[13]} {data_a[14]} {data_a[15]} {data_b[0]} {data_b[1]} {data_b[2]} {data_b[3]} {data_b[4]} {data_b[5]} {data_b[6]} {data_b[7]} {data_b[8]} {data_b[9]} {data_b[10]} {data_b[11]} {data_b[12]} {data_b[13]} {data_b[14]} {data_b[15]} {operation[0]} {operation[1]} valid_in}
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 0 -layer 1 -spread_type side -pin {{data_a[0]} {data_a[1]} {data_a[2]} {data_a[3]} {data_a[4]} {data_a[5]} {data_a[6]} {data_a[7]} {data_a[8]} {data_a[9]} {data_a[10]} {data_a[11]} {data_a[12]} {data_a[13]} {data_a[14]} {data_a[15]} {data_b[0]} {data_b[1]} {data_b[2]} {data_b[3]} {data_b[4]} {data_b[5]} {data_b[6]} {data_b[7]} {data_b[8]} {data_b[9]} {data_b[10]} {data_b[11]} {data_b[12]} {data_b[13]} {data_b[14]} {data_b[15]} {operation[0]} {operation[1]} valid_in}
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 0 -layer 1 -spread_type side -pin {{data_a[0]} {data_a[1]} {data_a[2]} {data_a[3]} {data_a[4]} {data_a[5]} {data_a[6]} {data_a[7]} {data_a[8]} {data_a[9]} {data_a[10]} {data_a[11]} {data_a[12]} {data_a[13]} {data_a[14]} {data_a[15]} {data_b[0]} {data_b[1]} {data_b[2]} {data_b[3]} {data_b[4]} {data_b[5]} {data_b[6]} {data_b[7]} {data_b[8]} {data_b[9]} {data_b[10]} {data_b[11]} {data_b[12]} {data_b[13]} {data_b[14]} {data_b[15]} {operation[0]} {operation[1]} valid_in}
+set_db assign_pins_edit_in_batch false
+gui_pan -4.32400 54.67300
+gui_pan 4.20000 188.07800
+gui_pan 13.44300 204.52500
+gui_pan 67.97800 203.44600
+set_db assign_pins_edit_in_batch true
+edit_pin -fix_overlap 1 -side Top -layer 1 -assign 0.0 0.0 -pin clk
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -unit micron -spread_direction clockwise -edge 1 -layer 1 -spread_type center -spacing 0.48 -pin clk
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -unit micron -spread_direction clockwise -edge 1 -layer 1 -spread_type center -spacing 0.48 -pin clk
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -fix_overlap 1 -unit micron -spread_direction clockwise -side Bottom -layer 1 -spread_type center -spacing 0.48 -pin rst_n
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -fix_overlap 1 -spread_direction clockwise -edge 2 -layer 1 -spread_type side -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -unit micron -spread_direction clockwise -edge 2 -layer 1 -spread_type center -spacing 0.48 -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 2 -layer 1 -spread_type range -offset_end 100 -offset_start 10 -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 2 -layer 1 -spread_type range -offset_end 208.88 -offset_start 23.21 -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+gui_pan 3.24600 -49.64100
+gui_pan -1.62200 -91.94200
+gui_pan -1.40600 -130.56500
+gui_pan -18.28700 95.51400
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+gui_pan 8.70500 30.29200
+gui_pan -13.47300 66.97800
+gui_pan -3.72900 144.94800
+gui_pan 71.89500 106.86000
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+gui_pan -2.70500 49.10000
+gui_pan -9.03800 -36.92200
+gui_pan -4.96400 -74.47200
+gui_pan 49.33200 13.41400
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+gui_pan -8.77900 5.35500
+gui_pan 1.95100 409.78500
+gui_pan 90.46900 340.28700
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+gui_pan 85.83700 214.46000
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+set_db assign_pins_edit_in_batch true
+set_db assign_pins_edit_in_batch false
+gui_pan -17.80100 111.92900
+gui_pan 0.25900 137.25500
+gui_pan -0.15100 134.87100
+gui_pan 40.44800 161.02100
+gui_pan 45.22200 158.38000
+gui_pan 14.18600 76.16700
+gui_pan -0.73600 58.03400
+gui_pan -75.24100 26.96600
+create_place_blockage -area 43.45500 133.35400 75.18300 171.18300 -type hard
+delete_selected_from_floorplan
+create_place_blockage -area 66.02400 157.27000 66.91600 159.30900 -type hard
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+update_floorplan_obj -obj 0x2b1b0825a048 -rects {65.76000 156.24000 82.20400 160.02000}
+delete_selected_from_floorplan
+delete_selected_from_floorplan
+create_place_blockage -area 36.07300 135.32100 86.50400 185.04800 -type hard
+gui_select -point {44.18400 173.23300}
+gui_select -point {44.18400 173.23300}
+gui_select -rect {264.32600 136.83900 266.04800 144.30500}

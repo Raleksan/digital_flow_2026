@@ -1,0 +1,146 @@
+#######################################################
+#                                                     
+#  Innovus Command Logging File                     
+#  Created on Sun Nov 29 20:02:25 2026                
+#                                                     
+#######################################################
+
+#@(#)CDS: Innovus v21.14-s109_1 (64bit) 06/29/2022 09:53 (Linux 3.10.0-693.el7.x86_64)
+#@(#)CDS: NanoRoute 21.14-s109_1 NR220628-1629/21_14-UB (database version 18.20.582) {superthreading v2.17}
+#@(#)CDS: AAE 21.14-s031 (64bit) 06/29/2022 (Linux 3.10.0-693.el7.x86_64)
+#@(#)CDS: CTE 21.14-s031_1 () Jun 22 2022 10:32:17 ( )
+#@(#)CDS: SYNTECH 21.14-s014_1 () May 29 2022 20:47:50 ( )
+#@(#)CDS: CPE v21.14-s062
+#@(#)CDS: IQuantus/TQuantus 21.1.1-w001 (64bit) Wed Jun 1 22:42:35 PDT 2022 (Linux 3.10.0-693.el7.x86_64)
+
+#@ source $::env(FLOW_DIR)/steps.innovus.tcl
+#@ Begin verbose source (pre): source $::env(FLOW_DIR)/steps.innovus.tcl
+proc user_init_design {} \
+{
+ 
+    # ------------------
+    # Init design
+    # ------------------
+    if {[info exists ::env(TECH_SIZE)] && $::env(TECH_SIZE) ne ""} {
+        set_db design_process_node $::env(TECH_SIZE)
+    }
+
+    set_db init_netlist_files  $::env(ENV_NETLIST)
+    set_db init_lef_files      $::env(ENV_LEF_FILES)
+    set_db init_power_nets     $::env(ENV_POWER_NETS)
+    set_db init_ground_nets    $::env(ENV_GROUND_NETS)
+    set_db init_mmmc_files     $::env(ENV_MMMC)
+
+    read_mmmc     $::env(ENV_MMMC)
+    read_physical -lef $::env(ENV_LEF_FILES)
+
+    read_netlist  $::env(ENV_NETLIST) -top $::env(ENV_DESIGN)
+    init_design
+
+
+}
+proc user_read_floorplan {} {
+    # ----------------------------------------------------------
+    # Floorplan file Ã¡Ã¥Ã°Â¸Ã¬ Ã¨Ã§ ENV_FLOORPLAN_FILE (Ã±Ã¬. Makefile)
+    # ENV_INNOVUS_FP Â Ã½Ã²Ã® Ã¨Ã¬Ã¿ Ã§Ã Ã¯Ã³Ã±ÃªÃ Ã¥Ã¬Ã®Ã© Ã³Ã²Ã¨Ã«Ã¨Ã²Ã», ÃÃ Ã´Ã Ã©Ã« floorplan
+    # ----------------------------------------------------------
+    set fp_file ""
+
+    if {[info exists ::env(ENV_FLOORPLAN_FILE)] && $::env(ENV_FLOORPLAN_FILE) ne ""} {
+        set fp_file $::env(ENV_FLOORPLAN_FILE)
+    }
+
+    if {$fp_file eq ""} {
+        puts "WARN: ENV_FLOORPLAN_FILE is not set, skip read_floorplan"
+        return
+    }
+
+    if {![file exists $fp_file]} {
+        puts "WARN: floorplan file not found: $fp_file"
+        return
+    }
+
+    # ÃÃ¨Ã²Ã Ã¥Ã¬ floorplan
+    read_floorplan $fp_file
+
+    # ÃÃ®Ã¯Ã¨Ã°Ã³Ã¥Ã¬ Ã¨Ã±ÃµÃ®Ã¤Ã­Ã»Ã© .fp Ã¨ Ã¥Ã£Ã® .spr (Ã¥Ã±Ã«Ã¨ Ã¥Ã±Ã²Ã¼) Ã¢ ./in
+proc global_net {} \
+{
+    connect_global_net VDD -type pg_pin -pin_base_name vdd -inst_base_name *
+    connect_global_net VSS -type pg_pin -pin_base_name gnd -inst_base_name *
+    connect_global_net VSS -type pg_pin -pin_base_name vss -inst_base_name *
+
+
+
+}
+#@ End verbose source: /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/steps.innovus.tcl
+user_init_design
+#@ Begin verbose source (pre): 
+set lib_list_worst {}
+lappend lib_list_worst " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib"
+create_rc_corner -name worst -temperature {125} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+create_library_set -name worst -timing $lib_list_worst
+create_opcond -name worst -process {1} -voltage {1.08} -temperature {125}
+create_timing_condition -name worst -opcond {worst} -library_sets {worst}
+create_delay_corner -name worst -timing_condition {worst} -rc_corner {worst}
+set lib_list_typ {}
+lappend lib_list_typ  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
+create_rc_corner -name typ -temperature {25} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+create_library_set -name typ -timing $lib_list_typ
+create_opcond -name typ -process {1} -voltage {1.20} -temperature {25}
+create_timing_condition -name typ -opcond {typ} -library_sets {typ}
+create_delay_corner -name typ -timing_condition {typ} -rc_corner {typ}
+set lib_list_best {}
+lappend lib_list_best  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_fast_1p32V_m40C.lib"
+create_rc_corner -name best -temperature {-40} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+create_library_set -name best -timing $lib_list_best
+create_opcond -name best -process {1} -voltage {1.32} -temperature {-40}
+create_timing_condition -name best -opcond {best} -library_sets {best}
+create_delay_corner -name best -timing_condition {best} -rc_corner {best}
+create_constraint_mode -name func -sdc_files "$::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc"
+create_analysis_view -name view_worst -constraint_mode {func} -delay_corner {worst}
+create_analysis_view -name view_best -constraint_mode {func} -delay_corner {best}
+set_analysis_view -setup {view_worst} -hold {view_best}
+#@ End verbose source: /home/d.zavarnitsyn/digital_flow_2026/lab3/data/processing_unit/mmmc.view
+read_floorplan processing_unit_floorplan_4.fp
+gui_fit
+gui_pan -273.32000 -44.63700
+gui_select -point {1.43200 198.17100}
+gui_pan 65.84000 158.36400
+gui_select -point {38.69100 2.97200}
+gui_pan -11.15500 15.11300
+gui_select -point {5.79200 2.04400}
+gui_select -point {5.47100 -0.04300}
+gui_pan 36.07900 -25.00800
+gui_pan 58.32100 -34.23100
+gui_pan -37.20700 225.91900
+gui_select -point {15.01300 208.97900}
+gui_pan 44.30400 188.37700
+gui_select -point {221.07100 208.58800}
+gui_select -point {80.30100 222.04500}
+gui_select -point {51.54100 185.49300}
+gui_select -point {63.35000 217.86700}
+gui_select -point {62.86800 216.50200}
+gui_select -point {38.92800 215.29700}
+gui_select -rect {39.08900 216.74300 39.41000 218.18900}
+gui_select -point {39.41000 216.58200}
+gui_select -point {28.16400 215.37700}
+gui_pan 9.71200 87.34600
+gui_pan -45.08400 36.89800
+gui_pan -23.17500 171.78800
+update_floorplan_obj -obj 0x2b05cfe52020 -rects {13.92000 205.38000 209.76000 217.99200}
+update_floorplan_obj -obj 0x2b05cfe52020 -rects {14.099 206.699 209.939 218.039}
+update_floorplan_obj -obj 0x2b05cfe52020 -rects {12.887 205.308 208.727 216.648}
+update_floorplan_obj -obj 0x2b05cfe52020 -rects {13.209 206.806 209.049 218.146}
+gui_select -point {30.89300 215.33200}
+gui_pan 86.37100 207.60400
+gui_pan -9.23400 58.40200
+gui_pan -2.48500 139.75300
+gui_pan 9.07900 209.59900
+gui_pan 107.12900 210.32900
+gui_pan 3.40300 137.50800
+gui_pan 11.69800 98.67800
+gui_pan -0.77000 6.32500
+gui_pan 69.95100 37.03200
+gui_pan -15.04600 119.68100
+gui_pan 0.18100 130.56900

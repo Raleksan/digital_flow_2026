@@ -1,0 +1,1487 @@
+[11/29 18:21:09      0s] 
+[11/29 18:21:09      0s] Cadence Innovus(TM) Implementation System.
+[11/29 18:21:09      0s] Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+[11/29 18:21:09      0s] 
+[11/29 18:21:09      0s] Version:	v21.14-s109_1, built Wed Jun 29 09:53:08 PDT 2022
+[11/29 18:21:09      0s] Options:	-no_gui -stylus -files /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/flow.innovus.fp.tcl 
+[11/29 18:21:09      0s] Date:		Sun Nov 29 18:21:09 2026
+[11/29 18:21:09      0s] Host:		miet-cad-edu (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (32cores*32cpus*Common KVM processor 512KB)
+[11/29 18:21:09      0s] OS:		CentOS Linux release 7.9.2009 (Core)
+[11/29 18:21:09      0s] 
+[11/29 18:21:09      0s] License:
+[11/29 18:21:09      0s] 		[18:21:09.409515] Configured Lic search path (21.01-s002): 5280@srv-eda-01:5280@srv-eda-05:1717@srv-eda-01
+[11/29 18:21:09      0s] 
+[11/29 18:21:09      0s] 		invs	Innovus Implementation System	21.1	checkout succeeded
+[11/29 18:21:09      0s] 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+[11/29 18:21:19      9s] 
+[11/29 18:21:19      9s] 
+[11/29 18:21:23     14s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Innovus v21.14-s109_1 (64bit) 06/29/2022 09:53 (Linux 3.10.0-693.el7.x86_64)
+[11/29 18:21:26     16s] @(#)CDS: NanoRoute 21.14-s109_1 NR220628-1629/21_14-UB (database version 18.20.582) {superthreading v2.17}
+[11/29 18:21:26     16s] @(#)CDS: AAE 21.14-s031 (64bit) 06/29/2022 (Linux 3.10.0-693.el7.x86_64)
+[11/29 18:21:26     16s] @(#)CDS: CTE 21.14-s031_1 () Jun 22 2022 10:32:17 ( )
+[11/29 18:21:26     16s] @(#)CDS: SYNTECH 21.14-s014_1 () May 29 2022 20:47:50 ( )
+[11/29 18:21:26     16s] @(#)CDS: CPE v21.14-s062
+[11/29 18:21:26     16s] @(#)CDS: IQuantus/TQuantus 21.1.1-w001 (64bit) Wed Jun 1 22:42:35 PDT 2022 (Linux 3.10.0-693.el7.x86_64)
+[11/29 18:21:26     16s] @(#)CDS: OA 22.60-p074 Tue Apr 12 12:08:19 2022
+[11/29 18:21:26     16s] @(#)CDS: SGN 20.10-d001 (01-Jun-2020) (64 bit executable, Qt5.9.0)
+[11/29 18:21:26     16s] @(#)CDS: RCDB 11.15.0
+[11/29 18:21:26     16s] @(#)CDS: STYLUS 21.12-s008_1 (04/27/2022 03:28 PDT)
+[11/29 18:21:26     16s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_27335_miet-cad-edu_d.zavarnitsyn_R10rIl.
+
+[11/29 18:21:26     16s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_27335_miet-cad-edu_d.zavarnitsyn_R10rIl.
+[11/29 18:21:26     16s] 
+[11/29 18:21:26     16s] The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] **INFO:  MMMC transition support version v31-84 
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] #@ Processing -files option
+[11/29 18:21:28     18s] @innovus 1> source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/flow.innovus.fp.tcl
+[11/29 18:21:28     18s] #@ Begin verbose source (pre): source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/flow.innovus.fp.tcl
+[11/29 18:21:28     18s] @file 1: #  ___       _ _   
+[11/29 18:21:28     18s] @file 2: # |_ _|_ __ (_) |_ 
+[11/29 18:21:28     18s] @file 3: #  | || '_ \| | __|
+[11/29 18:21:28     18s] @file 4: #  | || | | | | |_ 
+[11/29 18:21:28     18s] @file 5: # |___|_| |_|_|\__|
+[11/29 18:21:28     18s] @file 6:
+[11/29 18:21:28     18s] @file 7: source $::env(FLOW_DIR)/steps.innovus.tcl
+[11/29 18:21:28     18s] #@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/steps.innovus.tcl (pre)
+[11/29 18:21:28     18s] @file 1: proc user_init_design {} \
+[11/29 18:21:28     18s] {
+[11/29 18:21:28     18s]  
+[11/29 18:21:28     18s]     # ------------------
+[11/29 18:21:28     18s]     # Init design
+[11/29 18:21:28     18s]     # ------------------
+[11/29 18:21:28     18s]     if {[info exists ::env(TECH_SIZE)] && $::env(TECH_SIZE) ne ""} {
+[11/29 18:21:28     18s]         set_db design_process_node $::env(TECH_SIZE)
+[11/29 18:21:28     18s]     }
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     set_db init_netlist_files  $::env(ENV_NETLIST)
+[11/29 18:21:28     18s]     set_db init_lef_files      $::env(ENV_LEF_FILES)
+[11/29 18:21:28     18s]     set_db init_power_nets     $::env(ENV_POWER_NETS)
+[11/29 18:21:28     18s]     set_db init_ground_nets    $::env(ENV_GROUND_NETS)
+[11/29 18:21:28     18s]     set_db init_mmmc_files     $::env(ENV_MMMC)
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     read_mmmc     $::env(ENV_MMMC)
+[11/29 18:21:28     18s]     read_physical -lef $::env(ENV_LEF_FILES)
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     read_netlist  $::env(ENV_NETLIST) -top $::env(ENV_DESIGN)
+[11/29 18:21:28     18s]     init_design
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] }
+[11/29 18:21:28     18s] @file 25:
+[11/29 18:21:28     18s] @file 26: proc user_read_floorplan {} {
+[11/29 18:21:28     18s]     # ----------------------------------------------------------
+[11/29 18:21:28     18s]     # Floorplan file Ã¡Ã¥Ã°Â¸Ã¬ Ã¨Ã§ ENV_FLOORPLAN_FILE (Ã±Ã¬. Makefile)
+[11/29 18:21:28     18s]     # ENV_INNOVUS_FP Â Ã½Ã²Ã® Ã¨Ã¬Ã¿ Ã§Ã Ã¯Ã³Ã±ÃªÃ Ã¥Ã¬Ã®Ã© Ã³Ã²Ã¨Ã«Ã¨Ã²Ã», ÃÃ Ã´Ã Ã©Ã« floorplan
+[11/29 18:21:28     18s]     # ----------------------------------------------------------
+[11/29 18:21:28     18s]     set fp_file ""
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     if {[info exists ::env(ENV_FLOORPLAN_FILE)] && $::env(ENV_FLOORPLAN_FILE) ne ""} {
+[11/29 18:21:28     18s]         set fp_file $::env(ENV_FLOORPLAN_FILE)
+[11/29 18:21:28     18s]     }
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     if {$fp_file eq ""} {
+[11/29 18:21:28     18s]         puts "WARN: ENV_FLOORPLAN_FILE is not set, skip read_floorplan"
+[11/29 18:21:28     18s]         return
+[11/29 18:21:28     18s]     }
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     if {![file exists $fp_file]} {
+[11/29 18:21:28     18s]         puts "WARN: floorplan file not found: $fp_file"
+[11/29 18:21:28     18s]         return
+[11/29 18:21:28     18s]     }
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     # ÃÃ¨Ã²Ã Ã¥Ã¬ floorplan
+[11/29 18:21:28     18s]     read_floorplan $fp_file
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     # ÃÃ®Ã¯Ã¨Ã°Ã³Ã¥Ã¬ Ã¨Ã±ÃµÃ®Ã¤Ã­Ã»Ã© .fp Ã¨ Ã¥Ã£Ã® .spr (Ã¥Ã±Ã«Ã¨ Ã¥Ã±Ã²Ã¼) Ã¢ ./in
+[11/29 18:21:28     18s]     if {![file exists ./in]} {
+[11/29 18:21:28     18s]         file mkdir ./in
+[11/29 18:21:28     18s]     }
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     file copy -force $fp_file ./in
+[11/29 18:21:28     18s]     puts "INFO: copied floorplan  -> ./in/[file tail $fp_file]"
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s]     set spr_file "${fp_file}.spr"
+[11/29 18:21:28     18s]     if {[file exists $spr_file]} {
+[11/29 18:21:28     18s]         file copy -force $spr_file ./in
+[11/29 18:21:28     18s]         puts "INFO: copied floorplan  -> ./in/[file tail $spr_file]"
+[11/29 18:21:28     18s]     }
+[11/29 18:21:28     18s] }
+[11/29 18:21:28     18s] @file 64:
+[11/29 18:21:28     18s] @file 65:
+[11/29 18:21:28     18s] @file 66: proc global_net {} \
+[11/29 18:21:28     18s] {
+[11/29 18:21:28     18s]     connect_global_net VDD -type pg_pin -pin_base_name vdd -inst_base_name *
+[11/29 18:21:28     18s]     connect_global_net VSS -type pg_pin -pin_base_name gnd -inst_base_name *
+[11/29 18:21:28     18s]     connect_global_net VSS -type pg_pin -pin_base_name vss -inst_base_name *
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] }
+[11/29 18:21:28     18s] @file 75:
+[11/29 18:21:28     18s] @file 76:
+[11/29 18:21:28     18s] #@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/steps.innovus.tcl
+[11/29 18:21:28     18s] @file 8:
+[11/29 18:21:28     18s] @file 9: user_init_design
+[11/29 18:21:28     18s] ##  Process: 130           (User Set)               
+[11/29 18:21:28     18s] ##     Node: (not set)                           
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] ##  Check design process and node:  
+[11/29 18:21:28     18s] ##  Design tech node is not set.
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] Applying the recommended capacitance filtering threshold values for 130nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.4.
+[11/29 18:21:28     18s] 	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+[11/29 18:21:28     18s] 	Capacitance filtering mode(extract_rc_cap_filter_mode option of the set_db) is 'relative_and_coupling' for all engines.
+[11/29 18:21:28     18s] 	The accuracy mode for post_route extract_rc_effort_level low extraction will be set to 'standard'.
+[11/29 18:21:28     18s] 	Default value for EffortLevel(extract_rc_effort_level option of the set_db) in post_route extraction mode is 'low'.
+[11/29 18:21:28     18s] #@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/data/processing_unit/mmmc.view (pre)
+[11/29 18:21:28     18s] @file 1: # ################
+[11/29 18:21:28     18s] @file 2: # WORST
+[11/29 18:21:28     18s] @file 3: # ################
+[11/29 18:21:28     18s] @file 4: set lib_list_worst {}
+[11/29 18:21:28     18s] @file 5:
+[11/29 18:21:28     18s] @file 6: lappend lib_list_worst " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib"
+[11/29 18:21:28     18s] @file 7:
+[11/29 18:21:28     18s] @@file 8: create_rc_corner -name worst -temperature {125} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+[11/29 18:21:28     18s] @@file 9: create_library_set -name worst -timing $lib_list_worst
+[11/29 18:21:28     18s] @@file 10: create_opcond -name worst -process {1} -voltage {1.08} -temperature {125}
+[11/29 18:21:28     18s] @@file 11: create_timing_condition -name worst -opcond {worst} -library_sets {worst}
+[11/29 18:21:28     18s] @@file 12: create_delay_corner -name worst -timing_condition {worst} -rc_corner {worst}
+[11/29 18:21:28     18s] @file 13:
+[11/29 18:21:28     18s] @file 14: # ################
+[11/29 18:21:28     18s] @file 15: # TYP
+[11/29 18:21:28     18s] @file 16: # ################
+[11/29 18:21:28     18s] @file 17: set lib_list_typ {}
+[11/29 18:21:28     18s] @file 18:
+[11/29 18:21:28     18s] @file 19: lappend lib_list_typ  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
+[11/29 18:21:28     18s] @file 20:
+[11/29 18:21:28     18s] @@file 21: create_rc_corner -name typ -temperature {25} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+[11/29 18:21:28     18s] @@file 22: create_library_set -name typ -timing $lib_list_typ
+[11/29 18:21:28     18s] @@file 23: create_opcond -name typ -process {1} -voltage {1.20} -temperature {25}
+[11/29 18:21:28     18s] @@file 24: create_timing_condition -name typ -opcond {typ} -library_sets {typ}
+[11/29 18:21:28     18s] @@file 25: create_delay_corner -name typ -timing_condition {typ} -rc_corner {typ}
+[11/29 18:21:28     18s] @file 26:
+[11/29 18:21:28     18s] @file 27: # ################
+[11/29 18:21:28     18s] @file 28: # BEST
+[11/29 18:21:28     18s] @file 29: # ################
+[11/29 18:21:28     18s] @file 30: set lib_list_best {}
+[11/29 18:21:28     18s] @file 31:
+[11/29 18:21:28     18s] @file 32: lappend lib_list_best  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_fast_1p32V_m40C.lib"
+[11/29 18:21:28     18s] @file 33:
+[11/29 18:21:28     18s] @@file 34: create_rc_corner -name best -temperature {-40} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+[11/29 18:21:28     18s] @@file 35: create_library_set -name best -timing $lib_list_best
+[11/29 18:21:28     18s] @@file 36: create_opcond -name best -process {1} -voltage {1.32} -temperature {-40}
+[11/29 18:21:28     18s] @@file 37: create_timing_condition -name best -opcond {best} -library_sets {best}
+[11/29 18:21:28     18s] @@file 38: create_delay_corner -name best -timing_condition {best} -rc_corner {best}
+[11/29 18:21:28     18s] @file 39:
+[11/29 18:21:28     18s] @file 40: # ################
+[11/29 18:21:28     18s] @file 41: # FINAL 
+[11/29 18:21:28     18s] @file 42: # ################
+[11/29 18:21:28     18s] @file 43:
+[11/29 18:21:28     18s] @@file 44: create_constraint_mode -name func -sdc_files "$::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc"
+[11/29 18:21:28     18s] @@file 45: create_analysis_view -name view_worst -constraint_mode {func} -delay_corner {worst}
+[11/29 18:21:28     18s] @@file 46: create_analysis_view -name view_best -constraint_mode {func} -delay_corner {best}
+[11/29 18:21:28     18s] @@file 47: set_analysis_view -setup {view_worst} -hold {view_best}
+[11/29 18:21:28     18s] #@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab3/data/processing_unit/mmmc.view
+[11/29 18:21:28     18s] Reading worst timing library '/home/d.zavarnitsyn/digital_flow_2026/PDK/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib' ...
+[11/29 18:21:28     18s] Read 78 cells in library 'sg13g2_stdcell_slow_1p08V_125C' 
+[11/29 18:21:28     18s] Reading best timing library '/home/d.zavarnitsyn/digital_flow_2026/PDK/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_fast_1p32V_m40C.lib' ...
+[11/29 18:21:28     18s] Read 78 cells in library 'sg13g2_stdcell_fast_1p32V_m40C' 
+[11/29 18:21:28     18s] Ending "PreSetAnalysisView" (total cpu=0:00:00.2, real=0:00:00.0, peak res=710.2M, current mem=676.0M)
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/lab3/../PDK//IHP_Open_PDK/sg13g2_stdcell/lef/sg13g2_tech.lef ...
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/lab3/../PDK//IHP_Open_PDK/sg13g2_stdcell/lef/sg13g2_stdcell.lef ...
+[11/29 18:21:28     18s] Set DBUPerIGU to M1 pitch 480.
+[11/29 18:21:28     18s] **WARN: (IMPLF-200):	Pin 'A' in macro 'sg13g2_antennanp' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/29 18:21:28     18s] Type 'man IMPLF-200' for more detail.
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] viaInitial starts at Sun Nov 29 18:21:28 2026
+[11/29 18:21:28     18s] viaInitial ends at Sun Nov 29 18:21:28 2026
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] ##  Check design process and node:  
+[11/29 18:21:28     18s] ##  Design tech node is not set.
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] #% Begin Load netlist data ... (date=11/29 18:21:28, mem=681.0M)
+[11/29 18:21:28     18s] *** Begin netlist parsing (mem=810.4M) ***
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_xor2_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_xor2_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_xnor2_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_xnor2_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_tielo' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_tielo' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_tiehi' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_tiehi' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_slgcp_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_slgcp_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_sighold' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_sighold' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_sdfbbp_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_sdfbbp_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or4_2' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or4_2' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or4_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or4_1' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or3_2' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or3_2' is defined in LEF but not in the timing library.
+[11/29 18:21:28     18s] Type 'man IMPVL-159' for more detail.
+[11/29 18:21:28     18s] **WARN: (EMS-27):	Message (IMPVL-159) has exceeded the current message display limit of 20.
+[11/29 18:21:28     18s] To increase the message display limit, refer to the product command reference manual.
+[11/29 18:21:28     18s] Created 78 new cells from 2 timing libraries.
+[11/29 18:21:28     18s] Reading netlist ...
+[11/29 18:21:28     18s] Backslashed names will retain backslash and a trailing blank character.
+[11/29 18:21:28     18s] Reading verilog netlist '/home/d.zavarnitsyn/digital_flow_2026/lab3/run/genus/outputs/syn_opt/processing_unit.v'
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] *** Memory Usage v#1 (Current mem = 813.359M, initial mem = 384.109M) ***
+[11/29 18:21:28     18s] *** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=813.4M) ***
+[11/29 18:21:28     18s] #% End Load netlist data ... (date=11/29 18:21:28, total cpu=0:00:00.0, real=0:00:00.0, peak res=685.8M, current mem=685.8M)
+[11/29 18:21:28     18s] Set top cell to processing_unit.
+[11/29 18:21:28     18s] Hooked 156 DB cells to tlib cells.
+[11/29 18:21:28     18s] Ending "BindLib:" (total cpu=0:00:00.0, real=0:00:00.0, peak res=687.7M, current mem=687.7M)
+[11/29 18:21:28     18s] Starting recursive module instantiation check.
+[11/29 18:21:28     18s] No recursion found.
+[11/29 18:21:28     18s] Building hierarchical netlist for Cell processing_unit ...
+[11/29 18:21:28     18s] *** Netlist is unique.
+[11/29 18:21:28     18s] Setting Std. cell height to 3780 DBU (smallest netlist inst).
+[11/29 18:21:28     18s] ** info: there are 157 modules.
+[11/29 18:21:28     18s] ** info: there are 1408 stdCell insts.
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] *** Memory Usage v#1 (Current mem = 870.832M, initial mem = 384.109M) ***
+[11/29 18:21:28     18s] Adjust TopMetal1 preferred direction offset from 1.64 to 0.
+[11/29 18:21:28     18s] Start create_tracks
+[11/29 18:21:28     18s] Generated pitch 2.52 in TopMetal1 is different from 2.28 defined in technology file in preferred direction.
+[11/29 18:21:28     18s] Extraction setup Started 
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] Trim Metal Layers:
+[11/29 18:21:28     18s] Initializing multi-corner RC extraction with 2 active RC Corners ...
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2773' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M5 and M6 is not defined in the capacitance table file. The via resistance of 4 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M6 and M7 is not defined in the capacitance table file. The via resistance of 2.2 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.135 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M6 is not defined in the cap table. Therefore, the LEF value 0.021 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M7 is not defined in the cap table. Therefore, the LEF value 0.0145 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2773' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M5 and M6 is not defined in the capacitance table file. The via resistance of 4 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2776):	The via resistance between layers M6 and M7 is not defined in the capacitance table file. The via resistance of 2.2 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+[11/29 18:21:28     18s] Type 'man IMPEXT-2776' for more detail.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.135 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M6 is not defined in the cap table. Therefore, the LEF value 0.021 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] **WARN: (IMPEXT-2766):	The sheet resistance for layer M7 is not defined in the cap table. Therefore, the LEF value 0.0145 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+[11/29 18:21:28     18s] Summary of Active RC-Corners : 
+[11/29 18:21:28     18s]  
+[11/29 18:21:28     18s]  Analysis View: view_worst
+[11/29 18:21:28     18s]     RC-Corner Name        : worst
+[11/29 18:21:28     18s]     RC-Corner Index       : 0
+[11/29 18:21:28     18s]     RC-Corner Temperature : 125 Celsius
+[11/29 18:21:28     18s]     RC-Corner Cap Table   : ''
+[11/29 18:21:28     18s]     RC-Corner PreRoute Res Factor         : 1
+[11/29 18:21:28     18s]     RC-Corner PreRoute Cap Factor         : 1
+[11/29 18:21:28     18s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[11/29 18:21:28     18s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[11/29 18:21:28     18s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[11/29 18:21:28     18s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+[11/29 18:21:28     18s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+[11/29 18:21:28     18s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+[11/29 18:21:28     18s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+[11/29 18:21:28     18s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+[11/29 18:21:28     18s]  
+[11/29 18:21:28     18s]  Analysis View: view_best
+[11/29 18:21:28     18s]     RC-Corner Name        : best
+[11/29 18:21:28     18s]     RC-Corner Index       : 1
+[11/29 18:21:28     18s]     RC-Corner Temperature : -40 Celsius
+[11/29 18:21:28     18s]     RC-Corner Cap Table   : ''
+[11/29 18:21:28     18s]     RC-Corner PreRoute Res Factor         : 1
+[11/29 18:21:28     18s]     RC-Corner PreRoute Cap Factor         : 1
+[11/29 18:21:28     18s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[11/29 18:21:28     18s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[11/29 18:21:28     18s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[11/29 18:21:28     18s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+[11/29 18:21:28     18s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+[11/29 18:21:28     18s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+[11/29 18:21:28     18s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+[11/29 18:21:28     18s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+[11/29 18:21:28     18s] 
+[11/29 18:21:28     18s] Trim Metal Layers:
+[11/29 18:21:28     18s] LayerId::1 widthSet size::1
+[11/29 18:21:28     18s] LayerId::2 widthSet size::1
+[11/29 18:21:28     18s] LayerId::3 widthSet size::1
+[11/29 18:21:28     18s] LayerId::4 widthSet size::1
+[11/29 18:21:28     18s] LayerId::5 widthSet size::1
+[11/29 18:21:28     18s] LayerId::6 widthSet size::1
+[11/29 18:21:28     18s] LayerId::7 widthSet size::1
+[11/29 18:21:28     18s] eee: pegSigSF::1.070000
+[11/29 18:21:28     18s] Updating RC grid for preRoute extraction ...
+[11/29 18:21:28     18s] Initializing multi-corner resistance tables ...
+[11/29 18:21:28     18s] eee: l::1 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[11/29 18:21:28     18s] eee: l::2 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[11/29 18:21:28     18s] eee: l::3 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[11/29 18:21:28     18s] eee: l::4 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[11/29 18:21:28     18s] eee: l::5 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[11/29 18:21:28     18s] eee: l::6 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[11/29 18:21:28     18s] eee: l::7 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[11/29 18:21:28     18s] {RT worst 0 7 7 {6 0} 1}
+[11/29 18:21:28     18s] eee: LAM: n=40 LLS=2-3 HLS=3-5 rDens=0.000000 uaWl=0.000000 uaWlH=0.000000 aWlH=0.000000 lMod=0 pMax=0.850000 pMod=82 wcR=0.533800 newSi=0.000000 wHLS=1.334500 siPrev=0 viaL=0.000000
+[11/29 18:21:28     18s] *Info: initialize multi-corner CTS.
+[11/29 18:21:28     19s] Ending "SetAnalysisView" (total cpu=0:00:00.0, real=0:00:00.0, peak res=953.7M, current mem=730.0M)
+[11/29 18:21:29     19s] Reading timing constraints file '/home/d.zavarnitsyn/digital_flow_2026/lab3/data/processing_unit/processing_unit.sdc' ...
+[11/29 18:21:29     19s] Current (total cpu=0:00:19.2, real=0:00:20.0, peak res=976.3M, current mem=976.3M)
+[11/29 18:21:29     19s] INFO (CTE): Constraints read successfully.
+[11/29 18:21:29     19s] Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=994.3M, current mem=994.3M)
+[11/29 18:21:29     19s] Current (total cpu=0:00:19.3, real=0:00:20.0, peak res=994.3M, current mem=994.3M)
+[11/29 18:21:29     19s] Tech dependent Parameter, Build TLibAnalyzer for: cellAreaConsiderPadding
+[11/29 18:21:29     19s] 
+[11/29 18:21:29     19s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) Begin ...
+[11/29 18:21:29     19s] Summary for sequential cells identification: 
+[11/29 18:21:29     19s]   Identified SBFF number: 3
+[11/29 18:21:29     19s]   Identified MBFF number: 0
+[11/29 18:21:29     19s]   Identified SB Latch number: 0
+[11/29 18:21:29     19s]   Identified MB Latch number: 0
+[11/29 18:21:29     19s]   Not identified SBFF number: 0
+[11/29 18:21:29     19s]   Not identified MBFF number: 0
+[11/29 18:21:29     19s]   Not identified SB Latch number: 0
+[11/29 18:21:29     19s]   Not identified MB Latch number: 0
+[11/29 18:21:29     19s]   Number of sequential cells which are not FFs: 7
+[11/29 18:21:29     19s] Total number of combinational cells: 62
+[11/29 18:21:29     19s] Total number of sequential cells: 10
+[11/29 18:21:29     19s] Total number of tristate cells: 6
+[11/29 18:21:29     19s] Total number of level shifter cells: 0
+[11/29 18:21:29     19s] Total number of power gating cells: 0
+[11/29 18:21:29     19s] Total number of isolation cells: 0
+[11/29 18:21:29     19s] Total number of power switch cells: 0
+[11/29 18:21:29     19s] Total number of pulse generator cells: 0
+[11/29 18:21:29     19s] Total number of always on buffers: 0
+[11/29 18:21:29     19s] Total number of retention cells: 0
+[11/29 18:21:29     19s] List of usable buffers: sg13g2_buf_1 sg13g2_buf_16 sg13g2_buf_2 sg13g2_buf_4 sg13g2_buf_8
+[11/29 18:21:29     19s] Total number of usable buffers: 5
+[11/29 18:21:29     19s] List of unusable buffers:
+[11/29 18:21:29     19s] Total number of unusable buffers: 0
+[11/29 18:21:29     19s] List of usable inverters: sg13g2_inv_1 sg13g2_inv_16 sg13g2_inv_2 sg13g2_inv_4 sg13g2_inv_8
+[11/29 18:21:29     19s] Total number of usable inverters: 5
+[11/29 18:21:29     19s] List of unusable inverters:
+[11/29 18:21:29     19s] Total number of unusable inverters: 0
+[11/29 18:21:29     19s] List of identified usable delay cells: sg13g2_dlygate4sd2_1 sg13g2_dlygate4sd1_1 sg13g2_dlygate4sd3_1
+[11/29 18:21:29     19s] Total number of identified usable delay cells: 3
+[11/29 18:21:29     19s] List of identified unusable delay cells:
+[11/29 18:21:29     19s] Total number of identified unusable delay cells: 0
+[11/29 18:21:29     19s] 
+[11/29 18:21:29     19s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) End ...
+[11/29 18:21:29     19s] 
+[11/29 18:21:29     19s] TimeStamp Deleting Cell Server Begin ...
+[11/29 18:21:29     19s] 
+[11/29 18:21:29     19s] TimeStamp Deleting Cell Server End ...
+[11/29 18:21:29     19s] Ending "Cell type marking" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1015.7M, current mem=1015.7M)
+[11/29 18:21:29     19s] 
+[11/29 18:21:29     19s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) Begin ...
+[11/29 18:21:29     19s] Summary for sequential cells identification: 
+[11/29 18:21:29     19s]   Identified SBFF number: 3
+[11/29 18:21:29     19s]   Identified MBFF number: 0
+[11/29 18:21:29     19s]   Identified SB Latch number: 0
+[11/29 18:21:29     19s]   Identified MB Latch number: 0
+[11/29 18:21:29     19s]   Not identified SBFF number: 0
+[11/29 18:21:29     19s]   Not identified MBFF number: 0
+[11/29 18:21:29     19s]   Not identified SB Latch number: 0
+[11/29 18:21:29     19s]   Not identified MB Latch number: 0
+[11/29 18:21:29     19s]   Number of sequential cells which are not FFs: 7
+[11/29 18:21:29     19s]  Visiting view : view_worst
+[11/29 18:21:29     19s]    : PowerDomain = none : Weighted F : unweighted  = 37.90 (1.000) with rcCorner = 0
+[11/29 18:21:29     19s]    : PowerDomain = none : Weighted F : unweighted  = 34.40 (1.000) with rcCorner = -1
+[11/29 18:21:29     19s]  Visiting view : view_best
+[11/29 18:21:29     19s]    : PowerDomain = none : Weighted F : unweighted  = 17.50 (1.000) with rcCorner = 1
+[11/29 18:21:29     19s]    : PowerDomain = none : Weighted F : unweighted  = 16.30 (1.000) with rcCorner = -1
+[11/29 18:21:29     19s] TLC MultiMap info (StdDelay):
+[11/29 18:21:29     19s]   : best + best + 1 + no RcCorner := 16.3ps
+[11/29 18:21:29     19s]   : best + best + 1 + best := 17.5ps
+[11/29 18:21:29     19s]   : worst + worst + 1 + no RcCorner := 34.4ps
+[11/29 18:21:29     19s]   : worst + worst + 1 + worst := 37.9ps
+[11/29 18:21:29     19s]  Setting StdDelay to: 37.9ps
+[11/29 18:21:29     19s] 
+[11/29 18:21:29     19s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) End ...
+[11/29 18:21:29     19s] @file 10: user_read_floorplan
+[11/29 18:21:29     19s] WARN: floorplan file not found: /home/d.zavarnitsyn/digital_flow_2026/lab3/data/processing_unit/floorplan/processing_unit.fp
+[11/29 18:21:29     19s] @file 11:
+[11/29 18:21:29     19s] @file 12: global_net
+[11/29 18:21:29     19s] **ERROR: (IMPDB-1221):	A Global Net Connection (GNC) is specified to connect the power pins with the 'vdd' name pattern to a global net.  Unable to establish connection because the 'power' pin with the name pattern doesn't match in any cell.  Check the pin name in the Lef file or liberty and ensure it is correct.
+[11/29 18:21:29     19s] **ERROR: (IMPDB-1221):	A Global Net Connection (GNC) is specified to connect the ground pins with the 'gnd' name pattern to a global net.  Unable to establish connection because the 'ground' pin with the name pattern doesn't match in any cell.  Check the pin name in the Lef file or liberty and ensure it is correct.
+[11/29 18:21:29     19s] **ERROR: (IMPDB-1221):	A Global Net Connection (GNC) is specified to connect the ground pins with the 'vss' name pattern to a global net.  Unable to establish connection because the 'ground' pin with the name pattern doesn't match in any cell.  Check the pin name in the Lef file or liberty and ensure it is correct.
+[11/29 18:21:29     19s] @file 13:
+[11/29 18:21:29     19s] @@file 14: gui_show
+[11/29 18:21:29     19s] @@file 15: gui_fit
+[11/29 18:21:29     19s] #@ End verbose source: /home/d.zavarnitsyn/digital_flow_2026/lab3/flow_scripts/flow.innovus.fp.tcl
+[11/29 18:21:29     19s] @innovus 2> set_layer_preference instanceCell -is_visible 1
+[11/29 18:21:34     24s] @innovus 3> set_layer_preference instanceCell -is_selectable 1
+[11/29 18:21:34     24s] @innovus 4> set_layer_preference instanceFunction -is_visible 1
+[11/29 18:21:34     24s] @innovus 5> set_layer_preference instanceFunction -is_selectable 1
+[11/29 18:21:34     24s] @innovus 6> set_layer_preference instanceStatus -is_visible 1
+[11/29 18:21:34     24s] @innovus 7> set_layer_preference instanceStatus -is_selectable 1
+[11/29 18:21:34     24s] @innovus 8> set_layer_preference layerBlk -is_visible 1
+[11/29 18:21:34     24s] @innovus 9> set_layer_preference layerBlk -is_selectable 1
+[11/29 18:21:34     24s] @innovus 10> gui_pan 2.44200 5.75900
+[11/29 18:21:52     26s] @innovus 11> set_io_flow_flag 0
+[11/29 18:22:22     29s] @innovus 12> create_floorplan -core_margins_by die -site CoreSite -stdcell_density_size 1 0.5 20.0 20.0 20.0 20.0
+[11/29 18:22:22     29s] Adjusting coreMargin left    to finFet grid (PlacementGrid) : after adjusting :20.16
+[11/29 18:22:22     29s] Adjusting coreMargin bottom  to finFet grid (PlacementGrid) : after adjusting :20.16
+[11/29 18:22:22     29s] Adjusting coreMargin right   to finFet grid (PlacementGrid) : after adjusting :20.16
+[11/29 18:22:22     29s] Adjusting coreMargin top     to finFet grid (PlacementGrid) : after adjusting :20.16
+[11/29 18:22:22     29s] Adjusting core size to PlacementGrid : width :183.36 height : 177.66
+[11/29 18:22:22     29s] Adjust TopMetal1 preferred direction offset from 1.64 to 0.
+[11/29 18:22:22     29s] Start create_tracks
+[11/29 18:22:22     29s] Generated pitch 2.52 in TopMetal1 is different from 2.28 defined in technology file in preferred direction.
+[11/29 18:22:22     29s] **WARN: (IMPFP-325):	Floorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+[11/29 18:22:22     29s] @innovus 13> set_io_flow_flag 0
+[11/29 18:22:23     29s] @innovus 14> create_floorplan -site CoreSite -stdcell_density_size 0.968913612565 0.49961 20.16 20.16 20.16 20.16
+[11/29 18:22:23     29s] Adjust TopMetal1 preferred direction offset from 1.64 to 0.
+[11/29 18:22:23     29s] Start create_tracks
+[11/29 18:22:23     29s] Generated pitch 2.52 in TopMetal1 is different from 2.28 defined in technology file in preferred direction.
+[11/29 18:22:23     29s] @innovus 15> gui_pan -9.73200 123.56100
+[11/29 18:22:24     30s] @innovus 16> gui_select -rect {37.87600 182.25300 80.50600 172.26500}
+[11/29 18:22:56     32s] @innovus 17> set_db edit_wire_type regular
+[11/29 18:23:10     33s] @innovus 18> **ERROR: (IMPSPR-55):	<e> to open Edit Route form to input net name(s).
+[11/29 18:23:23     35s] gui_select -point {-131.42800 260.69300}
+[11/29 18:23:23     35s] @innovus 19> **ERROR: (IMPSPR-55):	<e> to open Edit Route form to input net name(s).
+[11/29 18:24:37     41s] set_db edit_wire_nets {VDD}
+[11/29 18:24:37     41s] @innovus 20> edit_add_route_point 219.847 213.921
+[11/29 18:24:39     41s] #create default rule from bind_ndr_rule rule=0x2b1ae20dfc90 0x2b1b01152aa8
+[11/29 18:24:39     41s] #WARNING (NRDB-407) pitch for LAYER TopMetal1 is defined too small, reset to 2280
+[11/29 18:24:39     41s] ### import design signature (1): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 18:24:39     41s] @innovus 21> edit_add_route_point 131.907 5.397
+[11/29 18:24:45     43s] @innovus 22> edit_add_route_point 7.913 12.705
+[11/29 18:24:47     44s] @innovus 23> edit_add_route_point 7.426 213.921
+[11/29 18:24:48     44s] @innovus 24> edit_add_route_point 220.578 212.947
+[11/29 18:24:51     45s] @innovus 25> edit_add_route_point 223.988 209.049
+[11/29 18:24:52     45s] @innovus 26> edit_add_route_point 217.655 202.959
+[11/29 18:24:53     46s] @innovus 27> edit_add_route_point 211.565 219.768
+[11/29 18:24:56     47s] @innovus 28> edit_add_route_point 144.971 207.445
+[11/29 18:24:59     47s] @innovus 29> edit_add_route_point 178.632 209.539
+[11/29 18:25:00     48s] @innovus 30> edit_add_route_point 179.979 206.847
+[11/29 18:25:01     48s] @innovus 31> edit_add_route_point 179.53 202.957
+[11/29 18:25:03     48s] @innovus 32> edit_add_route_point 181.175 197.422
+[11/29 18:25:08     49s] @innovus 33> edit_add_route_point 215.434 202.059
+[11/29 18:25:21     52s] @innovus 34> edit_add_route_point -29.166 242.901
+[11/29 18:25:33     54s] @innovus 35> eval_legacy { report_via -name_only -special }
+[11/29 18:25:44     55s] @innovus 36> eval_legacy { report_via -name_only -special }
+[11/29 18:25:44     55s] @innovus 37> eval_legacy { report_via -name_only -special }
+[11/29 18:25:44     55s] @innovus 38> set_db edit_wire_type special
+[11/29 18:25:47     55s] @innovus 39> set_db edit_wire_type patch
+[11/29 18:25:48     55s] @innovus 40> set_db edit_wire_type regular
+[11/29 18:25:48     56s] @innovus 41> set_db edit_wire_type special
+[11/29 18:25:49     56s] @innovus 42> set_db edit_wire_type regular
+[11/29 18:25:49     56s] @innovus 43> set_db edit_wire_via_rows {2}
+[11/29 18:25:53     56s] @innovus 44> set_db edit_wire_via_columns {2}
+[11/29 18:25:53     56s] @innovus 45> edit_add_route_point 14.817 208.941
+[11/29 18:25:56     56s] @innovus 46> edit_add_route_point 47.58 207.595
+[11/29 18:25:56     57s] @innovus 47> edit_add_route_point 48.328 210.287
+[11/29 18:26:01     58s] @innovus 48> edit_add_route_point 48.328 210.287
+[11/29 18:26:02     58s] @innovus 49> edit_add_route_point 73.162 207.894
+[11/29 18:26:03     58s] @innovus 50> edit_add_route_point 78.997 207.744
+[11/29 18:26:06     59s] @innovus 51> edit_add_route_point 21.4 198.918
+[11/29 18:26:08     60s] @innovus 52> edit_add_route_point 21.1 201.76
+[11/29 18:26:08     60s] @innovus 53> edit_add_route_point 24.691 210.287
+[11/29 18:26:10     60s] @innovus 54> edit_add_route_point 71.965 206.099
+[11/29 18:26:14     61s] @innovus 55> edit_add_route_point 105.776 204.752
+[11/29 18:26:14     61s] @innovus 56> edit_add_route_point 103.831 212.232
+[11/29 18:26:16     62s] @innovus 57> gui_select -next -point {103.831 211.035}
+[11/29 18:26:17     62s] @innovus 58> edit_add_route_point 70.619 207.295
+[11/29 18:26:18     62s] @innovus 59> edit_add_route_point 112.657 208.791
+[11/29 18:26:19     62s] @innovus 60> gui_select -next -point {112.657 208.791}
+[11/29 18:26:20     62s] @innovus 61> gui_select -next -point {112.657 208.791}
+[11/29 18:26:20     62s] @innovus 62> gui_select -point {109.51600 208.49200}
+[11/29 18:26:24     63s] @innovus 63> edit_add_route_point 12.872 209.39
+[11/29 18:26:46     65s] @innovus 64> edit_add_route_point 48.777 207.894
+[11/29 18:26:47     66s] @innovus 65> edit_add_route_point 52.068 203.705
+[11/29 18:26:48     66s] @innovus 66> edit_add_route_point 223.214 213.279
+[11/29 18:26:50     66s] @innovus 67> edit_add_route_point 168.609 211.035
+[11/29 18:26:53     67s] @innovus 68> edit_add_route_point 92.611 215.374
+[11/29 18:26:55     67s] @innovus 69> edit_add_route_point 96.949 204.004
+[11/29 18:27:11     70s] @innovus 70> edit_add_route_point 81.39 183.957
+[11/29 18:27:12     71s] @innovus 71> edit_add_route_point 81.989 201.76
+[11/29 18:27:13     71s] @innovus 72> edit_add_route_point 81.989 202.209
+[11/29 18:27:13     71s] @innovus 73> edit_end_route_point 81.989 202.209
+[11/29 18:27:13     71s] @innovus 74> edit_add_route_point 99.193 204.154
+[11/29 18:27:13     71s] @innovus 75> edit_add_route_point 92.91 202.957
+[11/29 18:27:13     71s] @innovus 76> edit_add_route_point 100.988 201.461
+[11/29 18:27:14     71s] @innovus 77> edit_move_routes -dx 17.118 -dy -6.341
+[11/29 18:27:22     74s] @innovus 78> delete_selected_from_floorplan 
+[11/29 18:27:25     74s] @innovus 79> delete_selected_from_floorplan 
+[11/29 18:27:26     75s] @innovus 80> delete_selected_from_floorplan 
+[11/29 18:27:28     75s] @innovus 81> set_db edit_wire_type special
+[11/29 18:27:35     76s] @innovus 82> set_db edit_wire_width_horizontal {4}
+[11/29 18:27:37     76s] @innovus 83> set_db edit_wire_width_vertical {4}
+[11/29 18:27:37     76s] @innovus 84> edit_add_route_point 40.611 208.094
+[11/29 18:27:39     77s] @innovus 85> edit_add_route_point 77.578 205.392
+[11/29 18:27:39     77s] @innovus 86> edit_end_route_point 77.578 205.392
+[11/29 18:27:40     77s] @innovus 87> edit_add_route_point 103.412 210.904
+[11/29 18:27:42     77s] @innovus 88> edit_add_route_point 101.142 182.368
+[11/29 18:27:42     78s] @innovus 89> edit_end_route_point 101.142 182.368
+[11/29 18:27:42     78s] @innovus 90> gui_select -point {79.58200 192.15800}
+[11/29 18:27:56     81s] @innovus 91> gui_pan -68.64400 146.72200
+[11/29 18:27:57     81s] @innovus 92> gui_pan 8.90100 147.72500
+[11/29 18:29:48     89s] @innovus 93> edit_add_route_point 82.501 171.348
+[11/29 18:29:54     89s] @innovus 94> edit_add_route_point 79.83 150.492
+[11/29 18:29:55     90s] @innovus 95> edit_add_route_point 79.83 150.492
+[11/29 18:29:55     90s] @innovus 96> **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:56     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:57     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:57     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:57     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:57     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:57     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:57     90s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_rows, no via created on layer Via1 at (77.83, 148.49) (84.50, 152.49).
+[11/29 18:29:58     91s] edit_add_route_point 80.339 173.383
+[11/29 18:29:58     91s] @innovus 97> edit_add_route_point 77.414 148.839
+[11/29 18:29:59     91s] @innovus 98> edit_end_route_point 77.414 148.839
+[11/29 18:29:59     91s] @innovus 99> edit_add_route_point 71.819 159.649
+[11/29 18:30:00     91s] @innovus 100> edit_end_route_point 71.819 159.649
+[11/29 18:30:00     91s] @innovus 101> edit_add_route_point 95.345 159.776
+[11/29 18:30:01     92s] @innovus 102> edit_add_route_point 65.333 160.92
+[11/29 18:30:03     92s] @innovus 103> edit_end_route_point 65.333 160.92
+[11/29 18:30:03     92s] @innovus 104> edit_add_route_point 92.569 153.777
+[11/29 18:30:07     93s] @innovus 105> edit_add_route_point 69.942 153.777
+[11/29 18:30:07     93s] @innovus 106> edit_add_route_point 69.942 153.777
+[11/29 18:30:08     93s] @innovus 107> edit_add_route_point 69.942 153.777
+[11/29 18:30:09     93s] @innovus 108> edit_add_route_point 91.553 155.752
+[11/29 18:30:11     94s] @innovus 109> edit_add_route_point 71.353 155.413
+[11/29 18:30:13     95s] @innovus 110> edit_end_route_point 71.353 155.413
+[11/29 18:30:13     95s] @innovus 111> gui_select -point {80.58500 155.52700}
+[11/29 18:30:33     98s] @innovus 112> gui_select -point {80.50300 155.44500}
+[11/29 18:30:33     98s] @innovus 113> gui_select -rect {80.50300 155.97500 80.70700 153.61100}
+[11/29 18:30:35     98s] @innovus 114> gui_select -point {89.39100 154.71100}
+[11/29 18:30:37     99s] @innovus 115> delete_selected_from_floorplan 
+[11/29 18:30:38     99s] @innovus 116> gui_select -point {59.75200 166.16700}
+[11/29 18:30:40     99s] @innovus 117> edit_add_route_point 64.359 169.102
+[11/29 18:30:42     99s] @innovus 118> edit_add_route_point 100.887 169.959
+[11/29 18:30:43    100s] @innovus 119> edit_end_route_point 100.887 169.959
+[11/29 18:30:43    100s] @innovus 120> gui_select -point {80.58200 169.28400}
+[11/29 18:30:50    102s] @innovus 121> gui_select -point {80.62100 168.76200}
+[11/29 18:30:50    102s] @innovus 122> gui_select -point {89.48900 160.77500}
+[11/29 18:30:52    102s] @innovus 123> gui_select -point {78.88500 172.52900}
+[11/29 18:31:26    105s] @innovus 124> gui_select -point {73.70400 169.07500}
+[11/29 18:31:26    105s] @innovus 125> gui_select -point {77.54200 163.02900}
+[11/29 18:31:37    106s] @innovus 126> gui_select -point {79.22100 163.22100}
+[11/29 18:31:38    106s] @innovus 127> gui_select -append -point {74.23200 168.49900}
+[11/29 18:31:39    106s] @innovus 128> update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -selected_blocks 1 -add_vias 1 -top_layer TopMetal2
+[11/29 18:31:44    107s] #% Begin update_power_vias (date=11/29 18:31:44, mem=1158.1M)
+[11/29 18:31:44    107s] 
+[11/29 18:31:44    107s] ViaGen created 0 via, deleted 0 via to avoid violation.
+[11/29 18:31:44    107s] #% End update_power_vias (date=11/29 18:31:44, total cpu=0:00:00.0, real=0:00:00.0, peak res=1158.2M, current mem=1158.2M)
+[11/29 18:31:44    107s] @innovus 129> update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -selected_blocks 1 -add_vias 1 -top_layer TopMetal2
+[11/29 18:31:45    107s] #% Begin update_power_vias (date=11/29 18:31:45, mem=1158.1M)
+[11/29 18:31:45    107s] 
+[11/29 18:31:45    107s] ViaGen created 0 via, deleted 0 via to avoid violation.
+[11/29 18:31:46    107s] #% End update_power_vias (date=11/29 18:31:45, total cpu=0:00:00.0, real=0:00:01.0, peak res=1158.1M, current mem=1158.1M)
+[11/29 18:31:46    107s] @innovus 130> update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -selected_blocks 1 -add_vias 1 -top_layer TopMetal2
+[11/29 18:31:47    107s] #% Begin update_power_vias (date=11/29 18:31:47, mem=1158.2M)
+[11/29 18:31:47    107s] 
+[11/29 18:31:47    107s] ViaGen created 0 via, deleted 0 via to avoid violation.
+[11/29 18:31:47    107s] #% End update_power_vias (date=11/29 18:31:47, total cpu=0:00:00.0, real=0:00:00.0, peak res=1158.2M, current mem=1158.2M)
+[11/29 18:31:47    107s] @innovus 131> gui_select -point {55.13700 165.57200}
+[11/29 18:31:48    108s] @innovus 132> gui_select -point {78.40600 169.69800}
+[11/29 18:31:49    108s] @innovus 133> gui_select -point {79.98900 169.02700}
+[11/29 18:31:49    108s] @innovus 134> gui_select -point {80.08500 168.88300}
+[11/29 18:31:50    108s] @innovus 135> gui_select -point {90.88000 168.73900}
+[11/29 18:31:53    108s] @innovus 136> delete_selected_from_floorplan 
+[11/29 18:31:53    108s] @innovus 137> delete_selected_from_floorplan 
+[11/29 18:31:54    109s] @innovus 138> gui_select -point {81.09200 166.14800}
+[11/29 18:31:54    109s] @innovus 139> set_db edit_wire_type patch
+[11/29 18:31:55    109s] @innovus 140> set_db edit_wire_type special
+[11/29 18:31:56    109s] @innovus 141> set_db edit_wire_create_via_on_pin {0}
+[11/29 18:32:02    109s] @innovus 142> set_db edit_wire_create_crossover_vias {0}
+[11/29 18:32:06    110s] @innovus 143> gui_select -point {44.67800 177.90200}
+[11/29 18:32:06    110s] @innovus 144> gui_select -point {79.84500 169.41000}
+[11/29 18:32:07    110s] @innovus 145> delete_selected_from_floorplan 
+[11/29 18:32:08    110s] @innovus 146> edit_add_route_point 51.923 172.337
+[11/29 18:32:09    110s] @innovus 147> edit_add_route_point 75.287 171.138
+[11/29 18:32:10    111s] @innovus 148> edit_end_route_point 75.383 171.138
+[11/29 18:32:10    111s] @innovus 149> edit_add_route_point 64.876 178.958
+[11/29 18:32:11    111s] @innovus 150> edit_add_route_point 65.452 164.469
+[11/29 18:32:12    111s] @innovus 151> edit_end_route_point 65.452 164.469
+[11/29 18:32:12    111s] @innovus 152> gui_select -rect {51.26900 182.27300 81.66900 159.98400}
+[11/29 18:32:39    115s] @innovus 153> update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -area {51.2 182.238 82.119 161.648} -add_vias 1 -top_layer TopMetal2
+[11/29 18:33:02    117s] #% Begin update_power_vias (date=11/29 18:33:02, mem=1157.9M)
+[11/29 18:33:02    117s] 
+[11/29 18:33:02    117s] No such barrier named: start.
+[11/29 18:33:02    117s] No such barrier named: return.
+[11/29 18:33:02    117s] ViaGen created 1 via, deleted 0 via to avoid violation.
+[11/29 18:33:02    117s] +--------+----------------+----------------+
+[11/29 18:33:02    117s] |  Layer |     Created    |     Deleted    |
+[11/29 18:33:02    117s] +--------+----------------+----------------+
+[11/29 18:33:02    117s] |  Via1  |        1       |        0       |
+[11/29 18:33:02    117s] +--------+----------------+----------------+
+[11/29 18:33:02    117s] #% End update_power_vias (date=11/29 18:33:02, total cpu=0:00:00.0, real=0:00:00.0, peak res=1158.4M, current mem=1158.4M)
+[11/29 18:33:02    117s] @innovus 154> update_power_vias -skip_via_on_pin standardcell -bottom_layer Metal1 -area {51.2 182.238 82.119 161.648} -add_vias 1 -top_layer TopMetal2
+[11/29 18:33:04    117s] #% Begin update_power_vias (date=11/29 18:33:04, mem=1158.5M)
+[11/29 18:33:04    117s] 
+[11/29 18:33:04    117s] No such barrier named: start.
+[11/29 18:33:04    117s] No such barrier named: return.
+[11/29 18:33:04    117s] ViaGen created 0 via, deleted 0 via to avoid violation.
+[11/29 18:33:04    117s] #% End update_power_vias (date=11/29 18:33:04, total cpu=0:00:00.0, real=0:00:00.0, peak res=1158.5M, current mem=1158.5M)
+[11/29 18:33:04    117s] @innovus 155> gui_pan -1.00300 109.70200
+[11/29 18:34:00    122s] @innovus 156> gui_select -point {65.35000 173.67500}
+[11/29 18:34:20    124s] @innovus 157> gui_select -point {65.54100 173.54600}
+[11/29 18:34:21    124s] @innovus 158> gui_select -point {65.60900 173.51200}
+[11/29 18:34:21    124s] @innovus 159> gui_select -point {66.45600 174.31000}
+[11/29 18:34:26    124s] @innovus 160> gui_select -point {66.53700 175.02000}
+[11/29 18:34:27    125s] @innovus 161> gui_select -point {67.92300 173.53900}
+[11/29 18:34:27    125s] @innovus 162> gui_select -point {65.80700 175.20500}
+[11/29 18:34:28    125s] @innovus 163> gui_select -point {68.16200 173.29300}
+[11/29 18:34:28    125s] @innovus 164> gui_select -point {65.73900 175.42300}
+[11/29 18:34:29    125s] @innovus 165> gui_select -point {68.03200 173.29300}
+[11/29 18:34:29    125s] @innovus 166> gui_select -point {65.27900 176.16400}
+[11/29 18:34:31    125s] @innovus 167> gui_select -point {69.52600 172.81000}
+[11/29 18:34:32    126s] @innovus 168> gui_select -point {69.37200 176.91800}
+[11/29 18:34:33    126s] @innovus 169> gui_select -point {71.15000 167.48100}
+[11/29 18:35:02    128s] @innovus 170> gui_pan 54.08400 182.55600
+[11/29 18:35:30    131s] @innovus 171> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:18    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:19    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:19    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:19    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:19    147s] gui_select -point {71.18000 180.85900}
+[11/29 18:39:19    147s] @innovus 172> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:20    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:20    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:20    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:21    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:21    147s] gui_select -point {71.18000 180.85900}
+[11/29 18:39:21    147s] @innovus 173> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:21    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:21    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:22    147s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:39:23    148s] gui_select -rect {44.34300 186.60200 91.05200 156.17200}
+[11/29 18:39:23    148s] @innovus 174> delete_selected_from_floorplan 
+[11/29 18:39:23    148s] @innovus 175> set_db add_rings_target default ; set_db add_rings_extend_over_row 0 ; set_db add_rings_ignore_rows 0 ; set_db add_rings_avoid_short 0 ; set_db add_rings_skip_shared_inner_ring none ; set_db add_rings_stacked_via_top_layer TopMetal2 ; set_db add_rings_stacked_via_bottom_layer Metal1 ; set_db add_rings_via_using_exact_crossover_size 1 ; set_db add_rings_orthogonal_only true ; set_db add_rings_skip_via_on_pin {  standardcell } ; set_db add_rings_skip_via_on_wire_shape {  noshape }
+[11/29 18:40:56    154s] The ring targets are set to core/block ring wires.
+[11/29 18:40:56    154s] add_rings command will disallow rings to go over rows.
+[11/29 18:40:56    154s] add_rings command will consider rows while creating rings.
+[11/29 18:40:56    154s] add_rings command will ignore shorts while creating rings.
+[11/29 18:40:56    154s] @innovus 176> The ring targets are set to core/block ring wires.
+[11/29 18:40:56    154s] add_rings command will consider rows while creating rings.
+[11/29 18:40:56    154s] add_rings command will disallow rings to go over rows.
+[11/29 18:40:56    154s] add_rings command will ignore shorts while creating rings.
+[11/29 18:40:56    154s] add_rings -nets {VDD VSS} -type core_rings -follow core -layer {top TopMetal1 bottom TopMetal1 left TopMetal2 right TopMetal2} -width {top 5 bottom 5 left 5 right 5} -spacing {top 1.64 bottom 1.64 left 2 right 2} -offset {top 5 bottom 5 left 5 right  5} -center 0 -threshold 0 -jog_distance 0 -snap_wire_center_to_grid none
+[11/29 18:40:56    154s] #% Begin add_rings (date=11/29 18:40:56, mem=1167.2M)
+[11/29 18:40:56    154s] 
+[11/29 18:40:56    154s] Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1274.8M)
+[11/29 18:40:56    154s] Ring generation is complete.
+[11/29 18:40:56    154s] vias are now being generated.
+[11/29 18:40:56    154s] add_rings created 8 wires.
+[11/29 18:40:56    154s] ViaGen created 8 vias, deleted 0 via to avoid violation.
+[11/29 18:40:56    154s] +--------+----------------+----------------+
+[11/29 18:40:56    154s] |  Layer |     Created    |     Deleted    |
+[11/29 18:40:56    154s] +--------+----------------+----------------+
+[11/29 18:40:56    154s] |TopMetal1|        4       |       NA       |
+[11/29 18:40:56    154s] | TopVia2|        8       |        0       |
+[11/29 18:40:56    154s] |TopMetal2|        4       |       NA       |
+[11/29 18:40:56    154s] +--------+----------------+----------------+
+[11/29 18:40:56    155s] #% End add_rings (date=11/29 18:40:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1167.8M, current mem=1167.8M)
+[11/29 18:40:56    155s] @innovus 177> gui_pan 33.16200 123.90000
+[11/29 18:40:59    155s] @innovus 178> gui_pan 7.25400 122.04700
+[11/29 18:41:02    156s] @innovus 179> gui_pan -2.58200 163.57400
+[11/29 18:41:13    158s] @innovus 180> set_db route_special_via_connect_to_shape { noshape }
+[11/29 18:46:01    177s] @innovus 181> route_special -connect {block_pin pad_pin pad_ring core_pin floating_stripe} -layer_change_range { Metal1(1) TopMetal2(7) } -block_pin_target {nearest_target} -pad_pin_port_connect {all_port one_geom} -pad_pin_target {nearest_target} -core_pin_target {first_after_row_end} -floating_stripe_target {block_ring pad_ring ring stripe ring_pin block_pin followpin} -allow_jogging 1 -crossover_via_layer_range { Metal1(1) TopMetal2(7) } -nets { VDD VSS } -allow_layer_change 1 -block_pin use_lef -target_via_layer_range { Metal1(1) TopMetal2(7) }
+[11/29 18:46:01    177s] #% Begin route_special (date=11/29 18:46:01, mem=1771.6M)
+[11/29 18:46:01    177s] *** Begin SPECIAL ROUTE on Sun Nov 29 18:46:01 2026 ***
+[11/29 18:46:01    177s] SPECIAL ROUTE ran on directory: /home/d.zavarnitsyn/digital_flow_2026/lab3/run/innovus_fp
+[11/29 18:46:01    177s] SPECIAL ROUTE ran on machine: miet-cad-edu (Linux 3.10.0-1160.119.1.el7.x86_64 x86_64 2.45Ghz)
+[11/29 18:46:01    177s] 
+[11/29 18:46:01    177s] Begin option processing ...
+[11/29 18:46:01    177s] srouteConnectPowerBump set to false
+[11/29 18:46:01    177s] routeSelectNet set to "VDD VSS"
+[11/29 18:46:01    177s] routeSpecial set to true
+[11/29 18:46:01    177s] srouteBlockPin set to "useLef"
+[11/29 18:46:01    177s] srouteBottomLayerLimit set to 1
+[11/29 18:46:01    177s] srouteBottomTargetLayerLimit set to 1
+[11/29 18:46:01    177s] srouteConnectConverterPin set to false
+[11/29 18:46:01    177s] srouteCrossoverViaBottomLayer set to 1
+[11/29 18:46:01    177s] srouteCrossoverViaTopLayer set to 7
+[11/29 18:46:01    177s] srouteFloatingStripeTarget set to "blockring padring ring stripe ringpin blockpin followpin"
+[11/29 18:46:01    177s] srouteFollowCorePinEnd set to 3
+[11/29 18:46:01    177s] srouteJogControl set to "preferWithChanges differentLayer"
+[11/29 18:46:01    177s] srouteNoViaOnWireShape set to "padring ring stripe blockring blockpin coverpin blockwire corewire followpin iowire"
+[11/29 18:46:01    177s] sroutePadPinAllPorts set to true
+[11/29 18:46:01    177s] sroutePreserveExistingRoutes set to true
+[11/29 18:46:01    177s] srouteRoutePowerBarPortOnBothDir set to true
+[11/29 18:46:01    177s] srouteStopBlockPin set to "nearestTarget"
+[11/29 18:46:01    177s] srouteTopLayerLimit set to 7
+[11/29 18:46:01    177s] srouteTopTargetLayerLimit set to 7
+[11/29 18:46:01    177s] End option processing: cpu: 0:00:00, real: 0:00:00, peak: 3355.00 megs.
+[11/29 18:46:01    177s] 
+[11/29 18:46:01    177s] Reading DB technology information...
+[11/29 18:46:01    177s] Finished reading DB technology information.
+[11/29 18:46:01    177s] Reading floorplan and netlist information...
+[11/29 18:46:01    177s] Finished reading floorplan and netlist information.
+[11/29 18:46:01    177s] Read in 15 layers, 7 routing layers, 1 overlap layer
+[11/29 18:46:01    177s] Read in 78 macros, 32 used
+[11/29 18:46:01    177s] Read in 31 components
+[11/29 18:46:01    177s]   31 core components: 31 unplaced, 0 placed, 0 fixed
+[11/29 18:46:01    177s] Read in 70 logical pins
+[11/29 18:46:01    177s] Read in 70 nets
+[11/29 18:46:01    177s] Read in 2 special nets, 2 routed
+[11/29 18:46:01    177s] 2 nets selected.
+[11/29 18:46:01    177s] 
+[11/29 18:46:01    177s] Begin power routing ...
+[11/29 18:46:01    177s] **WARN: (IMPSR-1253):	Unable to find any standard cell pin connected to the VDD net.
+[11/29 18:46:01    177s]  Run the connect_global_net command or change the CPF file to ensure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as 'USE POWER' or 'USE GROUND' for the connection.
+[11/29 18:46:01    177s] **WARN: (IMPSR-1254):	Unable to connect the specified objects, since block pins of the VDD net were not found in the design. Check netlist or change the parameter value to include block pins in the design.
+[11/29 18:46:01    177s] **WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VDD net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+[11/29 18:46:01    177s] Type 'man IMPSR-1256' for more detail.
+[11/29 18:46:01    177s] Cannot find any AREAIO class pad pin of net VDD. Check net list, or change port class in the technology file, or change option to include pin in given range.
+[11/29 18:46:01    177s] **WARN: (IMPSR-1253):	Unable to find any standard cell pin connected to the VSS net.
+[11/29 18:46:01    177s]  Run the connect_global_net command or change the CPF file to ensure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as 'USE POWER' or 'USE GROUND' for the connection.
+[11/29 18:46:01    177s] **WARN: (IMPSR-1254):	Unable to connect the specified objects, since block pins of the VSS net were not found in the design. Check netlist or change the parameter value to include block pins in the design.
+[11/29 18:46:01    177s] **WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VSS net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+[11/29 18:46:01    177s] Type 'man IMPSR-1256' for more detail.
+[11/29 18:46:01    177s] Cannot find any AREAIO class pad pin of net VSS. Check net list, or change port class in the technology file, or change option to include pin in given range.
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] CPU time for VDD FollowPin 0 seconds
+[11/29 18:46:01    177s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:01    177s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:01    177s] CPU time for VSS FollowPin 0 seconds
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 193.70) (213.52, 194.38).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 193.70) (213.52, 194.38).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 186.14) (213.52, 186.82).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 186.14) (213.52, 186.82).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 178.58) (213.52, 179.26).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 178.58) (213.52, 179.26).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 171.02) (213.52, 171.70).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 171.02) (213.52, 171.70).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 163.46) (213.52, 164.14).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 163.46) (213.52, 164.14).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 155.90) (213.52, 156.58).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 155.90) (213.52, 156.58).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 148.34) (213.52, 149.02).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 148.34) (213.52, 149.02).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 140.78) (213.52, 141.46).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 140.78) (213.52, 141.46).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 133.22) (213.52, 133.90).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 133.22) (213.52, 133.90).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 125.66) (213.52, 126.34).
+[11/29 18:46:01    177s] **WARN: (IMPPP-4412):	ViaGen Warning: fail to honor -via_columns, no via created on layer Via2 at (208.52, 125.66) (213.52, 126.34).
+[11/29 18:46:01    177s] **WARN: (EMS-27):	Message (IMPPP-4412) has exceeded the current message display limit of 20.
+[11/29 18:46:01    177s] To increase the message display limit, refer to the product command reference manual.
+[11/29 18:46:01    178s]   Number of IO ports routed: 0
+[11/29 18:46:01    178s]   Number of Block ports routed: 0
+[11/29 18:46:01    178s]   Number of Stripe ports routed: 0
+[11/29 18:46:01    178s]   Number of Core ports routed: 96
+[11/29 18:46:01    178s]   Number of Pad ports routed: 0
+[11/29 18:46:01    178s]   Number of Power Bump ports routed: 0
+[11/29 18:46:01    178s]   Number of Followpin connections: 48
+[11/29 18:46:01    178s] End power routing: cpu: 0:00:00, real: 0:00:00, peak: 3365.00 megs.
+[11/29 18:46:01    178s] 
+[11/29 18:46:01    178s] 
+[11/29 18:46:01    178s] 
+[11/29 18:46:01    178s]  Begin updating DB with routing results ...
+[11/29 18:46:01    178s]  Updating DB with 0 via definition ...Extracting standard cell pins and blockage ...... 
+[11/29 18:46:01    178s] Temporarily expand pitch on layer M6 from 2280 to 4560 (2x).
+[11/29 18:46:01    178s] **WARN: (IMPTR-2104):	Layer M6: Pitch=2280 is less than min width=1640 + min spacing=1640.
+[11/29 18:46:01    178s] **WARN: (IMPTR-2108):	For layer M6, the gaps of 85 out of 85 tracks are narrower than 3.280um (space 1.640 + width 1.640).
+[11/29 18:46:01    178s] Type 'man IMPTR-2108' for more detail.
+[11/29 18:46:01    178s]  As a result, your trialRoute congestion could be incorrect.
+[11/29 18:46:01    178s] Pin and blockage extraction finished
+[11/29 18:46:01    178s] 
+[11/29 18:46:01    178s] route_special created 240 wires.
+[11/29 18:46:01    178s] ViaGen created 576 vias, deleted 0 via to avoid violation.
+[11/29 18:46:01    178s] +--------+----------------+----------------+
+[11/29 18:46:01    178s] |  Layer |     Created    |     Deleted    |
+[11/29 18:46:01    178s] +--------+----------------+----------------+
+[11/29 18:46:01    178s] | Metal1 |       144      |       NA       |
+[11/29 18:46:01    178s] |  Via1  |       96       |        0       |
+[11/29 18:46:01    178s] | Metal2 |       96       |       NA       |
+[11/29 18:46:01    178s] |  Via2  |       96       |        0       |
+[11/29 18:46:01    178s] |  Via3  |       96       |        0       |
+[11/29 18:46:01    178s] |  Via4  |       96       |        0       |
+[11/29 18:46:01    178s] | TopVia1|       96       |        0       |
+[11/29 18:46:01    178s] | TopVia2|       96       |        0       |
+[11/29 18:46:01    178s] +--------+----------------+----------------+
+[11/29 18:46:01    178s] #% End route_special (date=11/29 18:46:01, total cpu=0:00:00.3, real=0:00:00.0, peak res=1779.7M, current mem=1779.7M)
+[11/29 18:46:01    178s] @innovus 182> set_db route_special_via_connect_to_shape { noshape }
+[11/29 18:46:04    178s] @innovus 183> route_special -connect {block_pin pad_pin pad_ring core_pin floating_stripe} -layer_change_range { Metal1(1) TopMetal2(7) } -block_pin_target {nearest_target} -pad_pin_port_connect {all_port one_geom} -pad_pin_target {nearest_target} -core_pin_target {first_after_row_end} -floating_stripe_target {block_ring pad_ring ring stripe ring_pin block_pin followpin} -allow_jogging 1 -crossover_via_layer_range { Metal1(1) TopMetal2(7) } -nets { VDD VSS } -allow_layer_change 1 -block_pin use_lef -target_via_layer_range { Metal1(1) TopMetal2(7) }
+[11/29 18:46:04    178s] #% Begin route_special (date=11/29 18:46:04, mem=1778.5M)
+[11/29 18:46:04    178s] *** Begin SPECIAL ROUTE on Sun Nov 29 18:46:04 2026 ***
+[11/29 18:46:04    178s] SPECIAL ROUTE ran on directory: /home/d.zavarnitsyn/digital_flow_2026/lab3/run/innovus_fp
+[11/29 18:46:04    178s] SPECIAL ROUTE ran on machine: miet-cad-edu (Linux 3.10.0-1160.119.1.el7.x86_64 x86_64 2.45Ghz)
+[11/29 18:46:04    178s] 
+[11/29 18:46:04    178s] Begin option processing ...
+[11/29 18:46:04    178s] srouteConnectPowerBump set to false
+[11/29 18:46:04    178s] routeSelectNet set to "VDD VSS"
+[11/29 18:46:04    178s] routeSpecial set to true
+[11/29 18:46:04    178s] srouteBlockPin set to "useLef"
+[11/29 18:46:04    178s] srouteBottomLayerLimit set to 1
+[11/29 18:46:04    178s] srouteBottomTargetLayerLimit set to 1
+[11/29 18:46:04    178s] srouteConnectConverterPin set to false
+[11/29 18:46:04    178s] srouteCrossoverViaBottomLayer set to 1
+[11/29 18:46:04    178s] srouteCrossoverViaTopLayer set to 7
+[11/29 18:46:04    178s] srouteFloatingStripeTarget set to "blockring padring ring stripe ringpin blockpin followpin"
+[11/29 18:46:04    178s] srouteFollowCorePinEnd set to 3
+[11/29 18:46:04    178s] srouteJogControl set to "preferWithChanges differentLayer"
+[11/29 18:46:04    178s] srouteNoViaOnWireShape set to "padring ring stripe blockring blockpin coverpin blockwire corewire followpin iowire"
+[11/29 18:46:04    178s] sroutePadPinAllPorts set to true
+[11/29 18:46:04    178s] sroutePreserveExistingRoutes set to true
+[11/29 18:46:04    178s] srouteRoutePowerBarPortOnBothDir set to true
+[11/29 18:46:04    178s] srouteStopBlockPin set to "nearestTarget"
+[11/29 18:46:04    178s] srouteTopLayerLimit set to 7
+[11/29 18:46:04    178s] srouteTopTargetLayerLimit set to 7
+[11/29 18:46:04    178s] End option processing: cpu: 0:00:00, real: 0:00:00, peak: 3365.00 megs.
+[11/29 18:46:04    178s] 
+[11/29 18:46:04    178s] Reading DB technology information...
+[11/29 18:46:04    178s] Finished reading DB technology information.
+[11/29 18:46:04    178s] Reading floorplan and netlist information...
+[11/29 18:46:04    178s] Finished reading floorplan and netlist information.
+[11/29 18:46:04    178s] Read in 15 layers, 7 routing layers, 1 overlap layer
+[11/29 18:46:04    178s] Read in 78 macros, 32 used
+[11/29 18:46:04    178s] Read in 31 components
+[11/29 18:46:04    178s]   31 core components: 31 unplaced, 0 placed, 0 fixed
+[11/29 18:46:04    178s] Read in 70 logical pins
+[11/29 18:46:04    178s] Read in 70 nets
+[11/29 18:46:04    178s] Read in 2 special nets, 2 routed
+[11/29 18:46:04    178s] 2 nets selected.
+[11/29 18:46:04    178s] 
+[11/29 18:46:04    178s] Begin power routing ...
+[11/29 18:46:04    178s] **WARN: (IMPSR-1253):	Unable to find any standard cell pin connected to the VDD net.
+[11/29 18:46:04    178s]  Run the connect_global_net command or change the CPF file to ensure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as 'USE POWER' or 'USE GROUND' for the connection.
+[11/29 18:46:04    178s] **WARN: (IMPSR-1254):	Unable to connect the specified objects, since block pins of the VDD net were not found in the design. Check netlist or change the parameter value to include block pins in the design.
+[11/29 18:46:04    178s] **WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VDD net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+[11/29 18:46:04    178s] Type 'man IMPSR-1256' for more detail.
+[11/29 18:46:04    178s] Cannot find any AREAIO class pad pin of net VDD. Check net list, or change port class in the technology file, or change option to include pin in given range.
+[11/29 18:46:04    178s] **WARN: (IMPSR-1253):	Unable to find any standard cell pin connected to the VSS net.
+[11/29 18:46:04    178s]  Run the connect_global_net command or change the CPF file to ensure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as 'USE POWER' or 'USE GROUND' for the connection.
+[11/29 18:46:04    178s] **WARN: (IMPSR-1254):	Unable to connect the specified objects, since block pins of the VSS net were not found in the design. Check netlist or change the parameter value to include block pins in the design.
+[11/29 18:46:04    178s] **WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VSS net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+[11/29 18:46:04    178s] Type 'man IMPSR-1256' for more detail.
+[11/29 18:46:04    178s] Cannot find any AREAIO class pad pin of net VSS. Check net list, or change port class in the technology file, or change option to include pin in given range.
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] CPU time for VDD FollowPin 0 seconds
+[11/29 18:46:04    178s] **WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+[11/29 18:46:04    178s] Use set_db route_special_core_pin_reference_macro <standard cell> to specify a reference macro for followpin connection, or run connect_global_net command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+[11/29 18:46:04    178s] CPU time for VSS FollowPin 0 seconds
+[11/29 18:46:04    178s]   Number of IO ports routed: 0
+[11/29 18:46:04    178s]   Number of Block ports routed: 0
+[11/29 18:46:04    178s]   Number of Stripe ports routed: 0
+[11/29 18:46:04    178s]   Number of Core ports routed: 0
+[11/29 18:46:04    178s]   Number of Pad ports routed: 0
+[11/29 18:46:04    178s]   Number of Power Bump ports routed: 0
+[11/29 18:46:04    178s] End power routing: cpu: 0:00:00, real: 0:00:00, peak: 3367.00 megs.
+[11/29 18:46:04    178s] 
+[11/29 18:46:04    178s] 
+[11/29 18:46:04    178s] 
+[11/29 18:46:04    178s]  Begin updating DB with routing results ...
+[11/29 18:46:04    178s]  Updating DB with 0 via definition ...
+[11/29 18:46:04    178s] route_special created 0 wire.
+[11/29 18:46:04    178s] ViaGen created 0 via, deleted 0 via to avoid violation.
+[11/29 18:46:04    178s] #% End route_special (date=11/29 18:46:04, total cpu=0:00:00.1, real=0:00:00.0, peak res=1779.2M, current mem=1779.2M)
+[11/29 18:46:04    178s] @innovus 184> gui_pan 75.03300 205.15900
+[11/29 18:46:14    180s] @innovus 185> gui_select -point {16.59800 197.83900}
+[11/29 18:46:48    183s] @innovus 186> gui_select -point {16.59800 197.83900}
+[11/29 18:46:50    183s] @innovus 187> gui_select -point {31.77800 197.67600}
+[11/29 18:47:00    184s] @innovus 188> gui_pan 79.28600 157.01100
+[11/29 18:48:28    191s] @innovus 189> gui_select -point {230.23500 116.08800}
+[11/29 18:48:29    191s] @innovus 190> gui_pan 4.35300 128.16800
+[11/29 18:48:32    192s] @innovus 191> split_row -area 122.655 32.76 166.806 73.802
+[11/29 18:49:55    199s] @innovus 192> split_row -area 122.655 32.76 166.806 73.802
+[11/29 18:49:57    199s] @innovus 193> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:50:14    201s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:50:14    201s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:50:15    201s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:50:15    201s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:50:16    201s] gui_select -point {-14.30000 117.52900}
+[11/29 18:50:16    201s] @innovus 194> gui_select -point {1095131.08500 -404249.62900}
+[11/29 18:50:27    203s] @innovus 195> set_layer_preference Metal1 -is_visible 0
+[11/29 18:51:07    206s] @innovus 196> set_layer_preference Metal1 -is_visible 1
+[11/29 18:51:08    206s] @innovus 197> set_layer_preference Metal1 -is_visible 0
+[11/29 18:51:09    206s] @innovus 198> gui_pan -1.64600 33.68000
+[11/29 18:51:12    206s] @innovus 199> split_row -area 90.197 41.224 146.706 94.114
+[11/29 18:51:50    210s] @innovus 200> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:51:56    211s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:51:56    211s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:51:57    211s] gui_select -point {-15.45900 157.50100}
+[11/29 18:51:57    211s] @innovus 201> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:51:57    211s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:51:58    211s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 18:52:01    211s] gui_select -rect {66.82300 119.50200 69.51500 118.45500}
+[11/29 18:52:01    211s] @innovus 202> gui_select -point {93.45200 95.41600}
+[11/29 18:52:02    211s] @innovus 203> gui_select -point {92.70400 96.01400}
+[11/29 18:52:02    211s] @innovus 204> gui_select -point {91.80600 95.26600}
+[11/29 18:52:02    211s] @innovus 205> gui_select -rect {89.26300 93.62100 112.90000 78.96000}
+[11/29 18:52:03    211s] @innovus 206> init_core_rows
+@innovus 207> gui_select -point {-51.03400 40.17900}
+[11/29 18:52:33    214s] @innovus 208> gui_select -point {102.92400 45.78200}
+[11/29 18:52:33    214s] @innovus 209> gui_select -point {-91.47300 -29.49200}
+[11/29 18:52:35    214s] @innovus 210> init_core_rows
+
+[11/29 18:52:40    214s] @innovus 211> set_layer_preference Metal1 -is_visible 1
+[11/29 18:52:54    216s] @innovus 212> set_layer_preference Metal1 -is_visible 0
+[11/29 18:52:55    216s] @innovus 213> set_layer_preference Metal1 -is_visible 1
+[11/29 18:52:56    216s] @innovus 214> gui_select -point {284.45800 112.87000}
+[11/29 18:52:57    216s] @innovus 215> gui_pan 13.04500 108.57100
+[11/29 18:52:58    216s] @innovus 216> set_partition_pin_status -partition processing_unit -pins {data_a[0]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 217> set_partition_pin_status -partition processing_unit -pins {data_a[1]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 218> set_partition_pin_status -partition processing_unit -pins {data_a[2]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 219> set_partition_pin_status -partition processing_unit -pins {data_a[3]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 220> set_partition_pin_status -partition processing_unit -pins {data_a[4]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 221> set_partition_pin_status -partition processing_unit -pins {data_a[5]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 222> set_partition_pin_status -partition processing_unit -pins {data_a[6]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 223> set_partition_pin_status -partition processing_unit -pins {data_a[7]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 224> set_partition_pin_status -partition processing_unit -pins {data_a[8]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 225> set_partition_pin_status -partition processing_unit -pins {data_a[9]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 226> set_partition_pin_status -partition processing_unit -pins {data_a[10]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 227> set_partition_pin_status -partition processing_unit -pins {data_a[11]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 228> set_partition_pin_status -partition processing_unit -pins {data_a[12]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 229> set_partition_pin_status -partition processing_unit -pins {data_a[13]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 230> set_partition_pin_status -partition processing_unit -pins {data_a[14]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 231> set_partition_pin_status -partition processing_unit -pins {data_a[15]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 232> set_partition_pin_status -partition processing_unit -pins {data_b[0]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 233> set_partition_pin_status -partition processing_unit -pins {data_b[1]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 234> set_partition_pin_status -partition processing_unit -pins {data_b[2]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 235> set_partition_pin_status -partition processing_unit -pins {data_b[3]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 236> set_partition_pin_status -partition processing_unit -pins {data_b[4]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 237> set_partition_pin_status -partition processing_unit -pins {data_b[5]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 238> set_partition_pin_status -partition processing_unit -pins {data_b[6]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 239> set_partition_pin_status -partition processing_unit -pins {data_b[7]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 240> set_partition_pin_status -partition processing_unit -pins {data_b[8]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 241> set_partition_pin_status -partition processing_unit -pins {data_b[9]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 242> set_partition_pin_status -partition processing_unit -pins {data_b[10]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 243> set_partition_pin_status -partition processing_unit -pins {data_b[11]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 244> set_partition_pin_status -partition processing_unit -pins {data_b[12]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 245> set_partition_pin_status -partition processing_unit -pins {data_b[13]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 246> set_partition_pin_status -partition processing_unit -pins {data_b[14]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 247> set_partition_pin_status -partition processing_unit -pins {data_b[15]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 248> set_partition_pin_status -partition processing_unit -pins {operation[0]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 249> set_partition_pin_status -partition processing_unit -pins {operation[1]} -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 250> set_partition_pin_status -partition processing_unit -pins valid_in -status unplaced -quiet
+[11/29 19:30:17    362s] @innovus 251> gui_select -point {-0.79100 65.15900}
+[11/29 19:30:20    362s] @innovus 252> gui_select -point {0.42700 62.96700}
+[11/29 19:30:21    362s] @innovus 253> set_db assign_pins_edit_in_batch true
+[11/29 19:30:33    363s] @innovus 254> edit_pin -fix_overlap 1 -spread_direction clockwise -side Left -layer 1 -spread_type side -pin {{data_a[0]} {data_a[1]} {data_a[2]} {data_a[3]} {data_a[4]} {data_a[5]} {data_a[6]} {data_a[7]} {data_a[8]} {data_a[9]} {data_a[10]} {data_a[11]} {data_a[12]} {data_a[13]} {data_a[14]} {data_a[15]} {data_b[0]} {data_b[1]} {data_b[2]} {data_b[3]} {data_b[4]} {data_b[5]} {data_b[6]} {data_b[7]} {data_b[8]} {data_b[9]} {data_b[10]} {data_b[11]} {data_b[12]} {data_b[13]} {data_b[14]} {data_b[15]} {operation[0]} {operation[1]} valid_in}
+[11/29 19:30:33    363s] Successfully spread [35] pins.
+[11/29 19:30:33    363s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1950.1M).
+[11/29 19:30:33    363s] @innovus 255> set_db assign_pins_edit_in_batch false
+[11/29 19:30:33    363s] @innovus 256> set_db assign_pins_edit_in_batch true
+[11/29 19:32:21    371s] @innovus 257> edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 0 -layer 1 -spread_type side -pin {{data_a[0]} {data_a[1]} {data_a[2]} {data_a[3]} {data_a[4]} {data_a[5]} {data_a[6]} {data_a[7]} {data_a[8]} {data_a[9]} {data_a[10]} {data_a[11]} {data_a[12]} {data_a[13]} {data_a[14]} {data_a[15]} {data_b[0]} {data_b[1]} {data_b[2]} {data_b[3]} {data_b[4]} {data_b[5]} {data_b[6]} {data_b[7]} {data_b[8]} {data_b[9]} {data_b[10]} {data_b[11]} {data_b[12]} {data_b[13]} {data_b[14]} {data_b[15]} {operation[0]} {operation[1]} valid_in}
+[11/29 19:32:21    371s] ### import design signature (2): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:32:21    371s] Successfully spread [35] pins.
+[11/29 19:32:21    371s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1931.1M).
+[11/29 19:32:21    371s] @innovus 258> set_db assign_pins_edit_in_batch false
+[11/29 19:32:21    371s] @innovus 259> set_db assign_pins_edit_in_batch true
+[11/29 19:32:22    371s] @innovus 260> edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 0 -layer 1 -spread_type side -pin {{data_a[0]} {data_a[1]} {data_a[2]} {data_a[3]} {data_a[4]} {data_a[5]} {data_a[6]} {data_a[7]} {data_a[8]} {data_a[9]} {data_a[10]} {data_a[11]} {data_a[12]} {data_a[13]} {data_a[14]} {data_a[15]} {data_b[0]} {data_b[1]} {data_b[2]} {data_b[3]} {data_b[4]} {data_b[5]} {data_b[6]} {data_b[7]} {data_b[8]} {data_b[9]} {data_b[10]} {data_b[11]} {data_b[12]} {data_b[13]} {data_b[14]} {data_b[15]} {operation[0]} {operation[1]} valid_in}
+[11/29 19:32:22    371s] ### import design signature (3): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:32:22    371s] Successfully spread [35] pins.
+[11/29 19:32:22    371s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1931.4M).
+[11/29 19:32:22    371s] @innovus 261> set_db assign_pins_edit_in_batch false
+[11/29 19:32:22    371s] @innovus 262> gui_pan -4.32400 54.67300
+[11/29 19:32:26    372s] @innovus 263> gui_pan 4.20000 188.07800
+[11/29 19:32:29    373s] @innovus 264> gui_pan 13.44300 204.52500
+[11/29 19:32:35    374s] @innovus 265> gui_pan 67.97800 203.44600
+[11/29 19:32:38    376s] @innovus 266> set_db assign_pins_edit_in_batch true
+[11/29 19:32:54    377s] @innovus 267> edit_pin -fix_overlap 1 -side Top -layer 1 -assign 0.0 0.0 -pin clk
+[11/29 19:32:54    377s] ### import design signature (4): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:32:54    377s] **WARN: (IMPPTN-1520):	Pin 'clk' of partition 'processing_unit' cannot be placed at the constrained location [0.00 0.00] due to a blocked pin slot close to the location. Placing the pin at location [0.48 217.98].
+[11/29 19:32:54    377s] Type 'man IMPPTN-1520' for more detail.
+[11/29 19:32:54    377s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1932.1M).
+[11/29 19:32:54    377s] @innovus 268> set_db assign_pins_edit_in_batch false
+[11/29 19:32:54    377s] @innovus 269> set_db assign_pins_edit_in_batch true
+[11/29 19:32:59    378s] @innovus 270> edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -unit micron -spread_direction clockwise -edge 1 -layer 1 -spread_type center -spacing 0.48 -pin clk
+[11/29 19:32:59    378s] ### import design signature (5): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:32:59    378s] Successfully spread [1] pins.
+[11/29 19:32:59    378s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1932.5M).
+[11/29 19:32:59    378s] @innovus 271> set_db assign_pins_edit_in_batch false
+[11/29 19:32:59    378s] @innovus 272> set_db assign_pins_edit_in_batch true
+[11/29 19:33:02    378s] @innovus 273> edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -unit micron -spread_direction clockwise -edge 1 -layer 1 -spread_type center -spacing 0.48 -pin clk
+[11/29 19:33:02    378s] ### import design signature (6): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:33:02    378s] Successfully spread [1] pins.
+[11/29 19:33:02    378s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1931.9M).
+[11/29 19:33:02    378s] @innovus 274> set_db assign_pins_edit_in_batch false
+[11/29 19:33:02    378s] @innovus 275> set_db assign_pins_edit_in_batch true
+[11/29 19:33:40    381s] @innovus 276> edit_pin -fix_overlap 1 -unit micron -spread_direction clockwise -side Bottom -layer 1 -spread_type center -spacing 0.48 -pin rst_n
+[11/29 19:33:40    381s] ### import design signature (7): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:33:40    381s] Successfully spread [1] pins.
+[11/29 19:33:40    381s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1932.4M).
+[11/29 19:33:40    381s] @innovus 277> set_db assign_pins_edit_in_batch false
+[11/29 19:33:40    381s] @innovus 278> set_db assign_pins_edit_in_batch true
+[11/29 19:34:20    384s] @innovus 279> edit_pin -fix_overlap 1 -spread_direction clockwise -edge 2 -layer 1 -spread_type side -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+[11/29 19:34:20    384s] ### import design signature (8): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:34:20    384s] Successfully spread [33] pins.
+[11/29 19:34:20    384s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1932.8M).
+[11/29 19:34:20    384s] @innovus 280> set_db assign_pins_edit_in_batch false
+[11/29 19:34:20    384s] @innovus 281> set_db assign_pins_edit_in_batch true
+[11/29 19:34:39    386s] @innovus 282> edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -unit micron -spread_direction clockwise -edge 2 -layer 1 -spread_type center -spacing 0.48 -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+[11/29 19:34:39    386s] ### import design signature (9): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:34:39    386s] Successfully spread [33] pins.
+[11/29 19:34:39    386s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.1M).
+[11/29 19:34:39    386s] @innovus 283> set_db assign_pins_edit_in_batch false
+[11/29 19:34:39    386s] @innovus 284> set_db assign_pins_edit_in_batch true
+[11/29 19:35:05    388s] @innovus 285> edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 2 -layer 1 -spread_type range -offset_end 100 -offset_start 10 -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+[11/29 19:35:05    388s] ### import design signature (10): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/29 19:35:05    388s] Successfully spread [33] pins.
+[11/29 19:35:05    388s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.5M).
+[11/29 19:35:05    388s] @innovus 286> set_db assign_pins_edit_in_batch false
+[11/29 19:35:05    388s] @innovus 287> set_db assign_pins_edit_in_batch true
+[11/29 19:36:13    393s] @innovus 288> edit_pin -pin_width 0.16 -pin_depth 0.565 -fix_overlap 1 -spread_direction clockwise -edge 2 -layer 1 -spread_type range -offset_end 208.88 -offset_start 23.21 -pin {{result[0]} {result[1]} {result[2]} {result[3]} {result[4]} {result[5]} {result[6]} {result[7]} {result[8]} {result[9]} {result[10]} {result[11]} {result[12]} {result[13]} {result[14]} {result[15]} {result[16]} {result[17]} {result[18]} {result[19]} {result[20]} {result[21]} {result[22]} {result[23]} {result[24]} {result[25]} {result[26]} {result[27]} {result[28]} {result[29]} {result[30]} {result[31]} valid_out}
+[11/29 19:36:13    393s] **ERROR: (IMPPTN-3031):	Added value of offset start 23.21 and offset end 208.88 is 232.09 which is greater than edge length 217.98. Specify the option and its value correctly and run the command again.
+[11/29 19:36:13    393s] @innovus 289> set_db assign_pins_edit_in_batch false
+[11/29 19:36:13    393s] @innovus 290> set_db assign_pins_edit_in_batch true
+[11/29 19:36:14    394s] @innovus 291> **ERROR: (IMPPTN-3031):	Added value of offset start 23.21 and offset end 208.88 is 232.09 which is greater than edge length 217.98. Specify the option and its value correctly and run the command again.
+[11/29 19:36:14    394s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:14    394s] @innovus 292> set_db assign_pins_edit_in_batch true
+[11/29 19:36:24    394s] @innovus 293> [11/29 19:36:24    394s] ### import design signature (11): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:36:24    394s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.0M).
+[11/29 19:36:24    394s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:24    394s] @innovus 294> set_db assign_pins_edit_in_batch true
+[11/29 19:36:28    395s] @innovus 295> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:28    395s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:28    395s] @innovus 296> set_db assign_pins_edit_in_batch true
+[11/29 19:36:28    395s] @innovus 297> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:28    395s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:28    395s] @innovus 298> set_db assign_pins_edit_in_batch true
+[11/29 19:36:29    395s] @innovus 299> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:29    395s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:29    395s] @innovus 300> set_db assign_pins_edit_in_batch true
+[11/29 19:36:29    395s] @innovus 301> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:29    395s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:29    395s] @innovus 302> set_db assign_pins_edit_in_batch true
+[11/29 19:36:29    395s] @innovus 303> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:29    395s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:29    395s] @innovus 304> set_db assign_pins_edit_in_batch true
+[11/29 19:36:39    396s] @innovus 305> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:39    396s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:39    396s] @innovus 306> set_db assign_pins_edit_in_batch true
+[11/29 19:36:40    396s] @innovus 307> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:40    396s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:40    396s] @innovus 308> set_db assign_pins_edit_in_batch true
+[11/29 19:36:45    397s] @innovus 309> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:45    397s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:45    397s] @innovus 310> set_db assign_pins_edit_in_batch true
+[11/29 19:36:52    397s] @innovus 311> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:52    397s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:52    397s] @innovus 312> set_db assign_pins_edit_in_batch true
+[11/29 19:36:53    397s] @innovus 313> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:53    397s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:53    397s] @innovus 314> set_db assign_pins_edit_in_batch true
+[11/29 19:36:53    397s] @innovus 315> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:53    397s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:53    397s] @innovus 316> set_db assign_pins_edit_in_batch true
+[11/29 19:36:53    397s] @innovus 317> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:36:53    397s] set_db assign_pins_edit_in_batch false
+[11/29 19:36:53    397s] @innovus 318> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:37:05    399s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:37:05    399s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:37:06    399s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:37:06    399s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:37:19    400s] set_db assign_pins_edit_in_batch true
+[11/29 19:37:19    400s] @innovus 319> [11/29 19:37:19    400s] ### import design signature (12): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:19    400s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.7M).
+[11/29 19:37:19    400s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:19    400s] @innovus 320> set_db assign_pins_edit_in_batch true
+[11/29 19:37:29    401s] @innovus 321> [11/29 19:37:29    401s] ### import design signature (13): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:29    401s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.1M).
+[11/29 19:37:29    401s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:29    401s] @innovus 322> set_db assign_pins_edit_in_batch true
+[11/29 19:37:42    402s] @innovus 323> [11/29 19:37:42    402s] ### import design signature (14): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:42    402s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.4M).
+[11/29 19:37:42    402s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:42    402s] @innovus 324> set_db assign_pins_edit_in_batch true
+[11/29 19:37:43    402s] @innovus 325> [11/29 19:37:43    402s] ### import design signature (15): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:43    402s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.8M).
+[11/29 19:37:43    402s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:43    402s] @innovus 326> set_db assign_pins_edit_in_batch true
+[11/29 19:37:43    402s] @innovus 327> [11/29 19:37:43    402s] ### import design signature (16): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:43    402s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.2M).
+[11/29 19:37:43    402s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:43    402s] @innovus 328> set_db assign_pins_edit_in_batch true
+[11/29 19:37:43    402s] @innovus 329> [11/29 19:37:43    402s] ### import design signature (17): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:43    402s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.5M).
+[11/29 19:37:43    402s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:43    402s] @innovus 330> set_db assign_pins_edit_in_batch true
+[11/29 19:37:44    402s] @innovus 331> [11/29 19:37:44    402s] ### import design signature (18): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:44    402s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.9M).
+[11/29 19:37:44    402s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:44    402s] @innovus 332> set_db assign_pins_edit_in_batch true
+[11/29 19:37:50    403s] @innovus 333> [11/29 19:37:50    403s] ### import design signature (19): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:50    403s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.2M).
+[11/29 19:37:50    403s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:50    403s] @innovus 334> set_db assign_pins_edit_in_batch true
+[11/29 19:37:51    403s] @innovus 335> [11/29 19:37:51    403s] ### import design signature (20): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:51    403s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.6M).
+[11/29 19:37:51    403s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:51    403s] @innovus 336> set_db assign_pins_edit_in_batch true
+[11/29 19:37:54    403s] @innovus 337> [11/29 19:37:54    403s] ### import design signature (21): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:37:54    403s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1935.0M).
+[11/29 19:37:54    403s] set_db assign_pins_edit_in_batch false
+[11/29 19:37:54    403s] @innovus 338> set_db assign_pins_edit_in_batch true
+[11/29 19:38:02    404s] @innovus 339> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:02    404s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:02    404s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:02    404s] @innovus 340> set_db assign_pins_edit_in_batch true
+[11/29 19:38:03    404s] @innovus 341> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:03    404s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:03    404s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:03    404s] @innovus 342> set_db assign_pins_edit_in_batch true
+[11/29 19:38:04    404s] @innovus 343> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:04    404s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:04    404s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:04    404s] @innovus 344> set_db assign_pins_edit_in_batch true
+[11/29 19:38:04    404s] @innovus 345> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:04    405s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:04    405s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:04    405s] @innovus 346> set_db assign_pins_edit_in_batch true
+[11/29 19:38:04    405s] @innovus 347> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:04    405s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:04    405s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:04    405s] @innovus 348> set_db assign_pins_edit_in_batch true
+[11/29 19:38:07    405s] @innovus 349> [11/29 19:38:07    405s] ### import design signature (22): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:07    405s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.5M).
+[11/29 19:38:07    405s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:07    405s] @innovus 350> set_db assign_pins_edit_in_batch true
+[11/29 19:38:15    406s] @innovus 351> [11/29 19:38:15    406s] ### import design signature (23): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:15    406s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.9M).
+[11/29 19:38:15    406s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:15    406s] @innovus 352> set_db assign_pins_edit_in_batch true
+[11/29 19:38:15    406s] @innovus 353> [11/29 19:38:15    406s] ### import design signature (24): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:15    406s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.2M).
+[11/29 19:38:15    406s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:15    406s] @innovus 354> set_db assign_pins_edit_in_batch true
+[11/29 19:38:16    406s] @innovus 355> [11/29 19:38:16    406s] ### import design signature (25): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:16    406s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.6M).
+[11/29 19:38:16    406s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:16    406s] @innovus 356> set_db assign_pins_edit_in_batch true
+[11/29 19:38:16    406s] @innovus 357> [11/29 19:38:16    406s] ### import design signature (26): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:16    406s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.9M).
+[11/29 19:38:16    406s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:16    406s] @innovus 358> set_db assign_pins_edit_in_batch true
+[11/29 19:38:22    406s] @innovus 359> [11/29 19:38:22    406s] ### import design signature (27): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:22    406s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.3M).
+[11/29 19:38:22    406s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:22    406s] @innovus 360> set_db assign_pins_edit_in_batch true
+[11/29 19:38:23    407s] @innovus 361> [11/29 19:38:23    407s] ### import design signature (28): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:23    407s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.7M).
+[11/29 19:38:23    407s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:23    407s] @innovus 362> set_db assign_pins_edit_in_batch true
+[11/29 19:38:23    407s] @innovus 363> [11/29 19:38:23    407s] ### import design signature (29): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:23    407s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.0M).
+[11/29 19:38:23    407s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:23    407s] @innovus 364> set_db assign_pins_edit_in_batch true
+[11/29 19:38:23    407s] @innovus 365> [11/29 19:38:23    407s] ### import design signature (30): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:23    407s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.4M).
+[11/29 19:38:23    407s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:23    407s] @innovus 366> set_db assign_pins_edit_in_batch true
+[11/29 19:38:25    407s] @innovus 367> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:25    407s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:25    407s] @innovus 368> set_db assign_pins_edit_in_batch true
+[11/29 19:38:26    407s] @innovus 369> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:26    407s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:26    407s] @innovus 370> set_db assign_pins_edit_in_batch true
+[11/29 19:38:26    407s] @innovus 371> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:26    407s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:26    407s] @innovus 372> set_db assign_pins_edit_in_batch true
+[11/29 19:38:26    407s] @innovus 373> **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:26    407s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:26    407s] @innovus 374> set_db assign_pins_edit_in_batch true
+[11/29 19:38:28    408s] @innovus 375> [11/29 19:38:28    408s] ### import design signature (31): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:28    408s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.7M).
+[11/29 19:38:28    408s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:28    408s] @innovus 376> set_db assign_pins_edit_in_batch true
+[11/29 19:38:29    408s] @innovus 377> [11/29 19:38:29    408s] ### import design signature (32): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:29    408s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1935.1M).
+[11/29 19:38:29    408s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:29    408s] @innovus 378> set_db assign_pins_edit_in_batch true
+[11/29 19:38:29    408s] @innovus 379> [11/29 19:38:29    408s] ### import design signature (33): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:29    408s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.6M).
+[11/29 19:38:29    408s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:29    408s] @innovus 380> set_db assign_pins_edit_in_batch true
+[11/29 19:38:29    408s] @innovus 381> [11/29 19:38:29    408s] ### import design signature (34): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:29    408s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.0M).
+[11/29 19:38:29    408s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:29    408s] @innovus 382> set_db assign_pins_edit_in_batch true
+[11/29 19:38:32    408s] @innovus 383> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:32    408s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:32    408s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:32    408s] @innovus 384> set_db assign_pins_edit_in_batch true
+[11/29 19:38:32    408s] @innovus 385> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:32    408s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:32    408s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:32    408s] @innovus 386> set_db assign_pins_edit_in_batch true
+[11/29 19:38:32    408s] @innovus 387> **WARN: (IMPPTN-3073):	Option -global_location is ignored with option -offset_start and -offset_end.
+[11/29 19:38:32    408s] **ERROR: (IMPPTN-1668):	Specifying negative spacing value to spread the pins along the partition fence in anti-clockwise direction is obsolete. Use [-spread_direction counterclockwise] option to specify the spreading direction.
+[11/29 19:38:32    408s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:32    408s] @innovus 388> set_db assign_pins_edit_in_batch true
+[11/29 19:38:56    410s] @innovus 389> [11/29 19:38:56    410s] ### import design signature (35): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:38:56    410s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.4M).
+[11/29 19:38:56    410s] set_db assign_pins_edit_in_batch false
+[11/29 19:38:56    410s] @innovus 390> set_db assign_pins_edit_in_batch true
+[11/29 19:39:14    411s] @innovus 391> [11/29 19:39:14    411s] ### import design signature (36): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:39:14    411s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.7M).
+[11/29 19:39:14    411s] set_db assign_pins_edit_in_batch false
+[11/29 19:39:14    411s] @innovus 392> set_db assign_pins_edit_in_batch true
+[11/29 19:40:08    416s] @innovus 393> [11/29 19:40:08    416s] ### import design signature (37): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:40:08    416s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1935.1M).
+[11/29 19:40:08    416s] set_db assign_pins_edit_in_batch false
+[11/29 19:40:08    416s] @innovus 394> set_db assign_pins_edit_in_batch true
+[11/29 19:40:18    417s] @innovus 395> [11/29 19:40:18    417s] ### import design signature (38): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:40:18    417s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1935.4M).
+[11/29 19:40:18    417s] set_db assign_pins_edit_in_batch false
+[11/29 19:40:18    417s] @innovus 396> set_db assign_pins_edit_in_batch true
+[11/29 19:40:26    417s] @innovus 397> [11/29 19:40:26    417s] ### import design signature (39): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:40:26    417s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1933.8M).
+[11/29 19:40:26    417s] set_db assign_pins_edit_in_batch false
+[11/29 19:40:26    417s] @innovus 398> set_db assign_pins_edit_in_batch true
+[11/29 19:40:32    418s] @innovus 399> [11/29 19:40:32    418s] ### import design signature (40): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:40:32    418s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.1M).
+[11/29 19:40:32    418s] set_db assign_pins_edit_in_batch false
+[11/29 19:40:32    418s] @innovus 400> set_db assign_pins_edit_in_batch true
+[11/29 19:40:38    418s] @innovus 401> [11/29 19:40:38    418s] ### import design signature (41): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:40:38    418s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.5M).
+[11/29 19:40:38    418s] set_db assign_pins_edit_in_batch false
+[11/29 19:40:38    418s] @innovus 402> set_db assign_pins_edit_in_batch true
+[11/29 19:40:49    419s] @innovus 403> [11/29 19:40:49    419s] ### import design signature (42): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:40:49    419s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.9M).
+[11/29 19:40:49    419s] set_db assign_pins_edit_in_batch false
+[11/29 19:40:49    419s] @innovus 404> gui_pan 3.24600 -49.64100
+[11/29 19:41:45    426s] @innovus 405> gui_pan -1.62200 -91.94200
+[11/29 19:41:46    426s] @innovus 406> gui_pan -1.40600 -130.56500
+[11/29 19:41:47    427s] @innovus 407> gui_pan -18.28700 95.51400
+[11/29 19:42:08    429s] @innovus 408> set_db assign_pins_edit_in_batch true
+[11/29 19:42:12    429s] @innovus 409> [11/29 19:42:12    429s] ### import design signature (43): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:42:12    429s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.8M).
+[11/29 19:42:12    429s] set_db assign_pins_edit_in_batch false
+[11/29 19:42:12    429s] @innovus 410> set_db assign_pins_edit_in_batch true
+[11/29 19:42:16    430s] @innovus 411> [11/29 19:42:16    430s] ### import design signature (44): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+**ERROR: (IMPPTN-970):	Available [12] free track for spreading the selected [33] pins is not sufficient to spread all the pins. Ensure that the free space on the specified layer and side is enough to spread the pins uniformly.
+[11/29 19:42:16    430s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1935.1M).
+[11/29 19:42:16    430s] set_db assign_pins_edit_in_batch false
+[11/29 19:42:16    430s] @innovus 412> set_db assign_pins_edit_in_batch true
+[11/29 19:42:17    430s] @innovus 413> Successfully spread [33] pins.
+[11/29 19:42:17    430s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1955.5M).
+[11/29 19:42:17    430s] set_db assign_pins_edit_in_batch false
+[11/29 19:42:17    430s] @innovus 414> set_db assign_pins_edit_in_batch true
+[11/29 19:42:25    431s] @innovus 415> [11/29 19:42:25    431s] ### import design signature (45): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:42:25    431s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.5M).
+[11/29 19:42:25    431s] set_db assign_pins_edit_in_batch false
+[11/29 19:42:25    431s] @innovus 416> gui_pan 8.70500 30.29200
+[11/29 19:42:27    432s] @innovus 417> gui_pan -13.47300 66.97800
+[11/29 19:42:28    432s] @innovus 418> gui_pan -3.72900 144.94800
+[11/29 19:42:32    433s] @innovus 419> gui_pan 71.89500 106.86000
+[11/29 19:42:49    438s] @innovus 420> set_db assign_pins_edit_in_batch true
+[11/29 19:43:03    440s] @innovus 421> [11/29 19:43:03    440s] ### import design signature (46): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:43:03    440s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1934.9M).
+[11/29 19:43:03    440s] set_db assign_pins_edit_in_batch false
+[11/29 19:43:03    440s] @innovus 422> gui_pan -2.70500 49.10000
+[11/29 19:43:11    441s] @innovus 423> gui_pan -9.03800 -36.92200
+[11/29 19:43:14    442s] @innovus 424> gui_pan -4.96400 -74.47200
+[11/29 19:43:15    442s] @innovus 425> gui_pan 49.33200 13.41400
+[11/29 19:44:10    449s] @innovus 426> **ERROR: (IMPSYT-16250):	Choose the pin list first.
+[11/29 19:44:15    449s] set_db assign_pins_edit_in_batch true
+[11/29 19:44:15    449s] @innovus 427> **ERROR: (IMPPTN-963):	Either specified pin name for the selected partition does not exist or has status 'cover'. Specify the pin or the list of pins correctly and run the command again.
+[11/29 19:44:15    449s] set_db assign_pins_edit_in_batch false
+[11/29 19:44:15    449s] @innovus 428> **ERROR: (IMPSYT-16250):	Choose the pin list first.
+[11/29 19:44:20    450s] set_db assign_pins_edit_in_batch true
+[11/29 19:44:20    450s] @innovus 429> **ERROR: (IMPPTN-963):	Either specified pin name for the selected partition does not exist or has status 'cover'. Specify the pin or the list of pins correctly and run the command again.
+[11/29 19:44:20    450s] set_db assign_pins_edit_in_batch false
+[11/29 19:44:20    450s] @innovus 430> set_db assign_pins_edit_in_batch true
+[11/29 19:44:28    451s] @innovus 431> [11/29 19:44:28    451s] ### import design signature (47): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:44:28    451s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1936.4M).
+[11/29 19:44:28    451s] set_db assign_pins_edit_in_batch false
+[11/29 19:44:28    451s] @innovus 432> gui_pan -8.77900 5.35500
+[11/29 19:44:32    452s] @innovus 433> gui_pan 1.95100 409.78500
+[11/29 19:44:35    453s] @innovus 434> gui_pan 90.46900 340.28700
+[11/29 19:44:36    453s] @innovus 435> set_db assign_pins_edit_in_batch true
+[11/29 19:44:51    455s] @innovus 436> [11/29 19:44:51    455s] ### import design signature (48): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:44:51    455s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1935.9M).
+[11/29 19:44:51    455s] set_db assign_pins_edit_in_batch false
+[11/29 19:44:51    455s] @innovus 437> gui_pan 85.83700 214.46000
+[11/29 19:44:55    456s] @innovus 438> set_db assign_pins_edit_in_batch true
+[11/29 19:45:13    457s] @innovus 439> [11/29 19:45:13    457s] ### import design signature (49): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [33] pins.
+[11/29 19:45:13    457s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1936.4M).
+[11/29 19:45:13    457s] set_db assign_pins_edit_in_batch false
+[11/29 19:45:13    457s] @innovus 440> set_db assign_pins_edit_in_batch true
+[11/29 19:47:06    466s] @innovus 441> [11/29 19:47:06    466s] ### import design signature (50): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [35] pins.
+[11/29 19:47:06    466s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1936.8M).
+[11/29 19:47:06    466s] set_db assign_pins_edit_in_batch false
+[11/29 19:47:06    466s] @innovus 442> set_db assign_pins_edit_in_batch true
+[11/29 19:47:10    466s] @innovus 443> [11/29 19:47:10    466s] ### import design signature (51): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+Successfully spread [35] pins.
+[11/29 19:47:10    466s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1936.2M).
+[11/29 19:47:10    466s] set_db assign_pins_edit_in_batch false
+[11/29 19:47:10    466s] @innovus 444> gui_pan -17.80100 111.92900
+[11/29 19:47:16    467s] @innovus 445> gui_pan 0.25900 137.25500
+[11/29 19:48:29    474s] @innovus 446> gui_pan -0.15100 134.87100
+[11/29 19:48:31    475s] @innovus 447> gui_pan 40.44800 161.02100
+[11/29 19:48:34    476s] @innovus 448> gui_pan 45.22200 158.38000
+[11/29 19:48:36    476s] @innovus 449> gui_pan 14.18600 76.16700
+[11/29 19:50:02    482s] @innovus 450> gui_pan -0.73600 58.03400
+[11/29 19:50:03    483s] @innovus 451> gui_pan -75.24100 26.96600
+[11/29 19:52:28    494s] @innovus 452> create_place_blockage -area 43.45500 133.35400 75.18300 171.18300 -type hard
+[11/29 19:53:42    500s] @innovus 453> **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:53:48    501s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:53:48    501s] **ERROR: (IMPSYT-6852):	No more action to undo.
+[11/29 19:53:50    501s] delete_selected_from_floorplan 
+[11/29 19:53:50    501s] @innovus 454> create_place_blockage -area 66.02400 157.27000 66.91600 159.30900 -type hard
+[11/29 19:54:04    503s] @innovus 455> delete_selected_from_floorplan 
+[11/29 19:54:18    505s] @innovus 456> delete_selected_from_floorplan 
+[11/29 19:54:21    505s] @innovus 457> delete_selected_from_floorplan 
+[11/29 19:54:22    505s] @innovus 458> delete_selected_from_floorplan 
+[11/29 19:54:22    505s] @innovus 459> delete_selected_from_floorplan 
+[11/29 19:54:22    506s] @innovus 460> update_floorplan_obj -obj 0x2b1b0825a048 -rects {65.76000 156.24000 82.20400 160.02000}
+[11/29 19:54:23    506s] 
+[11/29 19:54:23    506s] @innovus 461> delete_selected_from_floorplan 
+[11/29 19:54:26    506s] @innovus 462> delete_selected_from_floorplan 
+[11/29 19:54:27    507s] @innovus 463> create_place_blockage -area 36.07300 135.32100 86.50400 185.04800 -type hard
+[11/29 19:56:02    515s] @innovus 464> gui_select -point {44.18400 173.23300}
+[11/29 19:56:10    515s] @innovus 465> gui_select -point {44.18400 173.23300}
+[11/29 19:56:10    516s] @innovus 466> gui_select -rect {264.32600 136.83900 266.04800 144.30500}
+[11/29 20:01:32    537s] @innovus 467> 
+[11/29 20:01:35    538s] --------------------------------------------------------------------------------
+[11/29 20:01:35    538s] Exiting Innovus on Sun Nov 29 20:01:35 2026
+[11/29 20:01:35    538s]   Total CPU time:     0:08:58
+[11/29 20:01:35    538s]   Total real time:    1:40:28
+[11/29 20:01:35    538s]   Peak memory (main): 1820.42MB
+[11/29 20:01:35    538s] 
+[11/29 20:01:35    538s] 
+[11/29 20:01:35    538s] *** Memory Usage v#1 (Current mem = 1967.211M, initial mem = 384.109M) ***
+[11/29 20:01:35    538s] 
+[11/29 20:01:35    538s] *** Summary of all messages that are not suppressed in this session:
+[11/29 20:01:35    538s] Severity  ID               Count  Summary                                  
+[11/29 20:01:35    538s] WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+[11/29 20:01:35    538s] WARNING   IMPFP-325            1  Floorplan of the design is resized. All ...
+[11/29 20:01:35    538s] WARNING   IMPPTN-3073          8  Option -global_location is ignored with ...
+[11/29 20:01:35    538s] ERROR     IMPPTN-1668         24  Specifying negative spacing value to spr...
+[11/29 20:01:35    538s] ERROR     IMPPTN-963           2  Either specified pin name for the select...
+[11/29 20:01:35    538s] ERROR     IMPPTN-970           1  Available [%d] free track for spreading ...
+[11/29 20:01:35    538s] ERROR     IMPPTN-3031          2  Added value of offset start %0.2f and of...
+[11/29 20:01:35    538s] WARNING   IMPPTN-1520          1  Pin '%s' of %s '%s' cannot be placed at ...
+[11/29 20:01:35    538s] WARNING   IMPEXT-2766         14  The sheet resistance for layer %s is not...
+[11/29 20:01:35    538s] WARNING   IMPEXT-2773          2  The via resistance between layers %s and...
+[11/29 20:01:35    538s] WARNING   IMPEXT-2776         12  The via resistance between layers %s and...
+[11/29 20:01:35    538s] ERROR     IMPSYT-6852         33  No more action to undo.                  
+[11/29 20:01:35    538s] ERROR     IMPSYT-16250         4  Choose the pin list first.               
+[11/29 20:01:35    538s] WARNING   IMPVL-159          156  Pin '%s' of cell '%s' is defined in LEF ...
+[11/29 20:01:35    538s] ERROR     IMPDB-1221           3  A Global Net Connection (GNC) is specifi...
+[11/29 20:01:35    538s] ERROR     IMPSPR-55            2  <e> to open Edit Route form to input net...
+[11/29 20:01:35    538s] WARNING   IMPPP-4412         207  ViaGen Warning: fail to honor %s, no via...
+[11/29 20:01:35    538s] WARNING   IMPSR-468           16  Cannot find any standard cell pin connec...
+[11/29 20:01:35    538s] WARNING   IMPSR-1253           4  Unable to find any standard cell pin con...
+[11/29 20:01:35    538s] WARNING   IMPSR-1254           4  Unable to connect the specified objects,...
+[11/29 20:01:35    538s] WARNING   IMPSR-1256           4  Unable to find any CORE class pad pin of...
+[11/29 20:01:35    538s] WARNING   IMPTR-2104           1  Layer %s: Pitch=%d is less than min widt...
+[11/29 20:01:35    538s] WARNING   IMPTR-2108           1  For layer M%d, the gaps of %d out of %d ...
+[11/29 20:01:35    538s] *** Message Summary: 432 warning(s), 71 error(s)
+[11/29 20:01:35    538s] 
+[11/29 20:01:35    538s] --- Ending "Innovus" (totcpu=0:08:58, real=1:40:26, mem=1967.2M) ---
