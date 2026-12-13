@@ -1,0 +1,35 @@
+PDN variant B
+die  {0.0 0.0 74.86 99.96}
+core {7.41 4.48 67.45 95.48}
+VDD  metal9  stripes=2   width=2.00
+VDD  metal8  stripes=20  width=1.00
+VDD  metal7  stripes=15  width=1.00
+VDD  via Via1Array-1_1          count=15
+VDD  via Via1Array-1_2          count=480
+VDD  via Via2Array-0_1          count=480
+VDD  via Via2Array-1_1          count=15
+VDD  via Via3Array-0_1          count=15
+VDD  via Via3Array-0_2          count=480
+VDD  via Via4Array-0_1          count=15
+VDD  via Via4Array-0_2          count=480
+VDD  via Via5Array-0_1          count=15
+VDD  via Via5Array-0_2          count=480
+VDD  via Via6Array-0_1          count=495
+VDD  via Via7Array-0_1          count=300
+VDD  via Via8Array-0_1          count=40
+VSS  metal9  stripes=2   width=2.00
+VSS  metal8  stripes=20  width=1.00
+VSS  metal7  stripes=15  width=1.00
+VSS  via Via1Array-1_1          count=15
+VSS  via Via1Array-1_2          count=480
+VSS  via Via2Array-0_1          count=480
+VSS  via Via2Array-1_1          count=15
+VSS  via Via3Array-0_1          count=15
+VSS  via Via3Array-0_2          count=480
+VSS  via Via4Array-0_1          count=15
+VSS  via Via4Array-0_2          count=480
+VSS  via Via5Array-0_1          count=15
+VSS  via Via5Array-0_2          count=480
+VSS  via Via6Array-0_1          count=495
+VSS  via Via7Array-0_1          count=300
+VSS  via Via8Array-0_1          count=40

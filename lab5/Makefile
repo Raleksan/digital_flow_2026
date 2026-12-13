@@ -13,6 +13,12 @@ export ENV_DEFINE               =
 export ENV_INIT_HDL_SEARCH_PATH = ${ENV_DESIGN_DIR}
 export ENV_RTL_LIST             = $(ENV_DESIGN_DIR)/$(ENV_DESIGN).lst
 
+# Power grid variant for mark 5: A or B (make <target> PDN=B)
+PDN                            ?= A
+export ENV_PDN                  = $(PDN)
+# 1 = exit Innovus after the script (run under xvfb-run for screenshots)
+export ENV_BATCH               ?= 0
+
 # ============================================================
 # Flow
 # ============================================================
@@ -52,13 +58,14 @@ export LEC_FILE                 = $(GENUS_OUTPUT_DIR)/rtl2final.lec.do
 # ============================================================
 export TECH_SIZE                = 45
 export ENV_NETLIST              = $(GENUS_OUTPUT_DIR)/syn_opt/$(ENV_DESIGN).v
-export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/s13207_45Gate.fp
+# Floorplan is built in flow_scripts/floorplan_pdn.tcl, not read from a .fp file
+export ENV_FLOORPLAN_FILE       =
 export ENV_LEF_FILES            = $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.tech.lef $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef
 export ENV_POWER_NETS           = VDD
 export ENV_GROUND_NETS          = VSS
 export ENV_INNOVUS_FP           = innovus
 
-export INNOVUS_FP_RUN_DIR       = $(PWD)/run/innovus_fp
+export INNOVUS_FP_RUN_DIR       = $(PWD)/run/innovus_fp_$(PDN)
 export INNOVUS_FP_OUTPUT_DIR    = $(INNOVUS_FP_RUN_DIR)/out
 export INNOVUS_FP_REPORT_DIR    = $(INNOVUS_FP_RUN_DIR)/reports
 export INNOVUS_FP_LOG_DIR       = $(INNOVUS_FP_RUN_DIR)/logs
@@ -81,15 +88,16 @@ export INNOVUS_OPTS             = -stylus
 # ============================================================
 export ENV_FILLER_CELLS         = FILLCELL_X1 FILLCELL_X2 FILLCELL_X4 FILLCELL_X8 FILLCELL_X16 FILLCELL_X32
 
-export TOP_CTS_LAYER_name       = metal9
-export TOP_CTS_LAYER_num        = 9
+# metal6: clock NDR (2W2S) on metal7-9 shorts with the PDN stripes of variant B
+export TOP_CTS_LAYER_name       = metal6
+export TOP_CTS_LAYER_num        = 6
 export BOT_CTS_LAYER_name       = metal2
 export BOT_CTS_LAYER_num        = 2
 
 export INNOVUS_IMPL_SCRIPT      = $(FLOW_DIR)/flow.innovus.impl.tcl
 export ENV_INNOVUS_IMPL         = innovus
 
-export INNOVUS_IMPL_RUN_DIR     = $(PWD)/run/innovus_impl
+export INNOVUS_IMPL_RUN_DIR     = $(PWD)/run/innovus_impl_$(PDN)
 export INNOVUS_IMPL_OUTPUT_DIR  = $(INNOVUS_IMPL_RUN_DIR)/out
 export INNOVUS_IMPL_REPORT_DIR  = $(INNOVUS_IMPL_RUN_DIR)/reports
 export INNOVUS_IMPL_LOG_DIR     = $(INNOVUS_IMPL_RUN_DIR)/logs
@@ -99,12 +107,12 @@ export INNOVUS_IMPL_OPTS        = -stylus
 # ============================================================
 # Innovus Debug
 # ============================================================
-export ENV_DB                   = $(PWD)/run/innovus_impl/db/DB.$(ENV_DESIGN).Route.enc
+export ENV_DB                   = $(INNOVUS_IMPL_RUN_DIR)/db/DB.$(ENV_DESIGN).Route.enc
 export ENV_INNOVUS_DEBUG        = innovus
 export INNOVUS_DEBUG_OPTS       = -stylus
 export INNOVUS_DEBUG_SCRIPT     = $(FLOW_DIR)/flow.innovus.debug.tcl
 
-export INNOVUS_DEBUG_RUN_DIR    = $(PWD)/run/innovus_debug
+export INNOVUS_DEBUG_RUN_DIR    = $(PWD)/run/innovus_debug_$(PDN)
 export INNOVUS_DEBUG_OUTPUT_DIR = $(INNOVUS_DEBUG_RUN_DIR)/out
 export INNOVUS_DEBUG_REPORT_DIR = $(INNOVUS_DEBUG_RUN_DIR)/reports
 export INNOVUS_DEBUG_LOG_DIR    = $(INNOVUS_DEBUG_RUN_DIR)/logs
@@ -116,10 +124,10 @@ export ENV_VOLTUS                = voltus
 export VOLTUS_OPTS               = -stylus
 
 # Working directories and logs
-export VOLTUS_RUN_DIR            = $(PWD)/run/voltus
+export VOLTUS_RUN_DIR            = $(PWD)/run/voltus_$(PDN)
 export VOLTUS_PGV_RUN_DIR        = $(PWD)/run/voltus.pgv
-export VOLTUS_STATIC_RUN_DIR     = $(PWD)/run/voltus.static
-export VOLTUS_DYNAMIC_RUN_DIR    = $(PWD)/run/voltus.dynamic
+export VOLTUS_STATIC_RUN_DIR     = $(PWD)/run/voltus.static_$(PDN)
+export VOLTUS_DYNAMIC_RUN_DIR    = $(PWD)/run/voltus.dynamic_$(PDN)
 
 export VOLTUS_OUTPUT_DIR         = $(VOLTUS_RUN_DIR)/out
 export VOLTUS_REPORT_DIR         = $(VOLTUS_RUN_DIR)/reports

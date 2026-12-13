@@ -1,0 +1,100 @@
+*----------------------------------------------------------------------------------------
+*	Voltus IC Power Integrity Solution 23.10-p001_1 (64bit) 11/29/2023 19:09 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-13 20:13:23 (2026-Dec-13 17:13:23 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: s13207
+*
+*	Liberty Libraries used: 
+*	        typ: /home/a.ryabov/work/digital_flow_2026/lab5/run/innovus_impl_B/db/DB.s13207.Route.enc/libs/mmmc/NangateOpenCellLibrary_typical.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        1.1 
+*
+*	Parasitic Files used: 
+*	        /home/a.ryabov/work/digital_flow_2026/lab5/run/innovus_impl_B/out/s13207.typ.spef.gz
+*
+*       Power View : typ
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: N.A.
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default Icg Ratio: 0.500000
+*
+*       Global Comb ClockGate Ratio: 0.500000
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile static.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.42870459 	   66.3396%
+Total Switching Power:       0.14208216 	   21.9864%
+Total Leakage Power:         0.07544069 	   11.6740%
+Total Power:                 0.64622744 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                         0.381     0.02795     0.04672      0.4557       70.51 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                    0.02845     0.02339     0.02817     0.08001       12.38 
+Clock (Combinational)            0.01925     0.09074     0.00055      0.1105       17.11 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                             0.4287      0.1421     0.07544      0.6462         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                       1.1     0.4287      0.1421     0.07544      0.6462         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                              0.01925     0.09074     0.00055      0.1105       17.11 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)     0.01925     0.09074     0.00055      0.1105       17.11 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.008000 usec 
+Clock Toggle Rate:   200.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:       CTS_ccl_a_buf_00007 (CLKBUF_X3):         0.006571 
+*                Highest Leakage Power:             DFF_613/Q_reg (DFF_X1):        7.933e-05 
+*          Total Cap:      8.02606e-12 F
+*          Total instances in design:  1648
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

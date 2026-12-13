@@ -154,3 +154,4 @@ report_rail \
 
 
 exit
+if {[info exists ::env(ENV_BATCH)] && $::env(ENV_BATCH)} { exit }

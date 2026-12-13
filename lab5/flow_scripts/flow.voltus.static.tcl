@@ -132,3 +132,5 @@ report_rail \
     -output_dir $RAIL_DIR \
     -type domain \
     CORE
+
+if {[info exists ::env(ENV_BATCH)] && $::env(ENV_BATCH)} { exit }

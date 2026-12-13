@@ -26,8 +26,8 @@ proc user_clock_tree_synthesis {args} \
 
     create_clock_tree_spec -out_file ccopt_default.spec
     source ccopt_default.spec  
-    # clock_opt_design 
-    ccopt_design
+    # ccopt_design fails on a place_opt_design DB (IMPCCOPT-2440: PODv2)
+    clock_opt_design
     # ------------------
     # reports
     # ------------------
