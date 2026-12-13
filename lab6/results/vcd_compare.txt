@@ -1,0 +1,30 @@
+== results/nosdf/blockB_tb.vcd vs results/rtl/blockB_tb.vcd
+   stimulus rst_n/clear/valid_in/data_in at each rising clk edge: identical (10107 edges)
+   output   count    all 10107 samples match
+   output   sum      all 10107 samples match
+   output   min      all 10107 samples match
+   output   max      all 10107 samples match
+== results/sdf/blockB_tb.vcd vs results/rtl/blockB_tb.vcd
+   stimulus rst_n/clear/valid_in/data_in at each rising clk edge: identical (10107 edges)
+   output   count    all 10107 samples match
+   output   sum      1078 of 10107 samples differ, first at negedge 77 (t=780000 ps): ref 11111111111111111111111111111111 got 111111111x1x1111xxxxxxxxx1xxxxxx
+   output   min      all 10107 samples match
+   output   max      all 10107 samples match
+== results/rtl_in2/blockB_tb.vcd vs results/rtl/blockB_tb.vcd
+   stimulus rst_n/clear/valid_in/data_in at each rising clk edge: identical (10107 edges)
+   output   count    all 10107 samples match
+   output   sum      all 10107 samples match
+   output   min      all 10107 samples match
+   output   max      all 10107 samples match
+== results/nosdf_in2/blockB_tb.vcd vs results/rtl/blockB_tb.vcd
+   stimulus rst_n/clear/valid_in/data_in at each rising clk edge: identical (10107 edges)
+   output   count    all 10107 samples match
+   output   sum      all 10107 samples match
+   output   min      all 10107 samples match
+   output   max      all 10107 samples match
+== results/sdf_in2/blockB_tb.vcd vs results/rtl/blockB_tb.vcd
+   stimulus rst_n/clear/valid_in/data_in at each rising clk edge: identical (10107 edges)
+   output   count    all 10107 samples match
+   output   sum      all 10107 samples match
+   output   min      all 10107 samples match
+   output   max      all 10107 samples match

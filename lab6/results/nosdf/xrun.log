@@ -1,0 +1,145 @@
+TOOL:	xrun	24.03-s001: Started on Dec 13, 2026 at 21:31:28 MSK
+TOOL:	xrun(64)	24.03-s001: Started on Dec 13, 2026 at 21:31:28 MSK
+xrun(64): 24.03-s001: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+xrun: *N,CLEAN: Removing existing directory ./xcelium.d.
+file: /home/a.ryabov/work/digital_flow_2026/lab6/data/blockB/blockB_tb.sv
+	module worklib.blockB_tb:sv
+		errors: 0, warnings: 0
+file: /home/a.ryabov/work/digital_flow_2026/lab6/data/blockB/for_sim/normal/blockB.v
+	module worklib.blockB:v
+		errors: 0, warnings: 0
+file: /home/a.ryabov/work/digital_flow_2026/lab6/../PDK//IHP_Open_PDK/sg13g2_stdcell/verilog/sg13g2_stdcell.v
+	module verilog.sg13g2_a21o_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_a21oi_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_a221oi_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_a22oi_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_and2_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_and3_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_buf_16:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_dfrbp_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_inv_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_mux2_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_nand2_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_nand2b_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_nand3_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_nand3b_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_nor2_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_nor2b_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_nor3_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_o21ai_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_or2_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_or3_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_or4_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_tiehi:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_xnor2_1:v
+		errors: 0, warnings: 0
+	module verilog.sg13g2_xor2_1:v
+		errors: 0, warnings: 0
+	primitive verilog.ihp_dff_r_err:v
+		errors: 0, warnings: 0
+	primitive verilog.ihp_dff_r:v
+		errors: 0, warnings: 0
+	primitive verilog.ihp_mux2:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+		Caching library 'verilog' ....... Done
+	Top level design units:
+		blockB_tb
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.blockB_tb:sv <0x38ae73e8>
+			streams:  65, words: 65105
+		verilog.sg13g2_a21oi_1:v <0x5bd53620>
+			streams:   0, words:     0
+		verilog.sg13g2_mux2_1:v <0x5cb0c2ad>
+			streams:   0, words:     0
+		verilog.sg13g2_a21o_1:v <0x658bb5f7>
+			streams:   0, words:     0
+		verilog.sg13g2_o21ai_1:v <0x751da82d>
+			streams:   0, words:     0
+		verilog.sg13g2_a221oi_1:v <0x73b0aeb3>
+			streams:   0, words:     0
+		verilog.sg13g2_a21o_1:v <0x42ae796b>
+			streams:   0, words:     0
+		verilog.sg13g2_o21ai_1:v <0x33830e78>
+			streams:   0, words:     0
+		verilog.sg13g2_dfrbp_1:v <0x6b4dec6d>
+			streams:   0, words:     0
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                     Instances  Unique
+		Modules:                   743      26
+		UDPs:                      225       3
+		Primitives:              2,017       5
+		Timing outputs:            839      27
+		Registers:                 189      80
+		Scalar wires:            1,068       -
+		Expanded wires:            144       5
+		Vectored wires:              1       -
+		Named events:                4       4
+		Always blocks:              24      24
+		Initial blocks:             17      17
+		Final blocks:                1       1
+		Cont. assignments:           1       1
+		Pseudo assignments:          9       -
+		Timing checks:           1,008       -
+		Delayed tcheck signals:    336     128
+		Assertions:                  4       4
+		Simulation timescale:      1ps
+	Writing initial simulation snapshot: worklib.blockB_tb:sv
+Loading snapshot worklib.blockB_tb:sv .................... Done
+SVSEED set from command line: 1
+xcelium> source /local/tools/cadence/XCELIUM/24.03.001/tools/xcelium/files/xmsimrc
+xcelium> run
+========================================
+Starting blockB test
+========================================
+---- T1 reset
+PROBE count[0] 0->1 at 35.000 ns, clk edge at 35.000 ns, delay 0.000 ns
+---- T2 count/sum accumulation
+---- T3 min/max
+---- T4 first value after clear/reset
+---- T5 hold with valid_in = 0
+---- T6 clear
+---- T7 clear priority over valid_in
+---- T8 sum saturation
+---- T9 count saturation
+---- T10 random (10000 cycles)
+     random test: no mismatches
+========================================
+Cycle checks performed: 141175
+ALL TESTS PASSED
+========================================
+DELAY count changes=138450 max_clk_to_out=0.000 ns (at 0.000 ns)
+DELAY sum   changes=1442 max_clk_to_out=0.000 ns (at 0.000 ns)
+DELAY min   changes=1365 max_clk_to_out=0.000 ns (at 0.000 ns)
+DELAY max   changes=1387 max_clk_to_out=0.000 ns (at 0.000 ns)
+Simulation complete via $finish(1) at time 1411780 NS + 0
+/home/a.ryabov/work/digital_flow_2026/lab6/data/blockB/blockB_tb.sv:511             $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.03-s001: Exiting on Dec 13, 2026 at 21:31:29 MSK  (total: 00:00:01)

@@ -6,7 +6,8 @@ export PDK_DIR                  = $(PWD)/../PDK/
 # ============================================================
 # Design settings
 # ============================================================
-export ENV_DESIGN               = counter
+# Lab 6: blockB (own project, IHP sg13g2, routed in lab 4); counter is the README demo
+export ENV_DESIGN              ?= blockB
 export ENV_DESIGN_DIR           = $(PWD)/data/$(ENV_DESIGN)
 export ENV_MMMC                 = $(ENV_DESIGN_DIR)/mmmc_45Gate.view
 export ENV_DEFINE               =
@@ -198,11 +199,18 @@ export VOLTUS_GUI_PLOT           = ir
 # Common simulation settings
 # ============================================================
 export ENV_XRUN                 = xrun
+# Same seed in every run: RTL, netlist and netlist+SDF get identical random stimuli
+SIM_SEED                       ?= 1
+# Optional clk high phase in ns (blockB_tb): inputs change this long after posedge
+SIM_CLK_HIGH                   ?=
+# Suffix for run directories, to keep several variants side by side
+SIM_TAG                        ?=
 
 export SIM_OPTS                 = \
 	-access +rw \
 	-clean \
-	-seed random \
+	-seed $(SIM_SEED) \
+	$(if $(SIM_CLK_HIGH),+define+CLK_HIGH_NS=$(SIM_CLK_HIGH)) \
 	-timescale 1ns/1ps \
 	-disable_sem2009 \
 	-nowarn "SVECSZ" \
@@ -211,7 +219,7 @@ export SIM_OPTS                 = \
 # ============================================================
 # RTL simulation settings (make sim_rtl)
 # ============================================================
-SIM_RTL_TOP       ?= counter_tb
+SIM_RTL_TOP       ?= $(ENV_DESIGN)_tb
 SIM_TB        ?= $(ENV_DESIGN_DIR)/$(SIM_RTL_TOP).sv
 SIM_RTL_LIST      ?= $(ENV_RTL_LIST)
 SIM_RTL_FILES     ?= -F "$(SIM_RTL_LIST)"
@@ -220,18 +228,23 @@ SIM_RTL_OPTS      ?=
 # ============================================================
 # Netlist simulation settings (with or without SDF)
 # ============================================================
-SIM_NETLIST_TOP   ?= counter_tb
+SIM_NETLIST_TOP   ?= $(ENV_DESIGN)_tb
 
-SIM_NETLIST_OPTS  ?=
+# IHP cell models use `timescale 1ns/10ps: without this SDF delays are rounded to 10 ps
+SIM_NETLIST_OPTS  ?= -override_precision
 
 export SIM_TOP = $(SIM_NETLIST_TOP)
 
-export CASE = normal
+export CASE ?= normal
 # export CASE = setup_viol
 
 
 export SIM_NETLIST              = $(ENV_DESIGN_DIR)/for_sim/$(CASE)/$(ENV_DESIGN).v
+ifeq ($(ENV_DESIGN),blockB)
+export SIM_STDCELL_MODEL        = $(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/verilog/sg13g2_stdcell.v
+else
 export SIM_STDCELL_MODEL        = $(PDK_DIR)/NanGate45/verilog/NangateOpenCellLibrary.v
+endif
 
 
 export SIM_FILES                = \
@@ -447,12 +460,12 @@ sim_rtl sim_rtl_no_gui: SHELL := /bin/bash
 sim_rtl sim_rtl_no_gui:
 	@echo "=== Starting RTL Simulation ($@) ==="
 	@test -f "$(SIM_TB)" || { echo "ERROR: File not found: $(SIM_TB)"; exit 1; }
-	mkdir -p "$(CURDIR)/run/$@/logs"
-	cd "$(CURDIR)/run/$@" && set -o pipefail && \
+	mkdir -p "$(CURDIR)/run/$@$(SIM_TAG)/logs"
+	cd "$(CURDIR)/run/$@$(SIM_TAG)" && set -o pipefail && \
 		$(ENV_XRUN) $(SIM_OPTS) $(SIM_RTL_OPTS) \
 			$(if $(filter sim_rtl,$@),-gui +define+GUI) \
 			"$(SIM_TB)" $(SIM_RTL_FILES) -top $(SIM_RTL_TOP) 2>&1 | tee logs/xrun.log
-	@echo "Log saved to: $(CURDIR)/run/$@/logs/xrun.log"
+	@echo "Log saved to: $(CURDIR)/run/$@$(SIM_TAG)/logs/xrun.log"
 
 # ----------------------------------------
 # Netlist with SDF simulation
@@ -464,12 +477,12 @@ sim_netlist sim_netlist_no_gui:
 	@test -f "$(SIM_NETLIST)" || { echo "ERROR: File not found: $(SIM_NETLIST)"; exit 1; }
 	@test -f "$(SIM_STDCELL_MODEL)" || { echo "ERROR: File not found: $(SIM_STDCELL_MODEL)"; exit 1; }
 	@test -f "$(SIM_SDF_FILE)" || { echo "ERROR: File not found: $(SIM_SDF_FILE)"; exit 1; }
-	mkdir -p "$(CURDIR)/run/$@/logs"
-	cd "$(CURDIR)/run/$@" && set -o pipefail && \
+	mkdir -p "$(CURDIR)/run/$@$(SIM_TAG)/logs"
+	cd "$(CURDIR)/run/$@$(SIM_TAG)" && set -o pipefail && \
 		$(ENV_XRUN) $(SIM_OPTS) $(SIM_NETLIST_OPTS) $(SIM_SDF_DEFINES) \
 			$(if $(filter sim_netlist,$@),-gui +define+GUI) \
 			$(SIM_FILES) -top $(SIM_TOP) 2>&1 | tee logs/xrun.log
-	@echo "Log saved to: $(CURDIR)/run/$@/logs/xrun.log"
+	@echo "Log saved to: $(CURDIR)/run/$@$(SIM_TAG)/logs/xrun.log"
 
 # ----------------------------------------
 # Netlist without SDF simulation
@@ -480,12 +493,12 @@ sim_netlist_no_sdf sim_netlist_no_sdf_no_gui:
 	@test -f "$(SIM_TB)" || { echo "ERROR: File not found: $(SIM_TB)"; exit 1; }
 	@test -f "$(SIM_NETLIST)" || { echo "ERROR: File not found: $(SIM_NETLIST)"; exit 1; }
 	@test -f "$(SIM_STDCELL_MODEL)" || { echo "ERROR: File not found: $(SIM_STDCELL_MODEL)"; exit 1; }
-	mkdir -p "$(CURDIR)/run/$@/logs"
-	cd "$(CURDIR)/run/$@" && set -o pipefail && \
+	mkdir -p "$(CURDIR)/run/$@$(SIM_TAG)/logs"
+	cd "$(CURDIR)/run/$@$(SIM_TAG)" && set -o pipefail && \
 		$(ENV_XRUN) $(SIM_OPTS) $(SIM_NETLIST_OPTS) \
 			$(if $(filter sim_netlist_no_sdf,$@),-gui +define+GUI) \
 			$(SIM_FILES) -top $(SIM_TOP) 2>&1 | tee logs/xrun.log
-	@echo "Log saved to: $(CURDIR)/run/$@/logs/xrun.log"
+	@echo "Log saved to: $(CURDIR)/run/$@$(SIM_TAG)/logs/xrun.log"
 
 .PHONY: sim_rtl sim_rtl_no_gui sim_netlist sim_netlist_no_gui \
         sim_netlist_no_sdf sim_netlist_no_sdf_no_gui
