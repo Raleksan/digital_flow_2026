@@ -1,0 +1,26 @@
+@innovus 56> get_db $pin .net.drivers.inst
+inst:processing_unit/FE_ECOC0_n_117
+@innovus 57> eco_delete_repeater -insts {processing_unit/FE_ECOC0_n_117}
+**WARN: (IMPOPT-6131):	Instance 'processing_unit/FE_ECOC0_n_117' does not exist.
+
+@innovus 58> eco_delete_repeater -insts {FE_ECOC0_n_117}                
+   _____________________________________________________________
+  /  Design State
+ +--------------------------------------------------------------
+ | unconnected nets:       33
+ | signal nets: 
+ |    routed nets:     1396 (100.0% routed)
+ |     total nets:     1396
+ | clock nets: 
+ |    routed nets:        1 (100.0% routed)
+ |     total nets:        1
+ +--------------------------------------------------------------
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: processing_unit
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Delete FE_ECOC0_n_117 (sg13g2_buf_16).

@@ -1,0 +1,111 @@
+@innovus 27> eco_add_repeater -pins {result_reg[31]/D} -cell sg13g2_buf_16
+AAE_INFO: opIsDesignInPostRouteState() is 1
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: processing_unit
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Extraction called for design 'processing_unit' of instances=1359 and nets=1431 using extraction engine 'post_route' at effort level 'low' .
+post_route (extract_rc_effort_level low) RC Extraction called for design processing_unit.
+RC Extraction called in multi-corner(2) mode.
+**WARN: (IMPEXT-6197):	The Cap table file is not specified. This will result in lower parasitic accuracy when using pre_route extraction or post_route extraction with effort level 'low'. It is recommended to generate the Cap table file using the 'write_cap_table' command and specify it before extraction using 'create_rc_corner/update_rc_corner -cap_table'.
+Type 'man IMPEXT-6197' for more detail.
+**WARN: (IMPEXT-3032):	Because the cap table file was not provided, it will be created internally with the following process info:
+* Layer Id             : 1 - M1
+      Thickness        : 0.4
+      Min Width        : 0.16
+      Layer Dielectric : 4.1
+* Layer Id             : 2 - M2
+      Thickness        : 0.45
+      Min Width        : 0.2
+      Layer Dielectric : 4.1
+* Layer Id             : 3 - M3
+      Thickness        : 0.45
+      Min Width        : 0.2
+      Layer Dielectric : 4.1
+* Layer Id             : 4 - M4
+      Thickness        : 0.45
+      Min Width        : 0.2
+      Layer Dielectric : 4.1
+* Layer Id             : 5 - M5
+      Thickness        : 0.45
+      Min Width        : 0.2
+      Layer Dielectric : 4.1
+* Layer Id             : 6 - M6
+      Thickness        : 2
+      Min Width        : 1.64
+      Layer Dielectric : 4.1
+* Layer Id             : 7 - M7
+      Thickness        : 3
+      Min Width        : 2
+      Layer Dielectric : 4.1
+extractDetailRC Option : -outfile /tmp/innovus_temp_32759_miet-cad-edu_d.zavarnitsyn_huAAPb/processing_unit_32759_VpMm4D.rcdb.d  -basic
+RC Mode: PostRoute extract_rc_effort_level low [Basic CapTable, LEF Resistances]
+      RC Corner Indexes            0       1   
+Capacitance Scaling Factor   : 1.00000 1.00000 
+Coupling Cap. Scaling Factor : 1.00000 1.00000 
+Resistance Scaling Factor    : 1.00000 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 1.00000 
+Clock Res. Scaling Factor    : 1.00000 1.00000 
+Shrink Factor                : 1.00000
+Initializing multi-corner resistance tables ...
+Checking LVS Completed (CPU Time= 0:00:00.0  MEM= 1978.3M)
+Extracted 10.0164% (CPU Time= 0:00:00.0  MEM= 1990.4M)
+Extracted 20.0156% (CPU Time= 0:00:00.0  MEM= 1990.4M)
+Extracted 30.0147% (CPU Time= 0:00:00.0  MEM= 1990.4M)
+Extracted 40.0138% (CPU Time= 0:00:00.0  MEM= 1990.4M)
+Extracted 50.013% (CPU Time= 0:00:00.0  MEM= 1990.4M)
+Extracted 60.0121% (CPU Time= 0:00:00.0  MEM= 1990.4M)
+Extracted 70.0112% (CPU Time= 0:00:00.0  MEM= 1990.4M)
+Extracted 80.0104% (CPU Time= 0:00:00.1  MEM= 1990.4M)
+Extracted 90.0095% (CPU Time= 0:00:00.1  MEM= 1990.4M)
+Extracted 100% (CPU Time= 0:00:00.1  MEM= 1990.4M)
+Number of Extracted Resistors     : 21448
+Number of Extracted Ground Cap.   : 21488
+Number of Extracted Coupling Cap. : 41628
+Filtering XCap in 'relativeAndCoupling' mode using values coupling_c_threshold=3fF, relative_c_threshold=0.03, and total_c_threshold=5fF.
+Checking LVS Completed (CPU Time= 0:00:00.0  MEM= 1994.4M)
+PostRoute (extract_rc_effort_level low) RC Extraction DONE (CPU Time: 0:00:00.5  Real Time: 0:00:01.0  MEM: 2000.383M)
+Calculate delays in BcWc mode...
+Start delay calculation (fullDC) (1 T). (MEM=2000.38)
+Initializing multi-corner resistance tables ...
+Total number of fetched objects 1429
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=2150.37 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2113.75 CPU=0:00:00.3 REAL=0:00:00.0)
+   _____________________________________________________________
+  /  Design State
+ +--------------------------------------------------------------
+ | unconnected nets:       33
+ | signal nets: 
+ |    routed nets:     1395 (100.0% routed)
+ |     total nets:     1395
+ | clock nets: 
+ |    routed nets:        1 (100.0% routed)
+ |     total nets:        1
+ +--------------------------------------------------------------
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: processing_unit
+# Design Mode: 130nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Add inst FE_ECOC0_n_117 (sg13g2_buf_16) to drive load result_reg[31]/D 
+*** Starting place_detail (0:00:43.8 mem=2210.9M) ***
+Total net bbox length = 2.888e+04 (1.615e+04 1.273e+04) (ext = 3.618e+03)
+Move report: Detail placement moves 2 insts, mean move: 4.29 um, max move: 4.80 um 
+	Max move on inst (g3133): (192.96, 171.36) --> (188.16, 171.36)
+	Runtime: CPU: 0:00:00.0 REAL: 0:00:00.0 MEM: 2210.9MB
+Summary Report:
+Instances move: 2 (out of 1360 movable)
+Instances flipped: 0
+Mean displacement: 4.29 um
+Max displacement: 4.80 um (Instance: g3133) (192.96, 171.36) -> (188.16, 171.36)
+	Length: 3 sites, height: 1 rows, site name: CoreSite, cell type: sg13g2_inv_1
+Total net bbox length = 2.889e+04 (1.616e+04 1.273e+04) (ext = 3.618e+03)
+Runtime: CPU: 0:00:00.1 REAL: 0:00:00.0 MEM: 2210.9MB
