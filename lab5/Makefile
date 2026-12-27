@@ -7,13 +7,18 @@ export PDK_DIR                  = $(abspath $(CURDIR)/../PDK)
 # Design settings
 # ============================================================
 export ENV_DESIGN               = processing_unit
+export TECHNOLOGY               = NanGate45
 export ENV_DESIGN_DIR           = $(CURDIR)/data/$(ENV_DESIGN)
 export ENV_DEFINE               =
 export ENV_INIT_HDL_SEARCH_PATH = ${ENV_DESIGN_DIR}
 export ENV_RTL_LIST             = $(ENV_DESIGN_DIR)/$(ENV_DESIGN).lst
 
 # Keep synthesis, implementation and power analysis on the same technology.
-ifeq ($(ENV_DESIGN),processing_unit)
+PAD_DIR                         = $(ENV_DESIGN_DIR)
+ifeq ($(TECHNOLOGY),IHP)
+ifneq ($(ENV_DESIGN),processing_unit)
+$(error IHP only supports processing_unit)
+endif
 RUN_ROOT                        = $(CURDIR)/run
 IHP_STDCELL                     = $(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell
 export ENV_MMMC                 = $(ENV_DESIGN_DIR)/mmmc.view
@@ -33,11 +38,22 @@ export VOLTUS_ANALYSIS_VIEW     = view_worst
 export VOLTUS_RC_CORNER         = worst
 export VOLTUS_VOLTAGE           = 1.08
 export VOLTUS_TEMPERATURE       = 125
+else ifeq ($(TECHNOLOGY),NanGate45)
+ifeq ($(ENV_DESIGN),processing_unit)
+RUN_ROOT                        = $(CURDIR)/run/processing_unit_ng45
+export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/processing_unit_ng45.tcl
+export ENV_PIN_FLOORPLAN        = $(ENV_DESIGN_DIR)/floorplan/processing_unit_floorplan_4.fp
+# Innovus derives the pad coordinates from the actual ring geometry.
+PAD_DIR                         = $(INNOVUS_IMPL_OUTPUT_DIR)
 else ifeq ($(ENV_DESIGN),s13207)
 RUN_ROOT                        = $(CURDIR)/run/s13207
-export ENV_MMMC                 = $(ENV_DESIGN_DIR)/mmmc_45Gate.view
-export TECH_SIZE                = 45
 export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/s13207_45Gate.fp
+else
+$(error Unknown ENV_DESIGN: $(ENV_DESIGN))
+endif
+export ENV_MMMC                 = $(CURDIR)/data/mmmc_45Gate.view
+export NG45_LIB                 = $(PDK_DIR)/NanGate45/lib/NangateOpenCellLibrary_typical.lib
+export TECH_SIZE                = 45
 export ENV_LEF_FILES            = $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.tech.lef $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef
 export ENV_FILLER_CELLS         = FILLCELL_X1 FILLCELL_X2 FILLCELL_X4 FILLCELL_X8 FILLCELL_X16 FILLCELL_X32
 export TOP_CTS_LAYER_name       = metal9
@@ -52,7 +68,7 @@ export VOLTUS_RC_CORNER         = typ
 export VOLTUS_VOLTAGE           = 1.1
 export VOLTUS_TEMPERATURE       = 25
 else
-$(error Unknown ENV_DESIGN: $(ENV_DESIGN))
+$(error Unknown TECHNOLOGY: $(TECHNOLOGY))
 endif
 
 # ============================================================
@@ -183,8 +199,8 @@ export VOLTUS_PGV_LIBRARY        = $(VOLTUS_PGV_DIR)/techonly.cl
 # Post-route inputs. Set the actual DB, SPEF and source files for the project.
 export VOLTUS_DESIGN_DB          = $(ENV_DB)
 export VOLTUS_SPEF_FILE          = $(INNOVUS_IMPL_OUTPUT_DIR)/$(ENV_DESIGN).$(VOLTUS_RC_CORNER).spef.gz
-export VOLTUS_VDD_PAD_FILE       = $(ENV_DESIGN_DIR)/VDD.pp
-export VOLTUS_VSS_PAD_FILE       = $(ENV_DESIGN_DIR)/VSS.pp
+export VOLTUS_VDD_PAD_FILE       = $(PAD_DIR)/VDD.pp
+export VOLTUS_VSS_PAD_FILE       = $(PAD_DIR)/VSS.pp
 
 
 export VOLTUS_POWER_NET          = $(ENV_POWER_NETS)
@@ -216,13 +232,21 @@ export VOLTUS_GUI_PLOT           = ir
 all: genus
 
 # Run in order even under make -j. Each stage starts a separate Cadence session.
-lab5:
+lab5: check.tech
 	$(MAKE) genus.syn ENV_BATCH=1
 	$(MAKE) innovus.fp ENV_BATCH=1
 	$(MAKE) innovus.impl ENV_BATCH=1
 	$(MAKE) voltus.pgv ENV_BATCH=1
 	$(MAKE) voltus.static ENV_BATCH=1
 	$(MAKE) voltus.dynamic ENV_BATCH=1
+
+check.tech:
+	@echo "=== $(ENV_DESIGN) / $(TECHNOLOGY) / $(VOLTUS_ANALYSIS_VIEW) ==="
+	@test -s "$(VOLTUS_QRC_TECH_FILE)" || { echo "Missing QRC for $(TECHNOLOGY). Check VOLTUS_QRC_TECH_FILE=$(VOLTUS_QRC_TECH_FILE)"; exit 1; }
+	@for f in $(ENV_LEF_FILES) $(VOLTUS_LEF_LAYER_MAP) $(NG45_LIB) $(ENV_PIN_FLOORPLAN) \
+		"$(ENV_MMMC)" "$(ENV_FLOORPLAN_FILE)" "$(ENV_DESIGN_DIR)/$(ENV_DESIGN).sdc"; do \
+		test -s "$$f" || { echo "Missing technology or design file: $$f"; exit 1; }; \
+	done
 
 voltus.summary:
 	tclsh "$(FLOW_DIR)/voltus_summary.tcl"
@@ -353,8 +377,7 @@ voltus: $(VOLTUS_RUN_DIR)
 # ----------------------------------------
 # Voltus PGV generation
 # ----------------------------------------
-voltus.pgv:
-	@test -f "$(VOLTUS_QRC_TECH_FILE)" || { echo "Set VOLTUS_QRC_TECH_FILE to the extraction technology file for $(ENV_DESIGN) ($(TECH_SIZE) nm)."; exit 1; }
+voltus.pgv: check.tech
 	@echo "=== Starting Voltus PGV Generation ==="
 	@echo "Run dir: $(VOLTUS_PGV_RUN_DIR)"
 	@echo "Script:  $(VOLTUS_PGV_SCRIPT)"
@@ -424,5 +447,5 @@ clean:
 	       "$(VOLTUS_RUN_DIR)" "$(VOLTUS_PGV_RUN_DIR)" "$(VOLTUS_STATIC_RUN_DIR)" "$(VOLTUS_DYNAMIC_RUN_DIR)" \
 	       *.session *.cmd *.history *.wlf *.vcd
 
-.PHONY: all lab5 voltus.summary genus genus.syn lec innovus.fp innovus innovus.impl innovus.debug \
+.PHONY: all lab5 check.tech voltus.summary genus genus.syn lec innovus.fp innovus innovus.impl innovus.debug \
         voltus voltus.pgv voltus.static voltus.dynamic voltus.gui clean

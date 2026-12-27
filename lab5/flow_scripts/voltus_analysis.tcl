@@ -71,6 +71,7 @@ set marker [file join $POWER_DIR rail_state.txt]
 close [open $marker w]
 set fd [open $POWER_DIR/conditions.txt w]
 puts $fd [list DESIGN $::env(ENV_DESIGN)]
+puts $fd [list TECHNOLOGY $::env(TECHNOLOGY)]
 foreach setting {DESIGN_DB SPEF_FILE PGV_LIBRARY ANALYSIS_VIEW RC_CORNER VOLTAGE TEMPERATURE
                  INPUT_ACTIVITY ACTIVITY_PERIOD CLOCK_GATE_RATIO IR_DROP_FRACTION} {
     puts $fd [list $setting $::env(VOLTUS_$setting)]

@@ -1,11 +1,2 @@
-# NanGate45 typical, 1 ns Liberty time unit.
-create_rc_corner -name typ -temperature 25 \
-    -qrc_tech $::env(VOLTUS_QRC_TECH_FILE)
-create_library_set -name typ -timing [list $::env(PDK_DIR)/NanGate45/lib/NangateOpenCellLibrary_typical.lib]
-create_opcond -name typ -process 1 -voltage 1.10 -temperature 25
-create_timing_condition -name typ -opcond typ -library_sets typ
-create_delay_corner -name typ -timing_condition typ -rc_corner typ
-
-create_constraint_mode -name func -sdc_files [list $::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc]
-create_analysis_view -name typ -constraint_mode func -delay_corner typ
-set_analysis_view -setup typ -hold typ
+# Keep the example path from the lab handout usable.
+source $::env(ENV_DESIGN_DIR)/../mmmc_45Gate.view

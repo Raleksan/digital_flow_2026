@@ -107,7 +107,7 @@ if {[dict exists $conditions DESIGN] && [dict get $conditions DESIGN] ne $design
 }
 set fraction [dict get $conditions IR_DROP_FRACTION]
 set report "Design: $design\n"
-foreach key {ANALYSIS_VIEW RC_CORNER VOLTAGE TEMPERATURE DESIGN_DB SPEF_FILE} {
+foreach key {TECHNOLOGY ANALYSIS_VIEW RC_CORNER VOLTAGE TEMPERATURE DESIGN_DB SPEF_FILE} {
     if {[dict exists $conditions $key]} {
         append report "$key: [dict get $conditions $key]\n"
     }

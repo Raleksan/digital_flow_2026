@@ -130,16 +130,17 @@ proc global_net {} \
 
 proc user_read_floorplan {} {
     set fp $::env(ENV_FLOORPLAN_FILE)
-    file mkdir ./in ./reports
-    foreach input [list $fp ${fp}.spr] {
-        if {![file isfile $input]} { error "Missing floorplan input: $input" }
-        file copy -force $input ./in
+    file mkdir ./in ./out ./reports
+    file copy -force $fp ./in
+    if {[file extension $fp] eq ".tcl"} {
+        file copy -force $::env(ENV_PIN_FLOORPLAN) ./in
+        source $fp
+    } else {
+        file copy -force ${fp}.spr ./in
+        read_floorplan $fp
+        global_net
+        if {$::env(ENV_DESIGN) eq "s13207"} { close_nangate_rings $fp }
     }
-    read_floorplan $fp
-    global_net
-
-    # The SG13G2 floorplan from lab4 already includes both rings and rails.
-    if {$::env(ENV_DESIGN) eq "s13207"} { close_nangate_rings $fp }
     user_check_sources ./reports/sources.rpt
 }
 
@@ -175,10 +176,18 @@ proc close_nangate_rings {fp} {
 # Check the actual shapes before placement and again on the routed design.
 proc user_check_sources {report} {
     set lines [list "Design: [get_db current_design .name]" \
+                    "Technology: $::env(TECHNOLOGY)" \
                     "Floorplan: [file tail $::env(ENV_FLOORPLAN_FILE)]"]
-    set expected [expr {$::env(ENV_DESIGN) eq "processing_unit" ? "TopMetal2" : "metal9"}]
+    set expected [expr {$::env(TECH_SIZE) == 130 ? "TopMetal2" : "metal9"}]
+    if {[file extension $::env(ENV_FLOORPLAN_FILE)] eq ".tcl"} {
+        lappend lines "Pin layout: [file tail $::env(ENV_PIN_FLOORPLAN)]"
+    }
     foreach net {VDD VSS} {
         set path $::env(VOLTUS_${net}_PAD_FILE)
+        # Both floorplan preview and implementation generate their own sources.
+        if {[file extension $::env(ENV_FLOORPLAN_FILE)] eq ".tcl"} {
+            set path ./out/${net}.pp
+        }
         set fd [open $path r]
         set data [read $fd]
         close $fd
@@ -259,7 +268,7 @@ proc user_extract_rc {args} \
         - [set STAGE "extract_rc"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
                   
     set_db extract_rc_engine post_route
-    if {$::env(ENV_DESIGN) eq "processing_unit"} {
+    if {$::env(TECH_SIZE) == 130} {
         # Match the LEF-based RC extraction used with lab4's MMMC.
         set_db extract_rc_effort_level low
     }

@@ -10,7 +10,7 @@
 flowchart TD
     A["RTL и ограничения"] --> B["Genus → netlist"]
     B --> C["Innovus"]
-    D["Готовый floorplan и питание"] --> C
+    D["Планировка и кольца NanGate45"] --> C
     C --> E["База после routing"]
     C --> F["Сигнальный SPEF"]
     E --> G["Power analysis"]
@@ -22,7 +22,7 @@ flowchart TD
     L --> M["Rail analysis"]
     K --> M
     E --> M
-    N["VDD.pp и VSS.pp"] --> M
+    C --> N["VDD.pp и VSS.pp"] --> M
     M --> P["Rail state"]
     G --> Q["Power DB"]
     Q --> R["GUI Voltus"]
@@ -35,9 +35,9 @@ flowchart TD
 | [RTL](../data/processing_unit/processing_unit.sv) и netlist | RTL описывает логику. После синтеза появляются экземпляры библиотечных ячеек. CTS и оптимизация могут добавить новые экземпляры |
 | `.lib` | Логическая функция, задержки, входные ёмкости и модели мощности при заданных условиях |
 | Technology LEF и cell LEF | Слои, переходы, правила, габариты и физические выводы ячеек. Технологический LEF читается первым |
-| QRC SG13G2 с сервера и карта слоёв при необходимости | Данные для экстракции электрических параметров и соответствие имён слоёв |
+| `NG45.tch` и `NanGate45_lefdef.layermap` | Данные для экстракции электрических параметров и соответствие имён слоёв |
 | `DB.processing_unit.Route.enc` | Сохранённый проект с размещением, разводкой, физической сетью питания и настройками анализа |
-| `processing_unit.worst.spef.gz` | Паразитные параметры сигнальных соединений. Важны для нагрузки драйверов и временных данных. Геометрия кольца берётся из физической базы |
+| `processing_unit.typ.spef.gz` | Паразитные параметры сигнальных соединений. Важны для нагрузки драйверов и временных данных. Геометрия кольца берётся из физической базы |
 | `techonly.cl` | Упрощённая Power Grid View для связи токовых нагрузок с выводами питания. Детальная внутренняя сеть каждой ячейки здесь не моделируется |
 | `.pp` | Координаты и слой идеальных источников. Номинальные потенциалы заданы отдельно в Tcl |
 | `.ptiavg` | Данные токов, передаваемые из power analysis в rail analysis. Важно, в каком режиме они рассчитаны |
@@ -47,34 +47,33 @@ flowchart TD
 
 ### Шаг 1. Условия расчёта
 
-Открой [Makefile](../Makefile), [MMMC](../data/processing_unit/mmmc.view) и [SDC](../data/processing_unit/processing_unit.sdc).
+Открой [Makefile](../Makefile), [MMMC](../data/mmmc_45Gate.view) и [SDC](../data/processing_unit/processing_unit.sdc).
 
 - `create_clock` задаёт `clk` с периодом 10 нс. $1/(10\ \text{нс})=100$ МГц. В RTL синхронный активный низкий `rst_n`. В Voltus для него заданы `-activity 0.0 -duty 1.0`. При `valid_in=0` регистр результата сохраняет значение, но комбинационная логика может переключаться.
-- В MMMC режим ограничений `func` связан с SDC. Для setup активен `view_worst` (1,08 В, 125 °C), для hold — `view_best` (1,32 В, −40 °C). Для `typ` определён угол задержек, отдельный view не создаётся. В [списке RTL](../data/processing_unit/processing_unit.lst) пакет `processing_pkg.sv` стоит перед использующим его модулем.
-- В Voltus `power_view` выбирает представление анализа мощности, а `read_spef -rc_corner` указывает угол паразитных параметров. Для этой работы выбраны `view_worst` и `worst` соответственно. Параметр `-temperature` у rail analysis сам по себе не переключает Liberty.
+- В MMMC режим `func` связан с SDC. Для setup и hold выбран `typ` (1,10 В, 25 °C). Это единственный доступный угол стандартных ячеек NanGate45 в проекте. В [списке RTL](../data/processing_unit/processing_unit.lst) пакет `processing_pkg.sv` стоит перед модулем.
+- В Voltus `power_view` выбирает представление анализа мощности, а `read_spef -rc_corner` указывает угол паразитных параметров. Оба названы `typ`. Параметр `-temperature` у rail analysis сам по себе не переключает Liberty.
 - `VOLTUS_ACTIVITY_PERIOD=10.0` нормирует исходную активность в единицах Liberty. `VOLTUS_CLOCK_GATE_RATIO=0.5` задаёт предположение о выходах элементов clock gating. Это число ничего не говорит о доле регистров с gating в готовом дизайне.
 
 ### Шаг 2. Что взято готовым и что добавлено
 
-В [steps.innovus.tcl](../flow_scripts/steps.innovus.tcl) найди `user_read_floorplan` и `user_check_sources`. Готовая пара `processing_unit_floorplan_4.fp` и `.fp.spr` содержит планировку и специальную разводку. Вызов `connect_global_net` задаёт принадлежность PG-выводов сетям. Электрический путь между выводами создают металл и переходы.
+В [steps.innovus.tcl](../flow_scripts/steps.innovus.tcl) найди `user_read_floorplan` и `user_check_sources`. [Сценарий NanGate45](../data/processing_unit/floorplan/processing_unit_ng45.tcl) сохраняет группы портов и целевую плотность ядра 50% из lab4. Команда `connect_global_net` задаёт принадлежность PG-выводов сетям, `add_rings` создаёт кольца, `route_special` подводит к ним шины рядов.
 
 | Элемент | VDD | VSS |
 |---|---|---|
 | Угол кольца | Левый нижний | Правый верхний |
-| Шина TopMetal2 в точке подачи по X, мкм | Левая, 10–14 | Правая, 215,68–219,68 |
-| Центр источника на TopMetal2, X и Y в мкм | `12.000 12.000` | `217.680 211.980` |
-| Нижняя сторона TopMetal1 по Y, мкм | 10–14 | 4–8 |
-| Верхняя сторона TopMetal1 по Y, мкм | 203,98–207,98 | 209,98–213,98 |
+| Стороны | Левая metal8 и нижняя metal9 | Правая metal8 и верхняя metal9 |
+| Источник на metal9 | `vdd_bottom_left` | `vss_top_right` |
+| Файл в `innovus_impl/out/` | `VDD.pp` | `VSS.pp` |
 
-Геометрия взята из DEF lab4. У VSS внешнее кольцо, у VDD внутреннее. Для `processing_unit` скрипт читает уже готовую сеть питания. Проверь подводы к Metal1 и переходы в восстановленной базе.
+Координаты вычисляются по пересечению проводников после построения колец. Сверь их с `innovus_impl/reports/final/sources.rpt`. В восстановленной базе проверь подводы к metal1 и переходы между слоями.
 
-**Почему недостаточно подсчитать переходы?** Количество не показывает, что в каждом углу есть электрический контакт. Даже связная сеть может иметь незамкнутое кольцо. Покажи четыре угла каждой сети по слоям TopMetal1 и TopMetal2 с переходами между ними, затем отчёты связности и DRC.
+**Почему недостаточно подсчитать переходы?** Количество не показывает, что в каждом углу есть электрический контакт. Даже связная сеть может иметь незамкнутое кольцо. Покажи четыре угла каждой сети по слоям metal8 и metal9 с переходами между ними, затем отчёты связности и DRC.
 
 Для просмотра в Innovus запусти `make innovus.debug`. Чтобы вывести прямоугольники из базы, в консоли Innovus выполни
 
 ```tcl
 foreach net {VDD VSS} {
-    foreach layer {TopMetal1 TopMetal2} {
+    foreach layer {metal8 metal9} {
         set shapes [get_db net:$net .special_wires -if ".layer.name == $layer"]
         if {[llength $shapes]} {
             puts "$net $layer [get_db $shapes .rect]"
@@ -89,7 +88,7 @@ foreach net {VDD VSS} {
 
 ### Шаг 3. PGV и оба расчёта
 
-В [flow.voltus.pgv.tcl](../flow_scripts/flow.voltus.pgv.tcl) проследи последовательность `read_physical` → `set_pg_library_mode -cell_type techonly` → `write_pg_library` → `check_pg_library`. Покажи отчёт проверки в `run/voltus.pgv/reports/`. Если есть предупреждения об отсутствующих PG-выводах или слоях, разбери их до интерпретации карты.
+В [flow.voltus.pgv.tcl](../flow_scripts/flow.voltus.pgv.tcl) проследи последовательность `read_physical` → `set_pg_library_mode -cell_type techonly` → `write_pg_library` → `check_pg_library`. Покажи отчёт проверки в `run/processing_unit_ng45/voltus.pgv/reports/`. Если есть предупреждения об отсутствующих PG-выводах или слоях, разбери их до интерпретации карты.
 
 Обёртки [static](../flow_scripts/flow.voltus.static.tcl) и [dynamic](../flow_scripts/flow.voltus.dynamic.tcl) выбирают режим и вызывают [общий Tcl](../flow_scripts/voltus_analysis.tcl).
 
@@ -109,19 +108,19 @@ foreach net {VDD VSS} {
 ### Сначала проверить исходные данные
 
 ```bash
-grep -m1 'Module:' run/genus.syn/reports/syn_opt/report_timing.rpt
-grep -m1 'Instance:' run/genus.syn/reports/syn_opt/report_power.rpt
-cat run/innovus_impl/reports/final/sources.rpt
-cat run/innovus_impl/reports/final/pg_connectivity.rpt
-cat run/innovus_impl/reports/final/drc.rpt
-cat run/innovus_impl/reports/clocks.rpt
+grep -m1 'Module:' run/processing_unit_ng45/genus.syn/reports/syn_opt/report_timing.rpt
+grep -m1 'Instance:' run/processing_unit_ng45/genus.syn/reports/syn_opt/report_power.rpt
+cat run/processing_unit_ng45/innovus_impl/reports/final/sources.rpt
+cat run/processing_unit_ng45/innovus_impl/reports/final/pg_connectivity.rpt
+cat run/processing_unit_ng45/innovus_impl/reports/final/drc.rpt
+cat run/processing_unit_ng45/innovus_impl/reports/clocks.rpt
 make voltus.summary
-grep ' source:' run/voltus/reports/summary.rpt
+grep ' source:' run/processing_unit_ng45/voltus/reports/summary.rpt
 ```
 
-Сверь строки `VDD source` и `VSS source` с таблицей выше. Сводка читает копии `.pp` из каталогов расчётов. Если в старом расчёте обе точки были слева, изменение исходных файлов не обновит его карту.
+Сверь строки `VDD source` и `VSS source` со значениями из `sources.rpt`. Сводка читает копии `.pp` из каталогов обоих расчётов и проверяет их совпадение.
 
-В заголовках Genus найди `processing_unit` и `/processing_unit`. В Innovus проверь имя загруженного проекта и `processing_unit_floorplan_4.fp`. В заголовке сводки Voltus должны быть `Design: processing_unit`, база `DB.processing_unit.Route.enc` и файл `processing_unit.worst.spef.gz`. Если встречается имя другого проекта, проверь рабочий каталог и исходные отчёты обоих режимов.
+В заголовках Genus найди `processing_unit` и `/processing_unit`. В Innovus проверь имя загруженного проекта и `processing_unit_ng45.tcl`. В заголовке сводки Voltus должны быть `Design: processing_unit`, база `DB.processing_unit.Route.enc` и файл `processing_unit.typ.spef.gz`. Если встречается имя другого проекта, проверь рабочий каталог и исходные отчёты обоих режимов.
 
 [Скрипт сводки](../flow_scripts/voltus_summary.tcl) сравнивает сохранённые `conditions.txt` и оба файла источников. Пути к базе и SPEF тоже входят в настройки. Одинаковый путь не гарантирует одинаковое содержимое, если между расчётами повторно запустить Innovus. Поэтому оба режима выполняют подряд на одной реализации.
 
@@ -131,7 +130,7 @@ grep ' source:' run/voltus/reports/summary.rpt
 
 ```bash
 for mode in static dynamic; do
-    base="run/voltus.$mode"
+    base="run/processing_unit_ng45/voltus.$mode"
     power="$base/out/${mode}_power"
     state=$(cat "$power/rail_state.txt") || break
     rail="$base/reports/${mode}_rail/$state/Reports"
@@ -163,7 +162,7 @@ make voltus.gui MODE=static
 make voltus.gui MODE=dynamic
 ```
 
-[Скрипт GUI](../flow_scripts/flow.voltus.gui.tcl) загружает согласованную пару баз и сохраняет снимок начальной карты в `run/voltus/reports/`. Проверь, что на снимке видны нужная сеть и легенда. Если вид изменился вручную, сохрани дополнительный снимок.
+[Скрипт GUI](../flow_scripts/flow.voltus.gui.tcl) загружает согласованную пару баз и сохраняет снимок начальной карты в `run/processing_unit_ng45/voltus/reports/`. Проверь, что на снимке видны нужная сеть и легенда. Если вид изменился вручную, сохрани дополнительный снимок.
 
 1. **Связность.** В Power & Rail Plots выбери `unc`. Разберись с неподключёнными узлами, прежде чем объяснять просадку.
 2. **Где минимум.** Найди экземпляр из сводки. В Layers/Nets проверь сеть, слои и источники. В Attribute Viewer прочитай координаты и значение. Легенда может показывать потенциал или потерю.
