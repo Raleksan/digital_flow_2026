@@ -1,35 +1,11 @@
+# NanGate45 typical, 1 ns Liberty time unit.
+create_rc_corner -name typ -temperature 25 \
+    -qrc_tech $::env(VOLTUS_QRC_TECH_FILE)
+create_library_set -name typ -timing [list $::env(PDK_DIR)/NanGate45/lib/NangateOpenCellLibrary_typical.lib]
+create_opcond -name typ -process 1 -voltage 1.10 -temperature 25
+create_timing_condition -name typ -opcond typ -library_sets typ
+create_delay_corner -name typ -timing_condition typ -rc_corner typ
 
-# ################
-# TYP
-# ################
-set lib_list_typ {}
-
-lappend lib_list_typ  " $::env(PDK_DIR)/NanGate45/lib/NangateOpenCellLibrary_typical.lib"
-
-create_rc_corner -name typ -temperature {25} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
-create_library_set -name typ -timing $lib_list_typ
-create_opcond -name typ -process {1} -voltage {1.20} -temperature {25}
-create_timing_condition -name typ -opcond {typ} -library_sets {typ}
-create_delay_corner -name typ -timing_condition {typ} -rc_corner {typ}
-
-
-# ################
-# MAX
-# ################
-# set lib_list_max {}
-
-# lappend lib_list_max  <PLACEHOLDER>
-
-# create_rc_corner <PLACEHOLDER>
-# create_library_set <PLACEHOLDER>
-# create_opcond <PLACEHOLDER>
-# create_timing_condition <PLACEHOLDER>
-# create_delay_corner <PLACEHOLDER>
-
-# ################
-# FINAL 
-# ################
-
-create_constraint_mode -name func -sdc_files "$::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc"
-create_analysis_view -name typ -constraint_mode {func} -delay_corner {typ}
-set_analysis_view -setup {typ} -hold {typ}
+create_constraint_mode -name func -sdc_files [list $::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc]
+create_analysis_view -name typ -constraint_mode func -delay_corner typ
+set_analysis_view -setup typ -hold typ

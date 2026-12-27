@@ -17,6 +17,7 @@ proc step_genus_gen {} \
 proc step_genus_user_reports {STAGE} {
 
     set dir $::env(GENUS_REPORT_DIR)/${STAGE}
+    file mkdir $dir
 
     report_timing                > ${dir}/report_timing.rpt
     report_timing_summary        > ${dir}/report_timing_summary.rpt
@@ -29,6 +30,7 @@ proc step_genus_user_reports {STAGE} {
 
 proc step_genus_user_out {STAGE} {
     set dir $::env(GENUS_OUTPUT_DIR)/${STAGE}
+    file mkdir $dir
 
 
     write_hdl                  > ${dir}/$::env(ENV_DESIGN).v

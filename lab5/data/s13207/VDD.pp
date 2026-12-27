@@ -1,3 +1,2 @@
-VDD_M6_1 1.945 0.6905 metal9
-VDD_M6_2 73.4225 0.5045 metal9
-
+*vsrc_name x y layer_name
+vdd_left 2.000 10.500 metal9

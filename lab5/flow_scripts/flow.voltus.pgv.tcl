@@ -58,3 +58,5 @@ check_pg_library \
     -report \
     -out_dir $REPORT_DIR \
     $PGV_DIR/techonly.cl
+
+if {$::env(ENV_BATCH)} { exit }

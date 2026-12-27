@@ -25,5 +25,5 @@ puts "============================"
 puts "Synthesis Finished"
 puts "============================"
 
+if {$::env(ENV_BATCH)} { exit }
 gui_show
-# quit

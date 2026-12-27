@@ -26,8 +26,12 @@ proc user_clock_tree_synthesis {args} \
 
     create_clock_tree_spec -out_file ccopt_default.spec
     source ccopt_default.spec  
-    # clock_opt_design 
-    ccopt_design
+    if {$::env(ENV_DESIGN) eq "processing_unit"} {
+        ccopt_design
+    } else {
+        # PODv2 flow used by the NanGate45 reference.
+        clock_opt_design
+    }
     # ------------------
     # reports
     # ------------------
@@ -63,7 +67,8 @@ proc user_route {args} \
 
 
     route_design -global_detail
-    add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER 
+    add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER
+    route_eco -fix_drc
 
     # ------------------
     # reports
@@ -73,17 +78,12 @@ proc user_route {args} \
 
     user_reports
 
-    # write db 
-    write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
-
-        
 }
 
 
 proc user_write_spef {args} \
 {
-    all_rc_corners -active
-    write_parasitics -spef_file ./out/[get_db current_design .name].typ.spef.gz -rc_corner typ
+    write_parasitics -spef_file $::env(VOLTUS_SPEF_FILE) -rc_corner $::env(VOLTUS_RC_CORNER)
 }
 
 
@@ -129,46 +129,89 @@ proc global_net {} \
 
 
 proc user_read_floorplan {} {
-    # ----------------------------------------------------------
-    # Floorplan file áåð¸ì èç ENV_FLOORPLAN_FILE (ñì. Makefile)
-    # ENV_INNOVUS_FP  ýòî èìÿ çàïóñêàåìîé óòèëèòû, ÍÅ ôàéë floorplan
-    # ----------------------------------------------------------
-    set fp_file ""
-
-    if {[info exists ::env(ENV_FLOORPLAN_FILE)] && $::env(ENV_FLOORPLAN_FILE) ne ""} {
-        set fp_file $::env(ENV_FLOORPLAN_FILE)
+    set fp $::env(ENV_FLOORPLAN_FILE)
+    file mkdir ./in ./reports
+    foreach input [list $fp ${fp}.spr] {
+        if {![file isfile $input]} { error "Missing floorplan input: $input" }
+        file copy -force $input ./in
     }
+    read_floorplan $fp
+    global_net
 
-    if {$fp_file eq ""} {
-        puts "WARN: ENV_FLOORPLAN_FILE is not set, skip read_floorplan"
-        return
-    }
+    # The SG13G2 floorplan from lab4 already includes both rings and rails.
+    if {$::env(ENV_DESIGN) eq "s13207"} { close_nangate_rings $fp }
+    user_check_sources ./reports/sources.rpt
+}
 
-    if {![file exists $fp_file]} {
-        puts "WARN: floorplan file not found: $fp_file"
-        return
-    }
-
-    # ×èòàåì floorplan
-    read_floorplan $fp_file
-
-    # Êîïèðóåì èñõîäíûé .fp è åãî .spr (åñëè åñòü) â ./in
-    if {![file exists ./in]} {
-        file mkdir ./in
-    }
-
-    file copy -force $fp_file ./in
-    puts "INFO: copied floorplan  -> ./in/[file tail $fp_file]"
-
-    set spr_file "${fp_file}.spr"
-    if {[file exists $spr_file]} {
-        file copy -force $spr_file ./in
-        puts "INFO: copied floorplan  -> ./in/[file tail $spr_file]"
+proc close_nangate_rings {fp} {
+    # The supplied SPR has M1 follow-pins and two M9 sides per net.
+    # Close the outer VDD and inner VSS rings without rerouting the rows.
+    foreach {net bottom top} {VDD 0.5 92.8 VSS 4.5 88.8} {
+        set sides [get_db net:$net .special_wires -if {.layer.name == metal9}]
+        if {[llength $sides] != 2} {
+            error "Expected two metal9 sides for $net in ${fp}.spr, got [llength $sides]"
+        }
+        set rects [lsort -real -index 0 [get_db $sides .rect]]
+        set left [lindex $rects 0 0]
+        set right [lindex $rects 1 2]
+        foreach rect $rects {
+            lassign $rect x0 y0 x1 y1
+            if {$y0 > $bottom || $y1 < $top + 2.0} {
+                error "M9 does not span the $net ring: $rect"
+            }
+        }
+        foreach y [list $bottom $top] {
+            create_shape -net $net -layer metal10 -shape stripe -status fixed \
+                -rect [list $left $y $right [expr {$y + 2.0}]]
+        }
+        set before [llength [get_db net:$net .special_vias]]
+        update_power_vias -nets $net -add_vias 1 -bottom_layer metal9 -top_layer metal10
+        set added [expr {[llength [get_db net:$net .special_vias]] - $before}]
+        if {$added < 4} { error "$net ring: only $added new M9-M10 via objects" }
+        puts "INFO: $net M9 sides $rects, M10 starts at y=$bottom and $top, added $added vias"
     }
 }
 
-
-
+# Check the actual shapes before placement and again on the routed design.
+proc user_check_sources {report} {
+    set lines [list "Design: [get_db current_design .name]" \
+                    "Floorplan: [file tail $::env(ENV_FLOORPLAN_FILE)]"]
+    set expected [expr {$::env(ENV_DESIGN) eq "processing_unit" ? "TopMetal2" : "metal9"}]
+    foreach net {VDD VSS} {
+        set path $::env(VOLTUS_${net}_PAD_FILE)
+        set fd [open $path r]
+        set data [read $fd]
+        close $fd
+        set points {}
+        foreach line [split $data "\n"] {
+            set line [string trim $line]
+            if {$line ne "" && [string index $line 0] ne "*"} { lappend points $line }
+        }
+        if {[llength $points] != 1 || [llength [lindex $points 0]] != 4} {
+            error "Expected exactly one 'name x y layer' in $path"
+        }
+        lassign [lindex $points 0] name x y layer
+        if {$layer ne $expected || ![string is double -strict $x] || ![string is double -strict $y]} {
+            error "Invalid $expected source in $path"
+        }
+        set found 0
+        set sides [get_db [get_db pg_nets $net] .special_wires -if ".layer.name == $layer"]
+        if {![llength $sides]} { error "No $net wires on $layer" }
+        foreach rect [get_db $sides .rect] {
+            lassign $rect x0 y0 x1 y1
+            if {$x0 < $x && $x < $x1 && $y0 < $y && $y < $y1} {
+                lappend lines "$net $name ($x, $y) um inside $layer rectangle $rect"
+                set found 1
+                break
+            }
+        }
+        if {!$found} { error "$path does not land inside a $net $layer conductor" }
+        file copy -force $path ./in
+    }
+    set fd [open $report w]
+    puts $fd [join $lines "\n"]
+    close $fd
+}
 
 proc user_preplace {args} \
 {
@@ -215,6 +258,11 @@ proc user_extract_rc {args} \
     puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
         - [set STAGE "extract_rc"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
                   
+    set_db extract_rc_engine post_route
+    if {$::env(ENV_DESIGN) eq "processing_unit"} {
+        # Match the LEF-based RC extraction used with lab4's MMMC.
+        set_db extract_rc_effort_level low
+    }
     reset_parasitics
     extract_rc
 }
@@ -272,13 +320,15 @@ proc user_write_def {args} \
 
 proc user_reports {} {
     upvar 1 STAGE STAGE
-    mkdir -p ./reports/R.${STAGE}
+    file mkdir ./reports/R.${STAGE}
     check_timing -verbose > ./reports/R.${STAGE}/checkTiming.rpt
     check_netlist -out_file ./reports/R.${STAGE}/checkNetlist.rpt
     report_area > ./reports/R.${STAGE}/report_area.rpt
     report_power -out_file ./reports/R.${STAGE}/report_power.rep
-    user_report_Screenshot      
-    puts "${STAGE} [clock format [clock seconds] -format "%R     %d / %m / %C%y"]" >> ./reports/time_log.rep
+    if {!$::env(ENV_BATCH)} { user_report_Screenshot }
+    set log [open ./reports/time_log.rep a]
+    puts $log "$STAGE [clock format [clock seconds]]"
+    close $log
 }
 
 

@@ -1,22 +1,65 @@
 # ============================================================
 # Fabric
 # ============================================================
-export PDK_DIR                  = $(PWD)/../PDK/
+export PDK_DIR                  = $(abspath $(CURDIR)/../PDK)
 
 # ============================================================
 # Design settings
 # ============================================================
-export ENV_DESIGN               = s13207
-export ENV_DESIGN_DIR           = $(PWD)/data/$(ENV_DESIGN)
-export ENV_MMMC                 = $(ENV_DESIGN_DIR)/mmmc_45Gate.view
+export ENV_DESIGN               = processing_unit
+export ENV_DESIGN_DIR           = $(CURDIR)/data/$(ENV_DESIGN)
 export ENV_DEFINE               =
 export ENV_INIT_HDL_SEARCH_PATH = ${ENV_DESIGN_DIR}
 export ENV_RTL_LIST             = $(ENV_DESIGN_DIR)/$(ENV_DESIGN).lst
 
+# Keep synthesis, implementation and power analysis on the same technology.
+ifeq ($(ENV_DESIGN),processing_unit)
+RUN_ROOT                        = $(CURDIR)/run
+IHP_STDCELL                     = $(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell
+export ENV_MMMC                 = $(ENV_DESIGN_DIR)/mmmc.view
+export TECH_SIZE                = 130
+export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/processing_unit_floorplan_4.fp
+export ENV_LEF_FILES            = $(IHP_STDCELL)/lef/sg13g2_tech.lef $(IHP_STDCELL)/lef/sg13g2_stdcell.lef
+export ENV_FILLER_CELLS         = sg13g2_decap_4 sg13g2_fill_1
+export TOP_CTS_LAYER_name       = Metal5
+export TOP_CTS_LAYER_num        = 5
+export BOT_CTS_LAYER_name       = Metal2
+export VOLTUS_FILLER_CELLS      = sg13g2_fill_1
+export VOLTUS_DECAP_CELLS       = sg13g2_decap_4
+# Supply the SG13G2 extraction technology on the CAD server for voltus.pgv.
+export VOLTUS_QRC_TECH_FILE    ?=
+export VOLTUS_LEF_LAYER_MAP    ?=
+export VOLTUS_ANALYSIS_VIEW     = view_worst
+export VOLTUS_RC_CORNER         = worst
+export VOLTUS_VOLTAGE           = 1.08
+export VOLTUS_TEMPERATURE       = 125
+else ifeq ($(ENV_DESIGN),s13207)
+RUN_ROOT                        = $(CURDIR)/run/s13207
+export ENV_MMMC                 = $(ENV_DESIGN_DIR)/mmmc_45Gate.view
+export TECH_SIZE                = 45
+export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/s13207_45Gate.fp
+export ENV_LEF_FILES            = $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.tech.lef $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef
+export ENV_FILLER_CELLS         = FILLCELL_X1 FILLCELL_X2 FILLCELL_X4 FILLCELL_X8 FILLCELL_X16 FILLCELL_X32
+export TOP_CTS_LAYER_name       = metal9
+export TOP_CTS_LAYER_num        = 9
+export BOT_CTS_LAYER_name       = metal2
+export VOLTUS_FILLER_CELLS      = $(ENV_FILLER_CELLS)
+export VOLTUS_DECAP_CELLS       =
+export VOLTUS_QRC_TECH_FILE     = $(PDK_DIR)/NanGate45/qrc/NG45.tch
+export VOLTUS_LEF_LAYER_MAP     = $(PDK_DIR)/NanGate45/NanGate45_lefdef.layermap
+export VOLTUS_ANALYSIS_VIEW     = typ
+export VOLTUS_RC_CORNER         = typ
+export VOLTUS_VOLTAGE           = 1.1
+export VOLTUS_TEMPERATURE       = 25
+else
+$(error Unknown ENV_DESIGN: $(ENV_DESIGN))
+endif
+
 # ============================================================
 # Flow
 # ============================================================
-export FLOW_DIR                 = $(PWD)/flow_scripts
+export ENV_BATCH               ?= 0
+export FLOW_DIR                 = $(CURDIR)/flow_scripts
 export GENUS_SCRIPT             = $(FLOW_DIR)/flow.genus.syn.tcl
 export INNOVUS_FP_SCRIPT        = $(FLOW_DIR)/flow.innovus.fp.tcl
 export VOLTUS_PGV_SCRIPT        = $(FLOW_DIR)/flow.voltus.pgv.tcl
@@ -27,7 +70,7 @@ export VOLTUS_GUI_SCRIPT        = $(FLOW_DIR)/flow.voltus.gui.tcl
 # ============================================================
 # Genus Synthesis settings
 # ============================================================
-export GENUS_RUN_DIR            = $(PWD)/run/genus.syn
+export GENUS_RUN_DIR            = $(RUN_ROOT)/genus.syn
 export GENUS_OUTPUT_DIR         = $(GENUS_RUN_DIR)/out
 export GENUS_REPORT_DIR         = $(GENUS_RUN_DIR)/reports
 export GENUS_LOG_DIR            = $(GENUS_RUN_DIR)/logs
@@ -38,7 +81,7 @@ export GENUS                    = genus
 # ============================================================
 # Genus Synthesis (script run)
 # ============================================================
-export GENUS_SYN_RUN_DIR        = $(PWD)/run/genus.syn
+export GENUS_SYN_RUN_DIR        = $(RUN_ROOT)/genus.syn
 
 # ============================================================
 # LEC settings
@@ -50,15 +93,12 @@ export LEC_FILE                 = $(GENUS_OUTPUT_DIR)/rtl2final.lec.do
 # ============================================================
 # Innovus Floorplan settings
 # ============================================================
-export TECH_SIZE                = 45
 export ENV_NETLIST              = $(GENUS_OUTPUT_DIR)/syn_opt/$(ENV_DESIGN).v
-export ENV_FLOORPLAN_FILE       = $(ENV_DESIGN_DIR)/floorplan/s13207_45Gate.fp
-export ENV_LEF_FILES            = $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.tech.lef $(PDK_DIR)/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef
 export ENV_POWER_NETS           = VDD
 export ENV_GROUND_NETS          = VSS
 export ENV_INNOVUS_FP           = innovus
 
-export INNOVUS_FP_RUN_DIR       = $(PWD)/run/innovus_fp
+export INNOVUS_FP_RUN_DIR       = $(RUN_ROOT)/innovus_fp
 export INNOVUS_FP_OUTPUT_DIR    = $(INNOVUS_FP_RUN_DIR)/out
 export INNOVUS_FP_REPORT_DIR    = $(INNOVUS_FP_RUN_DIR)/reports
 export INNOVUS_FP_LOG_DIR       = $(INNOVUS_FP_RUN_DIR)/logs
@@ -70,7 +110,7 @@ export INNOVUS_FP_OPTS          = -stylus
 # ============================================================
 export ENV_INNOVUS              = innovus
 
-export INNOVUS_RUN_DIR          = $(PWD)/run/innovus
+export INNOVUS_RUN_DIR          = $(RUN_ROOT)/innovus
 export INNOVUS_OUTPUT_DIR       = $(INNOVUS_RUN_DIR)/out
 export INNOVUS_REPORT_DIR       = $(INNOVUS_RUN_DIR)/reports
 export INNOVUS_LOG_DIR          = $(INNOVUS_RUN_DIR)/logs
@@ -79,17 +119,12 @@ export INNOVUS_OPTS             = -stylus
 # ============================================================
 # Innovus Implementation
 # ============================================================
-export ENV_FILLER_CELLS         = FILLCELL_X1 FILLCELL_X2 FILLCELL_X4 FILLCELL_X8 FILLCELL_X16 FILLCELL_X32
-
-export TOP_CTS_LAYER_name       = metal9
-export TOP_CTS_LAYER_num        = 9
-export BOT_CTS_LAYER_name       = metal2
 export BOT_CTS_LAYER_num        = 2
 
 export INNOVUS_IMPL_SCRIPT      = $(FLOW_DIR)/flow.innovus.impl.tcl
 export ENV_INNOVUS_IMPL         = innovus
 
-export INNOVUS_IMPL_RUN_DIR     = $(PWD)/run/innovus_impl
+export INNOVUS_IMPL_RUN_DIR     = $(RUN_ROOT)/innovus_impl
 export INNOVUS_IMPL_OUTPUT_DIR  = $(INNOVUS_IMPL_RUN_DIR)/out
 export INNOVUS_IMPL_REPORT_DIR  = $(INNOVUS_IMPL_RUN_DIR)/reports
 export INNOVUS_IMPL_LOG_DIR     = $(INNOVUS_IMPL_RUN_DIR)/logs
@@ -99,12 +134,12 @@ export INNOVUS_IMPL_OPTS        = -stylus
 # ============================================================
 # Innovus Debug
 # ============================================================
-export ENV_DB                   = $(PWD)/run/innovus_impl/db/DB.$(ENV_DESIGN).Route.enc
+export ENV_DB                   = $(INNOVUS_IMPL_RUN_DIR)/db/DB.$(ENV_DESIGN).Route.enc
 export ENV_INNOVUS_DEBUG        = innovus
 export INNOVUS_DEBUG_OPTS       = -stylus
 export INNOVUS_DEBUG_SCRIPT     = $(FLOW_DIR)/flow.innovus.debug.tcl
 
-export INNOVUS_DEBUG_RUN_DIR    = $(PWD)/run/innovus_debug
+export INNOVUS_DEBUG_RUN_DIR    = $(RUN_ROOT)/innovus_debug
 export INNOVUS_DEBUG_OUTPUT_DIR = $(INNOVUS_DEBUG_RUN_DIR)/out
 export INNOVUS_DEBUG_REPORT_DIR = $(INNOVUS_DEBUG_RUN_DIR)/reports
 export INNOVUS_DEBUG_LOG_DIR    = $(INNOVUS_DEBUG_RUN_DIR)/logs
@@ -116,10 +151,10 @@ export ENV_VOLTUS                = voltus
 export VOLTUS_OPTS               = -stylus
 
 # Working directories and logs
-export VOLTUS_RUN_DIR            = $(PWD)/run/voltus
-export VOLTUS_PGV_RUN_DIR        = $(PWD)/run/voltus.pgv
-export VOLTUS_STATIC_RUN_DIR     = $(PWD)/run/voltus.static
-export VOLTUS_DYNAMIC_RUN_DIR    = $(PWD)/run/voltus.dynamic
+export VOLTUS_RUN_DIR            = $(RUN_ROOT)/voltus
+export VOLTUS_PGV_RUN_DIR        = $(RUN_ROOT)/voltus.pgv
+export VOLTUS_STATIC_RUN_DIR     = $(RUN_ROOT)/voltus.static
+export VOLTUS_DYNAMIC_RUN_DIR    = $(RUN_ROOT)/voltus.dynamic
 
 export VOLTUS_OUTPUT_DIR         = $(VOLTUS_RUN_DIR)/out
 export VOLTUS_REPORT_DIR         = $(VOLTUS_RUN_DIR)/reports
@@ -140,19 +175,10 @@ export VOLTUS_GUI_LOG            = $(VOLTUS_LOG_DIR)/voltus_gui.log
 
 # Technology-only PGV. List LEF files in order, with technology LEF first.
 export VOLTUS_LEF_FILES          = $(ENV_LEF_FILES)
-export VOLTUS_QRC_TECH_FILE      = $(PDK_DIR)/NanGate45/qrc/NG45.tch
-export VOLTUS_LEF_LAYER_MAP      = $(PDK_DIR)/NanGate45/NanGate45_lefdef.layermap
 export VOLTUS_POWER_PIN          = VDD
 export VOLTUS_GROUND_PIN         = VSS
-export VOLTUS_FILLER_CELLS       = $(ENV_FILLER_CELLS)
-export VOLTUS_DECAP_CELLS        =
 export VOLTUS_PGV_DIR            = $(VOLTUS_PGV_OUTPUT_DIR)/pgv/tech_pgv
 export VOLTUS_PGV_LIBRARY        = $(VOLTUS_PGV_DIR)/techonly.cl
-
-# Use the analysis view and RC corner names from ENV_MMMC.
-export VOLTUS_ANALYSIS_VIEW      = typ
-export VOLTUS_RC_CORNER          = typ
-export VOLTUS_VOLTAGE            = 1.1
 
 # Post-route inputs. Set the actual DB, SPEF and source files for the project.
 export VOLTUS_DESIGN_DB          = $(ENV_DB)
@@ -161,14 +187,12 @@ export VOLTUS_VDD_PAD_FILE       = $(ENV_DESIGN_DIR)/VDD.pp
 export VOLTUS_VSS_PAD_FILE       = $(ENV_DESIGN_DIR)/VSS.pp
 
 
-# Example temperature in degrees Celsius. Match it to the analysis conditions.
-export VOLTUS_TEMPERATURE        = 125
 export VOLTUS_POWER_NET          = $(ENV_POWER_NETS)
 export VOLTUS_GROUND_NET         = $(ENV_GROUND_NETS)
 
 # Activity period uses the time unit of the Liberty library.
 export VOLTUS_INPUT_ACTIVITY     = 0.2
-export VOLTUS_ACTIVITY_PERIOD    = 8.0
+export VOLTUS_ACTIVITY_PERIOD    = 10.0
 export VOLTUS_CLOCK_GATE_RATIO   = 0.5
 export VOLTUS_TIME_RESOLUTION    = 50ps
 export VOLTUS_IR_DROP_FRACTION   = 0.02
@@ -179,10 +203,10 @@ export VOLTUS_STATIC_RAIL_DIR    = $(VOLTUS_STATIC_REPORT_DIR)/static_rail
 export VOLTUS_DYNAMIC_POWER_DIR  = $(VOLTUS_DYNAMIC_OUTPUT_DIR)/dynamic_power
 export VOLTUS_DYNAMIC_RAIL_DIR   = $(VOLTUS_DYNAMIC_REPORT_DIR)/dynamic_rail
 
-export VOLTUS_GUI_POWER_DB       = $(VOLTUS_STATIC_POWER_DIR)/static_power.db
-# export VOLTUS_GUI_RAIL_STATE     = $(VOLTUS_STATIC_RAIL_DIR)/CORE_125C_avg_1
-export VOLTUS_GUI_RAIL_STATE     = $(VOLTUS_DYNAMIC_RAIL_DIR)/CORE_125C_dynamic_1
-
+# Choose both results together. The viewer resolves the actual state directory.
+export MODE                     ?= static
+export VOLTUS_GUI_POWER_DB       =
+export VOLTUS_GUI_RAIL_STATE     =
 
 export VOLTUS_GUI_PLOT           = ir
 
@@ -190,6 +214,18 @@ export VOLTUS_GUI_PLOT           = ir
 # Targets
 # ============================================================
 all: genus
+
+# Run in order even under make -j. Each stage starts a separate Cadence session.
+lab5:
+	$(MAKE) genus.syn ENV_BATCH=1
+	$(MAKE) innovus.fp ENV_BATCH=1
+	$(MAKE) innovus.impl ENV_BATCH=1
+	$(MAKE) voltus.pgv ENV_BATCH=1
+	$(MAKE) voltus.static ENV_BATCH=1
+	$(MAKE) voltus.dynamic ENV_BATCH=1
+
+voltus.summary:
+	tclsh "$(FLOW_DIR)/voltus_summary.tcl"
 
 # ----------------------------------------
 # Interactive Genus (empty)
@@ -208,11 +244,14 @@ genus.syn: export GENUS_RUN_DIR = $(GENUS_SYN_RUN_DIR)
 genus.syn: $(GENUS_SYN_RUN_DIR)
 	@echo "=== Starting Genus Synthesis ==="
 	@echo "Design:  $(ENV_DESIGN)"
+	@echo "RTL:     $(ENV_RTL_LIST)"
+	@echo "MMMC:    $(ENV_MMMC)"
+	@echo "SDC:     $(ENV_DESIGN_DIR)/$(ENV_DESIGN).sdc"
 	@echo "Run dir: $(GENUS_RUN_DIR)"
 	@echo "Script:  $(GENUS_SCRIPT)"
 	mkdir -p $(GENUS_OUTPUT_DIR) $(GENUS_REPORT_DIR) $(GENUS_LOG_DIR)
 	cd $(GENUS_RUN_DIR) && $(GENUS) $(GENUS_OPTS) \
-		-files $(GENUS_SCRIPT)
+		-log "$(GENUS_LOG)" -files "$(GENUS_SCRIPT)"
 
 # ----------------------------------------
 # LEC (Conformal)
@@ -242,7 +281,7 @@ innovus.fp: $(INNOVUS_FP_RUN_DIR)
 	@echo "Ground nets:$(ENV_GROUND_NETS)"
 	@echo "MMMC:       $(ENV_MMMC)"
 	cd $(INNOVUS_FP_RUN_DIR) && $(ENV_INNOVUS_FP) $(INNOVUS_FP_OPTS) \
-		-files $(INNOVUS_FP_SCRIPT)
+		-log "$(INNOVUS_FP_LOG)" -files "$(INNOVUS_FP_SCRIPT)"
 
 # ----------------------------------------
 # Interactive Innovus
@@ -276,7 +315,7 @@ innovus.impl: $(INNOVUS_IMPL_RUN_DIR)
 	@echo "Ground nets:$(ENV_GROUND_NETS)"
 	@echo "MMMC:       $(ENV_MMMC)"
 	cd $(INNOVUS_IMPL_RUN_DIR) && $(ENV_INNOVUS_IMPL) $(INNOVUS_IMPL_OPTS) \
-		-files $(INNOVUS_IMPL_SCRIPT)
+		-log "$(INNOVUS_IMPL_LOG)" -files "$(INNOVUS_IMPL_SCRIPT)"
 
 # ----------------------------------------
 # Innovus Debug (open impl DB interactively)
@@ -315,6 +354,7 @@ voltus: $(VOLTUS_RUN_DIR)
 # Voltus PGV generation
 # ----------------------------------------
 voltus.pgv:
+	@test -f "$(VOLTUS_QRC_TECH_FILE)" || { echo "Set VOLTUS_QRC_TECH_FILE to the extraction technology file for $(ENV_DESIGN) ($(TECH_SIZE) nm)."; exit 1; }
 	@echo "=== Starting Voltus PGV Generation ==="
 	@echo "Run dir: $(VOLTUS_PGV_RUN_DIR)"
 	@echo "Script:  $(VOLTUS_PGV_SCRIPT)"
@@ -384,5 +424,5 @@ clean:
 	       "$(VOLTUS_RUN_DIR)" "$(VOLTUS_PGV_RUN_DIR)" "$(VOLTUS_STATIC_RUN_DIR)" "$(VOLTUS_DYNAMIC_RUN_DIR)" \
 	       *.session *.cmd *.history *.wlf *.vcd
 
-.PHONY: all genus genus.syn lec innovus.fp innovus innovus.impl innovus.debug \
+.PHONY: all lab5 voltus.summary genus genus.syn lec innovus.fp innovus innovus.impl innovus.debug \
         voltus voltus.pgv voltus.static voltus.dynamic voltus.gui clean

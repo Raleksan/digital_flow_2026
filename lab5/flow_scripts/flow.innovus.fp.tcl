@@ -1,17 +1,12 @@
-#  ___       _ _   
-# |_ _|_ __ (_) |_ 
-#  | || '_ \| | __|
-#  | || | | | | |_ 
-# |___|_| |_|_|\__|
-
 source $::env(FLOW_DIR)/steps.innovus.tcl
 
+file mkdir ./db ./reports
 user_init_design
 user_read_floorplan
-global_net
+check_connectivity -nets {VDD VSS} -type special -out_file ./reports/pg_connectivity.rpt
+check_drc -out_file ./reports/pg_drc.rpt
+write_db ./db/DB.$::env(ENV_DESIGN).Floorplan.enc
 
-
+if {$::env(ENV_BATCH)} { exit }
 gui_show
 gui_fit
-
-
