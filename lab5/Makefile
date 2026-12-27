@@ -163,7 +163,7 @@ export INNOVUS_DEBUG_LOG_DIR    = $(INNOVUS_DEBUG_RUN_DIR)/logs
 # ============================================================
 # Voltus settings
 # ============================================================
-export ENV_VOLTUS                = voltus
+export ENV_VOLTUS                = env -u OA_HOME voltus
 export VOLTUS_OPTS               = -stylus
 
 # Working directories and logs
