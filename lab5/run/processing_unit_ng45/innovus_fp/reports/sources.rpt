@@ -1,0 +1,6 @@
+Design: processing_unit
+Technology: NanGate45
+Floorplan: processing_unit_ng45.tcl
+Pin layout: processing_unit_floorplan_4.fp
+VDD vdd_bottom_left (7.0700, 7.0800) um inside metal9 rectangle 6.07 6.08 66.51 8.08
+VSS vss_top_right (69.5100, 68.8800) um inside metal9 rectangle 2.07 67.88 70.51 69.88

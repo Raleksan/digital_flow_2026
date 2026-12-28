@@ -1,0 +1,1265 @@
+[12/28 02:39:27      0s] 
+[12/28 02:39:27      0s] Cadence Innovus(TM) Implementation System.
+[12/28 02:39:27      0s] Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/28 02:39:27      0s] 
+[12/28 02:39:27      0s] Version:	v21.14-s109_1, built Wed Jun 29 09:53:08 PDT 2022
+[12/28 02:39:27      0s] Options:	-stylus -log /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_fp/logs/innovus_fp.log -files /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl 
+[12/28 02:39:27      0s] Date:		Mon Dec 28 02:39:27 2026
+[12/28 02:39:27      0s] Host:		miet-cad-edu (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (32cores*32cpus*Common KVM processor 512KB)
+[12/28 02:39:27      0s] OS:		CentOS Linux release 7.9.2009 (Core)
+[12/28 02:39:27      0s] 
+[12/28 02:39:27      0s] License:
+[12/28 02:39:27      0s] 		[02:39:27.185273] Configured Lic search path (21.01-s002): 5280@srv-eda-05
+[12/28 02:39:27      0s] 
+[12/28 02:39:27      0s] 		invs	Innovus Implementation System	21.1	checkout succeeded
+[12/28 02:39:27      0s] 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+[12/28 02:39:37     20s] 
+[12/28 02:39:37     20s] 
+[12/28 02:39:42     27s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Innovus v21.14-s109_1 (64bit) 06/29/2022 09:53 (Linux 3.10.0-693.el7.x86_64)
+[12/28 02:39:44     30s] @(#)CDS: NanoRoute 21.14-s109_1 NR220628-1629/21_14-UB (database version 18.20.582) {superthreading v2.17}
+[12/28 02:39:44     30s] @(#)CDS: AAE 21.14-s031 (64bit) 06/29/2022 (Linux 3.10.0-693.el7.x86_64)
+[12/28 02:39:44     30s] @(#)CDS: CTE 21.14-s031_1 () Jun 22 2022 10:32:17 ( )
+[12/28 02:39:44     30s] @(#)CDS: SYNTECH 21.14-s014_1 () May 29 2022 20:47:50 ( )
+[12/28 02:39:44     30s] @(#)CDS: CPE v21.14-s062
+[12/28 02:39:44     30s] @(#)CDS: IQuantus/TQuantus 21.1.1-w001 (64bit) Wed Jun 1 22:42:35 PDT 2022 (Linux 3.10.0-693.el7.x86_64)
+[12/28 02:39:44     30s] @(#)CDS: OA 22.60-p074 Tue Apr 12 12:08:19 2022
+[12/28 02:39:44     30s] @(#)CDS: SGN 20.10-d001 (01-Jun-2020) (64 bit executable, Qt5.9.0)
+[12/28 02:39:44     30s] @(#)CDS: RCDB 11.15.0
+[12/28 02:39:44     30s] @(#)CDS: STYLUS 21.12-s008_1 (04/27/2022 03:28 PDT)
+[12/28 02:39:44     30s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_28080_miet-cad-edu_d.zavarnitsyn_nGWoYM.
+
+[12/28 02:39:44     30s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_28080_miet-cad-edu_d.zavarnitsyn_nGWoYM.
+[12/28 02:39:44     30s] 
+[12/28 02:39:44     30s] The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+[12/28 02:39:46     32s] 
+[12/28 02:39:46     32s] **INFO:  MMMC transition support version v31-84 
+[12/28 02:39:46     32s] 
+[12/28 02:39:49     35s] #@ Processing -files option
+[12/28 02:39:49     35s] @innovus 1> source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl
+[12/28 02:39:49     35s] #@ Begin verbose source (pre): source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl
+[12/28 02:39:49     35s] @file 1: source $::env(FLOW_DIR)/steps.innovus.tcl
+[12/28 02:39:49     35s] #@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/steps.innovus.tcl (pre)
+[12/28 02:39:49     35s] @file 1:
+[12/28 02:39:49     35s] @file 2: proc user_clock_tree_synthesis {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     
+[12/28 02:39:49     35s]     #   ____ _            _       _                                    _   _               _     
+[12/28 02:39:49     35s]     #  / ___| | ___   ___| | __  | |_ _ __ ___  ___    ___ _   _ _ __ | |_| |__   ___  ___(_)___ 
+[12/28 02:39:49     35s]     # | |   | |/ _ \ / __| |/ /  | __| '__/ _ \/ _ \  / __| | | | '_ \| __| '_ \ / _ \/ __| / __|
+[12/28 02:39:49     35s]     # | |___| | (_) | (__|   <   | |_| | |  __/  __/  \__ \ |_| | | | | |_| | | |  __/\__ \ \__ \
+[12/28 02:39:49     35s]     #  \____|_|\___/ \___|_|\_\   \__|_|  \___|\___|  |___/\__, |_| |_|\__|_| |_|\___||___/_|___/
+[12/28 02:39:49     35s]     #                                                      |___/     
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+[12/28 02:39:49     35s]         - [set STAGE "Clock_tree_synthesis"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     # CTS options
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # NDR for clock routing
+[12/28 02:39:49     35s]     create_route_rule -name CTS_2W2S -width_multiplier "$::env(TOP_CTS_LAYER_name):$::env(BOT_CTS_LAYER_name) 2"  -spacing_multiplier "$::env(TOP_CTS_LAYER_name):$::env(BOT_CTS_LAYER_name) 2"
+[12/28 02:39:49     35s]     create_route_type -name CTS_RULE   -bottom_preferred_layer $::env(BOT_CTS_LAYER_num) -top_preferred_layer $::env(TOP_CTS_LAYER_num) -route_rule CTS_2W2S
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # Use specified route rules for clock nets
+[12/28 02:39:49     35s]     set_db cts_route_type_leaf   CTS_RULE
+[12/28 02:39:49     35s]     set_db cts_route_type_trunk  CTS_RULE
+[12/28 02:39:49     35s]     set_db cts_route_type_top    CTS_RULE
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     create_clock_tree_spec -out_file ccopt_default.spec
+[12/28 02:39:49     35s]     source ccopt_default.spec  
+[12/28 02:39:49     35s]     if {$::env(ENV_DESIGN) eq "processing_unit"} {
+[12/28 02:39:49     35s]         ccopt_design
+[12/28 02:39:49     35s]     } else {
+[12/28 02:39:49     35s]         # PODv2 flow used by the NanGate45 reference.
+[12/28 02:39:49     35s]         clock_opt_design
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     # reports
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+[12/28 02:39:49     35s]     time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     user_reports
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # write db 
+[12/28 02:39:49     35s]     write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] }    
+[12/28 02:39:49     35s] @file 47:
+[12/28 02:39:49     35s] @file 48:
+[12/28 02:39:49     35s] @file 49:
+[12/28 02:39:49     35s] @file 50: proc user_write_lef {top_layer} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     write_lef_abstract -stripe_pins -top_layer $top_layer -no_cut_obs ./out/[get_db current_design .name].lef
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 54:
+[12/28 02:39:49     35s] @file 55:
+[12/28 02:39:49     35s] @file 56: proc user_route {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     #  ____             _       
+[12/28 02:39:49     35s]     # |  _ \ ___  _   _| |_ ___ 
+[12/28 02:39:49     35s]     # | |_) / _ \| | | | __/ _ \
+[12/28 02:39:49     35s]     # |  _ < (_) | |_| | ||  __/
+[12/28 02:39:49     35s]     # |_| \_\___/ \__,_|\__\___|
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+[12/28 02:39:49     35s]         - [set STAGE "Route"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     route_design -global_detail
+[12/28 02:39:49     35s]     add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER
+[12/28 02:39:49     35s]     route_eco -fix_drc
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     # reports
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     time_design -post_route -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+[12/28 02:39:49     35s]     time_design -post_route -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     user_reports
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 82:
+[12/28 02:39:49     35s] @file 83:
+[12/28 02:39:49     35s] @file 84: proc user_write_spef {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     write_parasitics -spef_file $::env(VOLTUS_SPEF_FILE) -rc_corner $::env(VOLTUS_RC_CORNER)
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 88:
+[12/28 02:39:49     35s] @file 89:
+[12/28 02:39:49     35s] @file 90: proc user_write_gds {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     write_stream ./out/[get_db current_design .name].gds -lib_name DesignLib -unit 1000 -mode ALL
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 94:
+[12/28 02:39:49     35s] @file 95:
+[12/28 02:39:49     35s] @file 96:
+[12/28 02:39:49     35s] @file 97: proc user_init_design {} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]  
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     # Init design
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     if {[info exists ::env(TECH_SIZE)] && $::env(TECH_SIZE) ne ""} {
+[12/28 02:39:49     35s]         set_db design_process_node $::env(TECH_SIZE)
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     set_db init_netlist_files  $::env(ENV_NETLIST)
+[12/28 02:39:49     35s]     set_db init_lef_files      $::env(ENV_LEF_FILES)
+[12/28 02:39:49     35s]     set_db init_power_nets     $::env(ENV_POWER_NETS)
+[12/28 02:39:49     35s]     set_db init_ground_nets    $::env(ENV_GROUND_NETS)
+[12/28 02:39:49     35s]     set_db init_mmmc_files     $::env(ENV_MMMC)
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     read_mmmc     $::env(ENV_MMMC)
+[12/28 02:39:49     35s]     read_physical -lef $::env(ENV_LEF_FILES)
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     read_netlist  $::env(ENV_NETLIST) -top $::env(ENV_DESIGN)
+[12/28 02:39:49     35s]     init_design
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 121:
+[12/28 02:39:49     35s] @file 122:
+[12/28 02:39:49     35s] @file 123: proc global_net {} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     connect_global_net VDD -type pg_pin -pin_base_name VDD -inst_base_name *
+[12/28 02:39:49     35s]     connect_global_net VSS -type pg_pin -pin_base_name VSS -inst_base_name *
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 128:
+[12/28 02:39:49     35s] @file 129:
+[12/28 02:39:49     35s] @file 130:
+[12/28 02:39:49     35s] @file 131: proc user_read_floorplan {} {
+[12/28 02:39:49     35s]     set fp $::env(ENV_FLOORPLAN_FILE)
+[12/28 02:39:49     35s]     file mkdir ./in ./out ./reports
+[12/28 02:39:49     35s]     file copy -force $fp ./in
+[12/28 02:39:49     35s]     if {[file extension $fp] eq ".tcl"} {
+[12/28 02:39:49     35s]         file copy -force $::env(ENV_PIN_FLOORPLAN) ./in
+[12/28 02:39:49     35s]         source $fp
+[12/28 02:39:49     35s]     } else {
+[12/28 02:39:49     35s]         file copy -force ${fp}.spr ./in
+[12/28 02:39:49     35s]         read_floorplan $fp
+[12/28 02:39:49     35s]         global_net
+[12/28 02:39:49     35s]         if {$::env(ENV_DESIGN) eq "s13207"} { close_nangate_rings $fp }
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s]     user_check_sources ./reports/sources.rpt
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 146:
+[12/28 02:39:49     35s] @file 147: proc close_nangate_rings {fp} {
+[12/28 02:39:49     35s]     # The supplied SPR has M1 follow-pins and two M9 sides per net.
+[12/28 02:39:49     35s]     # Close the outer VDD and inner VSS rings without rerouting the rows.
+[12/28 02:39:49     35s]     foreach {net bottom top} {VDD 0.5 92.8 VSS 4.5 88.8} {
+[12/28 02:39:49     35s]         set sides [get_db net:$net .special_wires -if {.layer.name == metal9}]
+[12/28 02:39:49     35s]         if {[llength $sides] != 2} {
+[12/28 02:39:49     35s]             error "Expected two metal9 sides for $net in ${fp}.spr, got [llength $sides]"
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         set rects [lsort -real -index 0 [get_db $sides .rect]]
+[12/28 02:39:49     35s]         set left [lindex $rects 0 0]
+[12/28 02:39:49     35s]         set right [lindex $rects 1 2]
+[12/28 02:39:49     35s]         foreach rect $rects {
+[12/28 02:39:49     35s]             lassign $rect x0 y0 x1 y1
+[12/28 02:39:49     35s]             if {$y0 > $bottom || $y1 < $top + 2.0} {
+[12/28 02:39:49     35s]                 error "M9 does not span the $net ring: $rect"
+[12/28 02:39:49     35s]             }
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         foreach y [list $bottom $top] {
+[12/28 02:39:49     35s]             create_shape -net $net -layer metal10 -shape stripe -status fixed \
+[12/28 02:39:49     35s]                 -rect [list $left $y $right [expr {$y + 2.0}]]
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         set before [llength [get_db net:$net .special_vias]]
+[12/28 02:39:49     35s]         update_power_vias -nets $net -add_vias 1 -bottom_layer metal9 -top_layer metal10
+[12/28 02:39:49     35s]         set added [expr {[llength [get_db net:$net .special_vias]] - $before}]
+[12/28 02:39:49     35s]         if {$added < 4} { error "$net ring: only $added new M9-M10 via objects" }
+[12/28 02:39:49     35s]         puts "INFO: $net M9 sides $rects, M10 starts at y=$bottom and $top, added $added vias"
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 175:
+[12/28 02:39:49     35s] @file 176: # Check the actual shapes before placement and again on the routed design.
+[12/28 02:39:49     35s] @file 177: proc user_check_sources {report} {
+[12/28 02:39:49     35s]     set lines [list "Design: [get_db current_design .name]" \
+[12/28 02:39:49     35s]                     "Technology: $::env(TECHNOLOGY)" \
+[12/28 02:39:49     35s]                     "Floorplan: [file tail $::env(ENV_FLOORPLAN_FILE)]"]
+[12/28 02:39:49     35s]     set expected [expr {$::env(TECH_SIZE) == 130 ? "TopMetal2" : "metal9"}]
+[12/28 02:39:49     35s]     if {[file extension $::env(ENV_FLOORPLAN_FILE)] eq ".tcl"} {
+[12/28 02:39:49     35s]         lappend lines "Pin layout: [file tail $::env(ENV_PIN_FLOORPLAN)]"
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s]     foreach net {VDD VSS} {
+[12/28 02:39:49     35s]         set path $::env(VOLTUS_${net}_PAD_FILE)
+[12/28 02:39:49     35s]         # Both floorplan preview and implementation generate their own sources.
+[12/28 02:39:49     35s]         if {[file extension $::env(ENV_FLOORPLAN_FILE)] eq ".tcl"} {
+[12/28 02:39:49     35s]             set path ./out/${net}.pp
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         set fd [open $path r]
+[12/28 02:39:49     35s]         set data [read $fd]
+[12/28 02:39:49     35s]         close $fd
+[12/28 02:39:49     35s]         set points {}
+[12/28 02:39:49     35s]         foreach line [split $data "\n"] {
+[12/28 02:39:49     35s]             set line [string trim $line]
+[12/28 02:39:49     35s]             if {$line ne "" && [string index $line 0] ne "*"} { lappend points $line }
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         if {[llength $points] != 1 || [llength [lindex $points 0]] != 4} {
+[12/28 02:39:49     35s]             error "Expected exactly one 'name x y layer' in $path"
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         lassign [lindex $points 0] name x y layer
+[12/28 02:39:49     35s]         if {$layer ne $expected || ![string is double -strict $x] || ![string is double -strict $y]} {
+[12/28 02:39:49     35s]             error "Invalid $expected source in $path"
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         set found 0
+[12/28 02:39:49     35s]         set sides [get_db [get_db pg_nets $net] .special_wires -if ".layer.name == $layer"]
+[12/28 02:39:49     35s]         if {![llength $sides]} { error "No $net wires on $layer" }
+[12/28 02:39:49     35s]         foreach rect [get_db $sides .rect] {
+[12/28 02:39:49     35s]             lassign $rect x0 y0 x1 y1
+[12/28 02:39:49     35s]             if {$x0 < $x && $x < $x1 && $y0 < $y && $y < $y1} {
+[12/28 02:39:49     35s]                 lappend lines "$net $name ($x, $y) um inside $layer rectangle $rect"
+[12/28 02:39:49     35s]                 set found 1
+[12/28 02:39:49     35s]                 break
+[12/28 02:39:49     35s]             }
+[12/28 02:39:49     35s]         }
+[12/28 02:39:49     35s]         if {!$found} { error "$path does not land inside a $net $layer conductor" }
+[12/28 02:39:49     35s]         file copy -force $path ./in
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s]     set fd [open $report w]
+[12/28 02:39:49     35s]     puts $fd [join $lines "\n"]
+[12/28 02:39:49     35s]     close $fd
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 224:
+[12/28 02:39:49     35s] @file 225: proc user_preplace {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     
+[12/28 02:39:49     35s]     #                       _                
+[12/28 02:39:49     35s]     #  _ __  _ __ ___ _ __ | | __ _  ___ ___ 
+[12/28 02:39:49     35s]     # | '_ \| '__/ _ \ '_ \| |/ _` |/ __/ _ \
+[12/28 02:39:49     35s]     # | |_) | | |  __/ |_) | | (_| | (_|  __/
+[12/28 02:39:49     35s]     # | .__/|_|  \___| .__/|_|\__,_|\___\___|
+[12/28 02:39:49     35s]     # |_|            |_|  
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+[12/28 02:39:49     35s]         - [set STAGE "prePlace"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+[12/28 02:39:49     35s]         
+[12/28 02:39:49     35s]     delete_buffer_trees
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     # reports
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     time_design -pre_place -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+[12/28 02:39:49     35s]     time_design -pre_place -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     user_reports
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # write db 
+[12/28 02:39:49     35s]     write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 255:
+[12/28 02:39:49     35s] @file 256:
+[12/28 02:39:49     35s] @file 257:
+[12/28 02:39:49     35s] @file 258: proc user_extract_rc {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]    
+[12/28 02:39:49     35s]     #            _                  _   ____   ____ 
+[12/28 02:39:49     35s]     #   _____  _| |_ _ __ __ _  ___| |_|  _ \ / ___|
+[12/28 02:39:49     35s]     #  / _ \ \/ / __| '__/ _` |/ __| __| |_) | |    
+[12/28 02:39:49     35s]     # |  __/>  <| |_| | | (_| | (__| |_|  _ <| |___ 
+[12/28 02:39:49     35s]     #  \___/_/\_\\__|_|  \__,_|\___|\__|_| \_\\____|
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+[12/28 02:39:49     35s]         - [set STAGE "extract_rc"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+[12/28 02:39:49     35s]                   
+[12/28 02:39:49     35s]     set_db extract_rc_engine post_route
+[12/28 02:39:49     35s]     if {$::env(TECH_SIZE) == 130} {
+[12/28 02:39:49     35s]         # Match the LEF-based RC extraction used with lab4's MMMC.
+[12/28 02:39:49     35s]         set_db extract_rc_effort_level low
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s]     reset_parasitics
+[12/28 02:39:49     35s]     extract_rc
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 278:
+[12/28 02:39:49     35s] @file 279:
+[12/28 02:39:49     35s] @file 280: proc user_sta {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta 
+[12/28 02:39:49     35s]     time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta -hold
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 285:
+[12/28 02:39:49     35s] @file 286: proc user_write_netlist {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     write_netlist ./out/[get_db current_design .name].v
+[12/28 02:39:49     35s]     # write_netlist ./out/[get_db current_design .name]_flat.v -flat -line_length 10000
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 292:
+[12/28 02:39:49     35s] @file 293: proc user_write_sdf {sdf_view} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     
+[12/28 02:39:49     35s]     write_sdf ./out/[get_db current_design .name].sdf -target_application verilog -precision 4 \
+[12/28 02:39:49     35s]         -view "${sdf_view}"
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 299:
+[12/28 02:39:49     35s] @file 300:
+[12/28 02:39:49     35s] @file 301:
+[12/28 02:39:49     35s] @file 302:
+[12/28 02:39:49     35s] @file 303: proc user_write_lib {setup_views hold_views } \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     set_analysis_view -setup $setup_views -hold $hold_views
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     set list [concat $setup_views $hold_views]
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     foreach view $list {
+[12/28 02:39:49     35s]     write_timing_model \
+[12/28 02:39:49     35s]         -view $view \
+[12/28 02:39:49     35s]         -blackbox_2d -force -include_power_ground \
+[12/28 02:39:49     35s]         -lib_name [get_db current_design .name]_${view} -cell_name [get_db current_design .name] \
+[12/28 02:39:49     35s]         ./out/[get_db current_design .name]_${view}.lib
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s]     
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 319:
+[12/28 02:39:49     35s] @file 320:
+[12/28 02:39:49     35s] @file 321: proc user_write_def {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s]     write_def ./out/[get_db current_design .name].def.gz -floorplan -netlist -routing -routing_to_specialnet -scan_chain 
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 325:
+[12/28 02:39:49     35s] @file 326:
+[12/28 02:39:49     35s] @file 327:
+[12/28 02:39:49     35s] @file 328:
+[12/28 02:39:49     35s] @file 329:
+[12/28 02:39:49     35s] @file 330: proc user_reports {} {
+[12/28 02:39:49     35s]     upvar 1 STAGE STAGE
+[12/28 02:39:49     35s]     file mkdir ./reports/R.${STAGE}
+[12/28 02:39:49     35s]     check_timing -verbose > ./reports/R.${STAGE}/checkTiming.rpt
+[12/28 02:39:49     35s]     check_netlist -out_file ./reports/R.${STAGE}/checkNetlist.rpt
+[12/28 02:39:49     35s]     report_area > ./reports/R.${STAGE}/report_area.rpt
+[12/28 02:39:49     35s]     report_power -out_file ./reports/R.${STAGE}/report_power.rep
+[12/28 02:39:49     35s]     if {!$::env(ENV_BATCH)} { user_report_Screenshot }
+[12/28 02:39:49     35s]     set log [open ./reports/time_log.rep a]
+[12/28 02:39:49     35s]     puts $log "$STAGE [clock format [clock seconds]]"
+[12/28 02:39:49     35s]     close $log
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 342:
+[12/28 02:39:49     35s] @file 343:
+[12/28 02:39:49     35s] @file 344: proc user_report_Screenshot {} {
+[12/28 02:39:49     35s]         upvar 1 STAGE STAGE
+[12/28 02:39:49     35s]         set_layer_preference node_layer -is_visible 1
+[12/28 02:39:49     35s]         set_layer_preference node_net -is_visible 1
+[12/28 02:39:49     35s]         set_layer_preference phyCell -is_visible 1
+[12/28 02:39:49     35s]         gui_set_draw_view place
+[12/28 02:39:49     35s]         gui_show
+[12/28 02:39:49     35s]         gui_fit
+[12/28 02:39:49     35s]         write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_place_mode.gif
+[12/28 02:39:49     35s]         delete_drc_markers
+[12/28 02:39:49     35s]         set_layer_preference node_net -is_visible 0
+[12/28 02:39:49     35s]         set_layer_preference clock -is_visible 1
+[12/28 02:39:49     35s]         write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_clock_mode.gif
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]         set_layer_preference node_layer -is_visible 0
+[12/28 02:39:49     35s]         write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_cells_mode.gif
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]         set_layer_preference node_layer -is_visible 1
+[12/28 02:39:49     35s]         set_layer_preference node_cell -is_visible 0
+[12/28 02:39:49     35s]         set_layer_preference node_net -is_visible 1
+[12/28 02:39:49     35s]         gui_hide
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     }
+[12/28 02:39:49     35s] @file 367:
+[12/28 02:39:49     35s] @file 368:
+[12/28 02:39:49     35s] @file 369: proc user_place {args} \
+[12/28 02:39:49     35s] {
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     #        _                
+[12/28 02:39:49     35s]     #  _ __ | | __ _  ___ ___ 
+[12/28 02:39:49     35s]     # | '_ \| |/ _` |/ __/ _ \
+[12/28 02:39:49     35s]     # | |_) | | (_| | (_|  __/
+[12/28 02:39:49     35s]     # | .__/|_|\__,_|\___\___|
+[12/28 02:39:49     35s]     # |_| 
+[12/28 02:39:49     35s]         
+[12/28 02:39:49     35s]     puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+[12/28 02:39:49     35s]         - [set STAGE "place"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     place_opt_design
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     # reports
+[12/28 02:39:49     35s]     # ------------------
+[12/28 02:39:49     35s]     time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+[12/28 02:39:49     35s]     time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     user_reports
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s]     # write db 
+[12/28 02:39:49     35s]     write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] }
+[12/28 02:39:49     35s] @file 397:
+[12/28 02:39:49     35s] @file 398:
+[12/28 02:39:49     35s] #@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/steps.innovus.tcl
+[12/28 02:39:49     35s] @file 2:
+[12/28 02:39:49     35s] @file 3: file mkdir ./db ./reports
+[12/28 02:39:49     35s] @file 4: user_init_design
+[12/28 02:39:49     35s] ##  Process: 45            (User Set)               
+[12/28 02:39:49     35s] ##     Node: (not set)                           
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] ##  Check design process and node:  
+[12/28 02:39:49     35s] ##  Design tech node is not set.
+[12/28 02:39:49     35s] 
+[12/28 02:39:49     35s] Applying the recommended capacitance filtering threshold values for 45nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+[12/28 02:39:49     35s] 	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+[12/28 02:39:49     35s] 	Capacitance filtering mode(extract_rc_cap_filter_mode option of the set_db) is 'relative_and_coupling' for all engines.
+[12/28 02:39:49     35s] 	The accuracy mode for post_route extract_rc_effort_level low extraction will be set to 'high'.
+[12/28 02:39:49     35s] 	Default value for EffortLevel(extract_rc_effort_level option of the set_db) in post_route extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+[12/28 02:39:49     35s] #@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/mmmc_45Gate.view (pre)
+[12/28 02:39:49     35s] @file 1: # Shared NanGate45 typical corner, 1 ns Liberty time unit. Each top has its own SDC.
+[12/28 02:39:49     35s] @@file 2: create_rc_corner -name typ -temperature 25 \
+[12/28 02:39:49     35s]     -qrc_tech $::env(VOLTUS_QRC_TECH_FILE)
+[12/28 02:39:49     35s] @@file 4: create_library_set -name typ -timing [list $::env(NG45_LIB)]
+[12/28 02:39:49     35s] @@file 5: create_opcond -name typ -process 1 -voltage 1.10 -temperature 25
+[12/28 02:39:49     35s] @@file 6: create_timing_condition -name typ -opcond typ -library_sets typ
+[12/28 02:39:49     35s] @@file 7: create_delay_corner -name typ -timing_condition typ -rc_corner typ
+[12/28 02:39:49     35s] @file 8:
+[12/28 02:39:49     35s] @@file 9: create_constraint_mode -name func -sdc_files [list $::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc]
+[12/28 02:39:49     35s] @@file 10: create_analysis_view -name typ -constraint_mode func -delay_corner typ
+[12/28 02:39:49     35s] @@file 11: set_analysis_view -setup typ -hold typ
+[12/28 02:39:49     35s] #@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/mmmc_45Gate.view
+[12/28 02:39:49     35s] Reading typ timing library '/home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/lib/NangateOpenCellLibrary_typical.lib' ...
+[12/28 02:39:50     35s] Read 135 cells in library 'NangateOpenCellLibrary' 
+[12/28 02:39:50     35s] Ending "PreSetAnalysisView" (total cpu=0:00:00.3, real=0:00:01.0, peak res=794.7M, current mem=744.5M)
+[12/28 02:39:50     35s] 
+[12/28 02:39:50     35s] Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/lef/NangateOpenCellLibrary.tech.lef ...
+[12/28 02:39:50     35s] 
+[12/28 02:39:50     35s] Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef ...
+[12/28 02:39:50     35s] Set DBUPerIGU to M2 pitch 380.
+[12/28 02:39:50     35s] 
+[12/28 02:39:50     35s] viaInitial starts at Mon Dec 28 02:39:50 2026
+[12/28 02:39:50     35s] viaInitial ends at Mon Dec 28 02:39:50 2026
+[12/28 02:39:50     35s] 
+[12/28 02:39:50     35s] ##  Check design process and node:  
+[12/28 02:39:50     35s] ##  Design tech node is not set.
+[12/28 02:39:50     35s] 
+[12/28 02:39:50     35s] #% Begin Load netlist data ... (date=12/28 02:39:50, mem=748.8M)
+[12/28 02:39:50     35s] *** Begin netlist parsing (mem=886.9M) ***
+[12/28 02:39:50     35s] **WARN: (IMPVL-159):	Pin 'Z' of cell 'LOGIC1_X1' is defined in LEF but not in the timing library.
+[12/28 02:39:50     35s] Type 'man IMPVL-159' for more detail.
+[12/28 02:39:50     35s] **WARN: (IMPVL-159):	Pin 'Z' of cell 'LOGIC0_X1' is defined in LEF but not in the timing library.
+[12/28 02:39:50     35s] Type 'man IMPVL-159' for more detail.
+[12/28 02:39:50     35s] Created 135 new cells from 1 timing libraries.
+[12/28 02:39:50     35s] Reading netlist ...
+[12/28 02:39:50     35s] Backslashed names will retain backslash and a trailing blank character.
+[12/28 02:39:50     35s] Reading verilog netlist '/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/genus.syn/out/syn_opt/processing_unit.v'
+[12/28 02:39:50     35s] 
+[12/28 02:39:50     35s] *** Memory Usage v#1 (Current mem = 888.930M, initial mem = 376.109M) ***
+[12/28 02:39:50     35s] *** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=888.9M) ***
+[12/28 02:39:50     35s] #% End Load netlist data ... (date=12/28 02:39:50, total cpu=0:00:00.0, real=0:00:00.0, peak res=753.4M, current mem=753.4M)
+[12/28 02:39:50     35s] Set top cell to processing_unit.
+[12/28 02:39:50     36s] **WARN: (IMPTS-124):	Timing library description of pin 'Z' is missing from cell 'LOGIC1_X1' in timing library 'NangateOpenCellLibrary'.
+[12/28 02:39:50     36s] **WARN: (IMPTS-124):	Timing library description of pin 'Z' is missing from cell 'LOGIC0_X1' in timing library 'NangateOpenCellLibrary'.
+[12/28 02:39:50     36s] Hooked 135 DB cells to tlib cells.
+[12/28 02:39:50     36s] Ending "BindLib:" (total cpu=0:00:00.0, real=0:00:00.0, peak res=762.6M, current mem=762.6M)
+[12/28 02:39:50     36s] Starting recursive module instantiation check.
+[12/28 02:39:50     36s] No recursion found.
+[12/28 02:39:50     36s] Building hierarchical netlist for Cell processing_unit ...
+[12/28 02:39:50     36s] *** Netlist is unique.
+[12/28 02:39:50     36s] Setting Std. cell height to 2800 DBU (smallest netlist inst).
+[12/28 02:39:50     36s] ** info: there are 136 modules.
+[12/28 02:39:50     36s] ** info: there are 663 stdCell insts.
+[12/28 02:39:50     36s] 
+[12/28 02:39:50     36s] *** Memory Usage v#1 (Current mem = 953.402M, initial mem = 376.109M) ***
+[12/28 02:39:50     36s] Start create_tracks
+[12/28 02:39:50     36s] Generated pitch 1.68 in metal10 is different from 1.6 defined in technology file in preferred direction.
+[12/28 02:39:50     36s] Generated pitch 0.84 in metal8 is different from 0.8 defined in technology file in preferred direction.
+[12/28 02:39:50     36s] Generated pitch 0.84 in metal7 is different from 0.8 defined in technology file in preferred direction.
+[12/28 02:39:51     36s] Extraction setup Started 
+[12/28 02:39:51     36s] 
+[12/28 02:39:51     36s] Trim Metal Layers:
+[12/28 02:39:51     36s] Initializing multi-corner RC extraction with 1 active RC Corners ...
+[12/28 02:39:51     36s] __QRC_SADV_USE_LE__ is set 0
+[12/28 02:39:51     36s] Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+[12/28 02:39:51     37s] Metal Layer Id 1 is metal1 
+[12/28 02:39:51     37s] Metal Layer Id 2 is metal2 
+[12/28 02:39:51     37s] Metal Layer Id 3 is metal3 
+[12/28 02:39:51     37s] Metal Layer Id 4 is metal4 
+[12/28 02:39:51     37s] Metal Layer Id 5 is metal5 
+[12/28 02:39:51     37s] Metal Layer Id 6 is metal6 
+[12/28 02:39:51     37s] Metal Layer Id 7 is metal7 
+[12/28 02:39:51     37s] Metal Layer Id 8 is metal8 
+[12/28 02:39:51     37s] Metal Layer Id 9 is metal9 
+[12/28 02:39:51     37s] Metal Layer Id 10 is metal10 
+[12/28 02:39:51     37s] Via Layer Id 34 is via1 
+[12/28 02:39:51     37s] Via Layer Id 35 is via2 
+[12/28 02:39:51     37s] Via Layer Id 36 is via3 
+[12/28 02:39:51     37s] Via Layer Id 37 is via4 
+[12/28 02:39:51     37s] Via Layer Id 38 is via5 
+[12/28 02:39:51     37s] Via Layer Id 39 is via6 
+[12/28 02:39:51     37s] Via Layer Id 40 is via7 
+[12/28 02:39:51     37s] Via Layer Id 41 is via8 
+[12/28 02:39:51     37s] Via Layer Id 42 is via9 
+[12/28 02:39:51     37s] 
+[12/28 02:39:51     37s] Trim Metal Layers:
+[12/28 02:39:51     37s]  lef metal Layer Id 1 mapped to tech Id 4 of Layer metal1 
+[12/28 02:39:51     37s]  lef via Layer Id 1 mapped to tech Id 5 of Layer via1 
+[12/28 02:39:51     37s]  lef metal Layer Id 2 mapped to tech Id 6 of Layer metal2 
+[12/28 02:39:51     37s]  lef via Layer Id 2 mapped to tech Id 7 of Layer via2 
+[12/28 02:39:51     37s]  lef metal Layer Id 3 mapped to tech Id 8 of Layer metal3 
+[12/28 02:39:51     37s]  lef via Layer Id 3 mapped to tech Id 9 of Layer via3 
+[12/28 02:39:51     37s]  lef metal Layer Id 4 mapped to tech Id 10 of Layer metal4 
+[12/28 02:39:51     37s]  lef via Layer Id 4 mapped to tech Id 11 of Layer via4 
+[12/28 02:39:51     37s]  lef metal Layer Id 5 mapped to tech Id 12 of Layer metal5 
+[12/28 02:39:51     37s]  lef via Layer Id 5 mapped to tech Id 13 of Layer via5 
+[12/28 02:39:51     37s]  lef metal Layer Id 6 mapped to tech Id 14 of Layer metal6 
+[12/28 02:39:51     37s]  lef via Layer Id 6 mapped to tech Id 15 of Layer via6 
+[12/28 02:39:51     37s]  lef metal Layer Id 7 mapped to tech Id 16 of Layer metal7 
+[12/28 02:39:51     37s]  lef via Layer Id 7 mapped to tech Id 17 of Layer via7 
+[12/28 02:39:51     37s]  lef metal Layer Id 8 mapped to tech Id 18 of Layer metal8 
+[12/28 02:39:51     37s]  lef via Layer Id 8 mapped to tech Id 19 of Layer via8 
+[12/28 02:39:51     37s]  lef metal Layer Id 9 mapped to tech Id 20 of Layer metal9 
+[12/28 02:39:51     37s]  lef via Layer Id 9 mapped to tech Id 21 of Layer via9 
+[12/28 02:39:51     37s]  lef metal Layer Id 10 mapped to tech Id 22 of Layer metal10 
+[12/28 02:39:51     37s] Metal Layer Id 1 mapped to 4 
+[12/28 02:39:51     37s] Via Layer Id 1 mapped to 5 
+[12/28 02:39:51     37s] Metal Layer Id 2 mapped to 6 
+[12/28 02:39:51     37s] Via Layer Id 2 mapped to 7 
+[12/28 02:39:51     37s] Metal Layer Id 3 mapped to 8 
+[12/28 02:39:51     37s] Via Layer Id 3 mapped to 9 
+[12/28 02:39:51     37s] Generating auto layer map file.
+[12/28 02:39:51     37s] Metal Layer Id 4 mapped to 10 
+[12/28 02:39:51     37s] Via Layer Id 4 mapped to 11 
+[12/28 02:39:51     37s] Metal Layer Id 5 mapped to 12 
+[12/28 02:39:51     37s] Via Layer Id 5 mapped to 13 
+[12/28 02:39:51     37s] Metal Layer Id 6 mapped to 14 
+[12/28 02:39:51     37s] Via Layer Id 6 mapped to 15 
+[12/28 02:39:51     37s] Metal Layer Id 7 mapped to 16 
+[12/28 02:39:51     37s] Via Layer Id 7 mapped to 17 
+[12/28 02:39:51     37s] Metal Layer Id 8 mapped to 18 
+[12/28 02:39:51     37s] Via Layer Id 8 mapped to 19 
+[12/28 02:39:51     37s] Metal Layer Id 9 mapped to 20 
+[12/28 02:39:51     37s] Via Layer Id 9 mapped to 21 
+[12/28 02:39:51     37s] Metal Layer Id 10 mapped to 22 
+[12/28 02:39:51     37s] eee: pegPreRouteEnableSaveRestoreRCPatterns:1, retVal:1, doesAnyTechFileNeedExtraction1
+[12/28 02:39:51     37s] eee: Reading patterns meta data.
+[12/28 02:39:51     37s] eee: PatternAvail:0, PreRoutePatternReadFailed:1
+[12/28 02:39:51     37s] Restore PreRoute Pattern Extraction data failed.
+[12/28 02:39:51     37s] Importing multi-corner technology file(s) for preRoute extraction...
+[12/28 02:39:51     37s] /home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/qrc/NG45.tch
+[12/28 02:39:52     37s] Metal Layer Id 1 is metal1 
+[12/28 02:39:52     37s] Metal Layer Id 2 is metal2 
+[12/28 02:39:52     37s] Metal Layer Id 3 is metal3 
+[12/28 02:39:52     37s] Metal Layer Id 4 is metal4 
+[12/28 02:39:52     37s] Metal Layer Id 5 is metal5 
+[12/28 02:39:52     37s] Metal Layer Id 6 is metal6 
+[12/28 02:39:52     37s] Metal Layer Id 7 is metal7 
+[12/28 02:39:52     37s] Metal Layer Id 8 is metal8 
+[12/28 02:39:52     37s] Metal Layer Id 9 is metal9 
+[12/28 02:39:52     37s] Metal Layer Id 10 is metal10 
+[12/28 02:39:52     37s] Via Layer Id 34 is via1 
+[12/28 02:39:52     37s] Via Layer Id 35 is via2 
+[12/28 02:39:52     37s] Via Layer Id 36 is via3 
+[12/28 02:39:52     37s] Via Layer Id 37 is via4 
+[12/28 02:39:52     37s] Via Layer Id 38 is via5 
+[12/28 02:39:52     37s] Via Layer Id 39 is via6 
+[12/28 02:39:52     37s] Via Layer Id 40 is via7 
+[12/28 02:39:52     37s] Via Layer Id 41 is via8 
+[12/28 02:39:52     37s] Via Layer Id 42 is via9 
+[12/28 02:39:52     37s] 
+[12/28 02:39:52     37s] Trim Metal Layers:
+[12/28 02:39:52     37s]  lef metal Layer Id 1 mapped to tech Id 4 of Layer metal1 
+[12/28 02:39:52     37s]  lef via Layer Id 1 mapped to tech Id 5 of Layer via1 
+[12/28 02:39:52     37s]  lef metal Layer Id 2 mapped to tech Id 6 of Layer metal2 
+[12/28 02:39:52     37s]  lef via Layer Id 2 mapped to tech Id 7 of Layer via2 
+[12/28 02:39:52     37s]  lef metal Layer Id 3 mapped to tech Id 8 of Layer metal3 
+[12/28 02:39:52     37s]  lef via Layer Id 3 mapped to tech Id 9 of Layer via3 
+[12/28 02:39:52     37s]  lef metal Layer Id 4 mapped to tech Id 10 of Layer metal4 
+[12/28 02:39:52     37s]  lef via Layer Id 4 mapped to tech Id 11 of Layer via4 
+[12/28 02:39:52     37s]  lef metal Layer Id 5 mapped to tech Id 12 of Layer metal5 
+[12/28 02:39:52     37s]  lef via Layer Id 5 mapped to tech Id 13 of Layer via5 
+[12/28 02:39:52     37s]  lef metal Layer Id 6 mapped to tech Id 14 of Layer metal6 
+[12/28 02:39:52     37s]  lef via Layer Id 6 mapped to tech Id 15 of Layer via6 
+[12/28 02:39:52     37s] Generating auto layer map file.
+[12/28 02:39:52     37s]  lef metal Layer Id 7 mapped to tech Id 16 of Layer metal7 
+[12/28 02:39:52     37s]  lef via Layer Id 7 mapped to tech Id 17 of Layer via7 
+[12/28 02:39:52     37s]  lef metal Layer Id 8 mapped to tech Id 18 of Layer metal8 
+[12/28 02:39:52     37s]  lef via Layer Id 8 mapped to tech Id 19 of Layer via8 
+[12/28 02:39:52     37s]  lef metal Layer Id 9 mapped to tech Id 20 of Layer metal9 
+[12/28 02:39:52     37s]  lef via Layer Id 9 mapped to tech Id 21 of Layer via9 
+[12/28 02:39:52     37s]  lef metal Layer Id 10 mapped to tech Id 22 of Layer metal10 
+[12/28 02:39:52     37s] Metal Layer Id 1 mapped to 4 
+[12/28 02:39:52     37s] Via Layer Id 1 mapped to 5 
+[12/28 02:39:52     37s] Metal Layer Id 2 mapped to 6 
+[12/28 02:39:52     37s] Via Layer Id 2 mapped to 7 
+[12/28 02:39:52     37s] Metal Layer Id 3 mapped to 8 
+[12/28 02:39:52     37s] Via Layer Id 3 mapped to 9 
+[12/28 02:39:52     37s] Metal Layer Id 4 mapped to 10 
+[12/28 02:39:52     37s] Via Layer Id 4 mapped to 11 
+[12/28 02:39:52     37s] Metal Layer Id 5 mapped to 12 
+[12/28 02:39:52     37s] Via Layer Id 5 mapped to 13 
+[12/28 02:39:52     37s] Metal Layer Id 6 mapped to 14 
+[12/28 02:39:52     37s] Via Layer Id 6 mapped to 15 
+[12/28 02:39:52     37s] Metal Layer Id 7 mapped to 16 
+[12/28 02:39:52     37s] Via Layer Id 7 mapped to 17 
+[12/28 02:39:52     37s] Metal Layer Id 8 mapped to 18 
+[12/28 02:39:52     37s] Via Layer Id 8 mapped to 19 
+[12/28 02:39:52     37s] Metal Layer Id 9 mapped to 20 
+[12/28 02:39:52     37s] Via Layer Id 9 mapped to 21 
+[12/28 02:39:52     37s] Metal Layer Id 10 mapped to 22 
+[12/28 02:39:53     39s] Completed (cpu: 0:00:02.3 real: 0:00:02.0)
+[12/28 02:39:53     39s] Set Shrink Factor to 1.00000
+[12/28 02:39:53     39s] Summary of Active RC-Corners : 
+[12/28 02:39:53     39s]  
+[12/28 02:39:53     39s]  Analysis View: typ
+[12/28 02:39:53     39s]     RC-Corner Name        : typ
+[12/28 02:39:53     39s]     RC-Corner Index       : 0
+[12/28 02:39:53     39s]     RC-Corner Temperature : 25 Celsius
+[12/28 02:39:53     39s]     RC-Corner Cap Table   : ''
+[12/28 02:39:53     39s]     RC-Corner PreRoute Res Factor         : 1
+[12/28 02:39:53     39s]     RC-Corner PreRoute Cap Factor         : 1
+[12/28 02:39:53     39s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[12/28 02:39:53     39s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[12/28 02:39:53     39s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[12/28 02:39:53     39s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+[12/28 02:39:53     39s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+[12/28 02:39:53     39s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+[12/28 02:39:53     39s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+[12/28 02:39:53     39s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+[12/28 02:39:53     39s]     RC-Corner Technology file: '/home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/qrc/NG45.tch'
+[12/28 02:39:53     39s] 
+[12/28 02:39:53     39s] Trim Metal Layers:
+[12/28 02:39:53     39s] LayerId::1 widthSet size::1
+[12/28 02:39:53     39s] LayerId::2 widthSet size::1
+[12/28 02:39:53     39s] LayerId::3 widthSet size::1
+[12/28 02:39:53     39s] LayerId::4 widthSet size::1
+[12/28 02:39:53     39s] LayerId::5 widthSet size::1
+[12/28 02:39:53     39s] LayerId::6 widthSet size::1
+[12/28 02:39:53     39s] LayerId::7 widthSet size::1
+[12/28 02:39:53     39s] LayerId::8 widthSet size::1
+[12/28 02:39:53     39s] LayerId::9 widthSet size::1
+[12/28 02:39:53     39s] LayerId::10 widthSet size::1
+[12/28 02:39:53     39s] eee: pegSigSF::1.070000
+[12/28 02:39:53     39s] Updating RC grid for preRoute extraction ...
+[12/28 02:39:53     39s] Initializing multi-corner resistance tables ...
+[12/28 02:39:53     39s] eee: l::1 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::2 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::3 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::4 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::5 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::6 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::7 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::8 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::9 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] eee: l::10 avDens::0.000000 usedTrk::0.000000 availTrk::0.000000 sigTrk::0.000000
+[12/28 02:39:53     39s] {RT typ 0 10 10 {4 1} {7 0} {9 0} 3}
+[12/28 02:39:53     39s] eee: LAM: n=40 LLS=2-3 HLS=3-5 rDens=0.000000 uaWl=0.000000 uaWlH=0.000000 aWlH=0.000000 lMod=0 pMax=0.850000 pMod=82 wcR=0.535700 newSi=0.000000 wHLS=1.339250 siPrev=0 viaL=0.000000
+[12/28 02:39:53     39s] Default value for post_route extraction mode's extract_rc_effort_level (extract_rc_effort_level option of set_db) changed to 'medium'.
+[12/28 02:39:53     39s] *Info: initialize multi-corner CTS.
+[12/28 02:39:53     39s] Ending "SetAnalysisView" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1028.8M, current mem=850.2M)
+[12/28 02:39:53     39s] Reading timing constraints file '/home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/processing_unit.sdc' ...
+[12/28 02:39:53     39s] Current (total cpu=0:00:39.2, real=0:00:26.0, peak res=1091.5M, current mem=1091.5M)
+[12/28 02:39:53     39s] INFO (CTE): Constraints read successfully.
+[12/28 02:39:53     39s] Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1108.6M, current mem=1108.6M)
+[12/28 02:39:53     39s] Current (total cpu=0:00:39.3, real=0:00:26.0, peak res=1108.6M, current mem=1108.6M)
+[12/28 02:39:53     39s] Tech dependent Parameter, Build TLibAnalyzer for: cellAreaConsiderPadding
+[12/28 02:39:53     39s] 
+[12/28 02:39:53     39s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) Begin ...
+[12/28 02:39:53     39s] Summary for sequential cells identification: 
+[12/28 02:39:53     39s]   Identified SBFF number: 16
+[12/28 02:39:53     39s]   Identified MBFF number: 0
+[12/28 02:39:53     39s]   Identified SB Latch number: 0
+[12/28 02:39:53     39s]   Identified MB Latch number: 0
+[12/28 02:39:53     39s]   Not identified SBFF number: 0
+[12/28 02:39:53     39s]   Not identified MBFF number: 0
+[12/28 02:39:53     39s]   Not identified SB Latch number: 0
+[12/28 02:39:53     39s]   Not identified MB Latch number: 0
+[12/28 02:39:53     39s]   Number of sequential cells which are not FFs: 13
+[12/28 02:39:53     39s] Total number of combinational cells: 100
+[12/28 02:39:53     39s] Total number of sequential cells: 29
+[12/28 02:39:53     39s] Total number of tristate cells: 6
+[12/28 02:39:53     39s] Total number of level shifter cells: 0
+[12/28 02:39:53     39s] Total number of power gating cells: 0
+[12/28 02:39:53     39s] Total number of isolation cells: 0
+[12/28 02:39:53     39s] Total number of power switch cells: 0
+[12/28 02:39:53     39s] Total number of pulse generator cells: 0
+[12/28 02:39:53     39s] Total number of always on buffers: 0
+[12/28 02:39:53     39s] Total number of retention cells: 0
+[12/28 02:39:53     39s] List of usable buffers: BUF_X1 BUF_X2 BUF_X4 BUF_X8 BUF_X16 BUF_X32 CLKBUF_X1[12/28 02:39:53     39s] 
+[12/28 02:39:53     39s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) End ...
+ CLKBUF_X2 CLKBUF_X3
+[12/28 02:39:53     39s] Total number of usable buffers: 9
+[12/28 02:39:53     39s] List of unusable buffers:
+[12/28 02:39:53     39s] Total number of unusable buffers: 0
+[12/28 02:39:53     39s] List of usable inverters: INV_X1 INV_X2 INV_X4 INV_X8 INV_X16 INV_X32
+[12/28 02:39:53     39s] Total number of usable inverters: 6
+[12/28 02:39:53     39s] List of unusable inverters:
+[12/28 02:39:53     39s] Total number of unusable inverters: 0
+[12/28 02:39:53     39s] List of identified usable delay cells:
+[12/28 02:39:53     39s] Total number of identified usable delay cells: 0
+[12/28 02:39:53     39s] List of identified unusable delay cells:
+[12/28 02:39:53     39s] Total number of identified unusable delay cells: 0
+[12/28 02:39:53     39s] No delay cells were detected in the set of buffers. Buffers will be used to fix hold violations.
+[12/28 02:39:53     39s] 
+[12/28 02:39:53     39s] TimeStamp Deleting Cell Server Begin ...
+[12/28 02:39:53     39s] 
+[12/28 02:39:53     39s] TimeStamp Deleting Cell Server End ...
+[12/28 02:39:53     39s] Ending "Cell type marking" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1129.3M, current mem=1129.3M)
+[12/28 02:39:53     39s] 
+[12/28 02:39:53     39s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) Begin ...
+[12/28 02:39:53     39s] Summary for sequential cells identification: 
+[12/28 02:39:53     39s]   Identified SBFF number: 16
+[12/28 02:39:53     39s]   Identified MBFF number: 0
+[12/28 02:39:53     39s]   Identified SB Latch number: 0
+[12/28 02:39:53     39s]   Identified MB Latch number: 0
+[12/28 02:39:53     39s]   Not identified SBFF number: 0
+[12/28 02:39:53     39s]   Not identified MBFF number: 0
+[12/28 02:39:53     39s]   Not identified SB Latch number: 0
+[12/28 02:39:53     39s]   Not identified MB Latch number: 0
+[12/28 02:39:53     39s]   Number of sequential cells which are not FFs: 13
+[12/28 02:39:53     39s]  Visiting view : typ
+[12/28 02:39:53     39s]    : PowerDomain = none : Weighted F : unweighted  = 10.10 (1.000) with rcCorner = 0
+[12/28 02:39:53     39s]    : PowerDomain = none : Weighted F : unweighted  = 9.50 (1.000) with rcCorner = -1
+[12/28 02:39:53     39s]  Visiting view : typ
+[12/28 02:39:53     39s]    : PowerDomain = none : Weighted F : unweighted  = 10.10 (1.000) with rcCorner = 0
+[12/28 02:39:53     39s]    : PowerDomain = none : Weighted F : unweighted  = 9.50 (1.000) with rcCorner = -1
+[12/28 02:39:53     39s] TLC MultiMap info (StdDelay):
+[12/28 02:39:53     39s]   : typ + typ + 1 + no RcCorner := 9.5ps
+[12/28 02:39:53     39s]   : typ + typ + 1 + typ := 10.1ps
+[12/28 02:39:53     39s]  Setting StdDelay to: 10.1ps
+[12/28 02:39:53     39s] 
+[12/28 02:39:53     39s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) End ...
+[12/28 02:39:53     39s] @file 5: user_read_floorplan
+[12/28 02:39:53     39s] #@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_ng45.tcl (pre)
+[12/28 02:39:53     39s] @file 1: # Lab4 pin groups and target density, rebuilt on NanGate45 rows and tracks.
+[12/28 02:39:53     39s] @file 2: namespace eval ::ng45 {}
+[12/28 02:39:53     39s] @file 3:
+[12/28 02:39:53     39s] @file 4: # Reuse the signal pin locations of lab4, without importing IHP layers,
+[12/28 02:39:53     39s] @file 5: # rows or special routing into the NanGate45 database.
+[12/28 02:39:53     39s] @file 6: proc ::ng45::place_pins {fp} {
+[12/28 02:39:53     39s]     set fd [open $fp r]
+[12/28 02:39:53     39s]     set lines [split [read $fd] "\n"]
+[12/28 02:39:53     39s]     close $fd
+[12/28 02:39:53     39s]     lassign [concat {*}[get_db current_design .bbox]] x0 y0 x1 y1
+[12/28 02:39:53     39s]     set side(W) Left
+[12/28 02:39:53     39s]     set side(E) Right
+[12/28 02:39:53     39s]     set side(S) Bottom
+[12/28 02:39:53     39s]     set side(N) Top
+[12/28 02:39:53     39s]     set count 0
+[12/28 02:39:53     39s]     foreach line $lines {
+[12/28 02:39:53     39s]         if {[regexp {^Head Box:\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)} $line -> a b c d]} {
+[12/28 02:39:53     39s]             set sx [expr {double($x1-$x0)/($c-$a)}]
+[12/28 02:39:53     39s]             set sy [expr {double($y1-$y0)/($d-$b)}]
+[12/28 02:39:53     39s]         } elseif {[regexp {^\s*<Pin name="([^"]+)"} $line -> pin]} {
+[12/28 02:39:53     39s]             set pending $pin
+[12/28 02:39:53     39s]         } elseif {[info exists pending] && [regexp {^\s*<Pref x=(\S+) y=(\S+) side=([WESN])} $line -> u v edge]} {
+[12/28 02:39:53     39s]             set x [expr {$x0+($u-$a)*$sx}]
+[12/28 02:39:53     39s]             set y [expr {$y0+($v-$b)*$sy}]
+[12/28 02:39:53     39s]             set layer [expr {$edge in {W E} ? "metal3" : "metal4"}]
+[12/28 02:39:53     39s]             edit_pin -pin [list $pending] -side $side($edge) -layer $layer \
+[12/28 02:39:53     39s]                 -assign $x $y -snap track -fixed_pin 1
+[12/28 02:39:53     39s]             unset pending
+[12/28 02:39:53     39s]             incr count
+[12/28 02:39:53     39s]         }
+[12/28 02:39:53     39s]     }
+[12/28 02:39:53     39s]     if {$count != 70} { error "Expected 70 processing_unit pins in $fp, found $count" }
+[12/28 02:39:53     39s]     puts "Imported $count signal pin locations from $fp"
+[12/28 02:39:53     39s] }
+[12/28 02:39:53     39s] @file 35:
+[12/28 02:39:53     39s] @file 36: # Measure rings before adding other special wires. Select the lower/left
+[12/28 02:39:53     39s] @file 37: # or upper/right side by geometry, independent of Innovus object order.
+[12/28 02:39:53     39s] @file 38: proc ::ng45::write_pad {net name index} {
+[12/28 02:39:53     39s]     foreach {layer axis} {metal8 0 metal9 1} {
+[12/28 02:39:53     39s]         set wires [get_db [get_db pg_nets $net] .special_wires -if ".layer.name == $layer"]
+[12/28 02:39:53     39s]         if {[llength $wires] != 2} {
+[12/28 02:39:53     39s]             error "Expected two $net ring sides on $layer, got [llength $wires]"
+[12/28 02:39:53     39s]         }
+[12/28 02:39:53     39s]         set side($layer) [lindex [lsort -real -index $axis [get_db $wires .rect]] $index]
+[12/28 02:39:53     39s]     }
+[12/28 02:39:53     39s]     lassign $side(metal8) xl yb xr yt
+[12/28 02:39:53     39s]     lassign $side(metal9) left bottom right top
+[12/28 02:39:53     39s]     set x0 [expr {max($xl,$left)}]
+[12/28 02:39:53     39s]     set x1 [expr {min($xr,$right)}]
+[12/28 02:39:53     39s]     set y0 [expr {max($yb,$bottom)}]
+[12/28 02:39:53     39s]     set y1 [expr {min($yt,$top)}]
+[12/28 02:39:53     39s]     if {$x0 >= $x1 || $y0 >= $y1} { error "No M8/M9 overlap for $name" }
+[12/28 02:39:53     39s]     set fd [open ./out/${net}.pp w]
+[12/28 02:39:53     39s]     puts $fd "*vsrc_name x y layer_name"
+[12/28 02:39:53     39s]     puts $fd [format "%s %.4f %.4f metal9" $name [expr {($x0+$x1)/2.0}] [expr {($y0+$y1)/2.0}]]
+[12/28 02:39:53     39s]     close $fd
+[12/28 02:39:53     39s] }
+[12/28 02:39:53     39s] @file 58:
+[12/28 02:39:53     39s] @@file 59: create_floorplan -site FreePDK45_38x28_10R_NP_162NW_34O \
+[12/28 02:39:53     39s]     -core_density_size 1.0 0.50 10 10 10 10
+[12/28 02:39:53     39s] Adjusting coreMargin left    to finFet grid (PlacementGrid) : after adjusting :10.07
+[12/28 02:39:53     39s] Adjusting coreMargin bottom  to finFet grid (PlacementGrid) : after adjusting :10.08
+[12/28 02:39:53     39s] Adjusting coreMargin right   to finFet grid (PlacementGrid) : after adjusting :10.07
+[12/28 02:39:53     39s] Adjusting coreMargin top     to finFet grid (PlacementGrid) : after adjusting :10.08
+[12/28 02:39:53     39s] Start create_tracks
+[12/28 02:39:53     39s] Generated pitch 1.68 in metal10 is different from 1.6 defined in technology file in preferred direction.
+[12/28 02:39:53     39s] Generated pitch 0.84 in metal8 is different from 0.8 defined in technology file in preferred direction.
+[12/28 02:39:53     39s] Generated pitch 0.84 in metal7 is different from 0.8 defined in technology file in preferred direction.
+[12/28 02:39:53     39s] **WARN: (IMPFP-325):	Floorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+[12/28 02:39:53     39s] @file 61: global_net
+[12/28 02:39:53     39s] @file 62: ::ng45::place_pins $::env(ENV_PIN_FLOORPLAN)
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] #create default rule from bind_ndr_rule rule=0x2b1f7cbe1030 0x2b1f8e92c018
+[12/28 02:39:53     39s] ### import design signature (1): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (2): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (3): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (4): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (5): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (6): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (7): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (8): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (9): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (10): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (11): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (12): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (13): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (14): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (15): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (16): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (17): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (18): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:53     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:53     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:53     39s] ### import design signature (19): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (20): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:01.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (21): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (22): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (23): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (24): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (25): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (26): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (27): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (28): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (29): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (30): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (31): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (32): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (33): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (34): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (35): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (36): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (37): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (38): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (39): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (40): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (41): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (42): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (43): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (44): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (45): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (46): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (47): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (48): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (49): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (50): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (51): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (52): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (53): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (54): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (55): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (56): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (57): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (58): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (59): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (60): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (61): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (62): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (63): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (64): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (65): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (66): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (67): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (68): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (69): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+[12/28 02:39:54     39s] ### import design signature (70): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+[12/28 02:39:54     39s] Imported 70 signal pin locations from /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_floorplan_4.fp
+[12/28 02:39:54     39s] @@file 63: check_pin_assignment
+[12/28 02:39:54     39s] ### import design signature (71): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[12/28 02:39:54     39s] Checking pins of top cell processing_unit ... completed
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] =================================================================================================================================
+[12/28 02:39:54     39s]                                                    checkPinAssignment Summary
+[12/28 02:39:54     39s] =================================================================================================================================
+[12/28 02:39:54     39s] Partition         | pads  | pins   | legal  | illegal | internal | internal illegal | FT     | FT illegal | constant | unplaced |
+[12/28 02:39:54     39s] =================================================================================================================================
+[12/28 02:39:54     39s] processing_unit   |     0 |     70 |     70 |       0 |        0 |                0 |      0 |          0 |        0 |        0 |
+[12/28 02:39:54     39s] =================================================================================================================================
+[12/28 02:39:54     39s] TOTAL             |     0 |     70 |     70 |       0 |        0 |                0 |      0 |          0 |        0 |        0 |
+[12/28 02:39:54     39s] =================================================================================================================================
+[12/28 02:39:54     39s] @@file 64: add_rings -nets {VDD VSS} -type core_rings -follow core \
+[12/28 02:39:54     39s]     -layer {top metal9 bottom metal9 left metal8 right metal8} \
+[12/28 02:39:54     39s]     -width {top 2 bottom 2 left 2 right 2} \
+[12/28 02:39:54     39s]     -spacing {top 2 bottom 2 left 2 right 2} \
+[12/28 02:39:54     39s]     -offset {top 2 bottom 2 left 2 right 2} \
+[12/28 02:39:54     39s]     -center 0 -threshold 0 -jog_distance 0 -snap_wire_center_to_grid none
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1292.6M)
+[12/28 02:39:54     39s] Ring generation is complete.
+[12/28 02:39:54     39s] vias are now being generated.
+[12/28 02:39:54     39s] add_rings created 8 wires.
+[12/28 02:39:54     39s] ViaGen created 8 vias, deleted 0 via to avoid violation.
+[12/28 02:39:54     39s] +--------+----------------+----------------+
+[12/28 02:39:54     39s] |  Layer |     Created    |     Deleted    |
+[12/28 02:39:54     39s] +--------+----------------+----------------+
+[12/28 02:39:54     39s] | metal8 |        4       |       NA       |
+[12/28 02:39:54     39s] |  via8  |        8       |        0       |
+[12/28 02:39:54     39s] | metal9 |        4       |       NA       |
+[12/28 02:39:54     39s] +--------+----------------+----------------+
+[12/28 02:39:54     39s] @file 70: ::ng45::write_pad VDD vdd_bottom_left 0
+[12/28 02:39:54     39s] @file 71: ::ng45::write_pad VSS vss_top_right 1
+[12/28 02:39:54     39s] @@file 72: route_special -nets {VDD VSS} -connect {core_pin} \
+[12/28 02:39:54     39s]     -core_pin_target {first_after_row_end} -allow_layer_change 1 -allow_jogging 1 \
+[12/28 02:39:54     39s]     -layer_change_range {metal1 metal9} -crossover_via_layer_range {metal1 metal9} \
+[12/28 02:39:54     39s]     -target_via_layer_range {metal1 metal9}
+[12/28 02:39:54     39s] *** Begin SPECIAL ROUTE on Mon Dec 28 02:39:54 2026 ***
+[12/28 02:39:54     39s] SPECIAL ROUTE ran on directory: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_fp
+[12/28 02:39:54     39s] SPECIAL ROUTE ran on machine: miet-cad-edu (Linux 3.10.0-1160.119.1.el7.x86_64 x86_64 2.45Ghz)
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] Begin option processing ...
+[12/28 02:39:54     39s] srouteConnectPowerBump set to false
+[12/28 02:39:54     39s] routeSelectNet set to "VDD VSS"
+[12/28 02:39:54     39s] routeSpecial set to true
+[12/28 02:39:54     39s] srouteBottomLayerLimit set to 1
+[12/28 02:39:54     39s] srouteBottomTargetLayerLimit set to 1
+[12/28 02:39:54     39s] srouteConnectBlockPin set to false
+[12/28 02:39:54     39s] srouteConnectConverterPin set to false
+[12/28 02:39:54     39s] srouteConnectPadPin set to false
+[12/28 02:39:54     39s] srouteConnectStripe set to false
+[12/28 02:39:54     39s] srouteCrossoverViaBottomLayer set to 1
+[12/28 02:39:54     39s] srouteCrossoverViaTopLayer set to 9
+[12/28 02:39:54     39s] srouteFollowCorePinEnd set to 3
+[12/28 02:39:54     39s] srouteFollowPadPin set to false
+[12/28 02:39:54     39s] srouteJogControl set to "preferWithChanges differentLayer"
+[12/28 02:39:54     39s] sroutePadPinAllPorts set to true
+[12/28 02:39:54     39s] sroutePreserveExistingRoutes set to true
+[12/28 02:39:54     39s] srouteRoutePowerBarPortOnBothDir set to true
+[12/28 02:39:54     39s] srouteTopLayerLimit set to 9
+[12/28 02:39:54     39s] srouteTopTargetLayerLimit set to 9
+[12/28 02:39:54     39s] End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2716.00 megs.
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] Reading DB technology information...
+[12/28 02:39:54     39s] Finished reading DB technology information.
+[12/28 02:39:54     39s] Reading floorplan and netlist information...
+[12/28 02:39:54     39s] Finished reading floorplan and netlist information.
+[12/28 02:39:54     39s] **WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+[12/28 02:39:54     39s] Read in 20 layers, 10 routing layers, 1 overlap layer
+[12/28 02:39:54     39s] Read in 135 macros, 21 used
+[12/28 02:39:54     39s] Read in 21 components
+[12/28 02:39:54     39s]   21 core components: 21 unplaced, 0 placed, 0 fixed
+[12/28 02:39:54     39s] Read in 70 physical pins
+[12/28 02:39:54     39s]   70 physical pins: 0 unplaced, 0 placed, 70 fixed
+[12/28 02:39:54     39s] Read in 70 nets
+[12/28 02:39:54     39s] Read in 2 special nets, 2 routed
+[12/28 02:39:54     39s] Read in 112 terminals
+[12/28 02:39:54     39s] 2 nets selected.
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] Begin power routing ...
+[12/28 02:39:54     39s] CPU time for VDD FollowPin 0 seconds
+[12/28 02:39:54     39s] CPU time for VSS FollowPin 0 seconds
+[12/28 02:39:54     39s]   Number of Core ports routed: 76
+[12/28 02:39:54     39s]   Number of Followpin connections: 38
+[12/28 02:39:54     39s] End power routing: cpu: 0:00:00, real: 0:00:00, peak: 2719.00 megs.
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s]  Begin updating DB with routing results ...
+[12/28 02:39:54     39s]  Updating DB with 70 io pins ...
+[12/28 02:39:54     39s]  Updating DB with 0 via definition ...Extracting standard cell pins and blockage ...... 
+[12/28 02:39:54     39s] Pin and blockage extraction finished
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] route_special created 114 wires.
+[12/28 02:39:54     39s] ViaGen created 532 vias, deleted 0 via to avoid violation.
+[12/28 02:39:54     39s] +--------+----------------+----------------+
+[12/28 02:39:54     39s] |  Layer |     Created    |     Deleted    |
+[12/28 02:39:54     39s] +--------+----------------+----------------+
+[12/28 02:39:54     39s] | metal1 |       114      |       NA       |
+[12/28 02:39:54     39s] |  via1  |       76       |        0       |
+[12/28 02:39:54     39s] |  via2  |       76       |        0       |
+[12/28 02:39:54     39s] |  via3  |       76       |        0       |
+[12/28 02:39:54     39s] |  via4  |       76       |        0       |
+[12/28 02:39:54     39s] |  via5  |       76       |        0       |
+[12/28 02:39:54     39s] |  via6  |       76       |        0       |
+[12/28 02:39:54     39s] |  via7  |       76       |        0       |
+[12/28 02:39:54     39s] +--------+----------------+----------------+
+[12/28 02:39:54     39s] #@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_ng45.tcl
+[12/28 02:39:54     39s] @@file 6: check_connectivity -nets {VDD VSS} -type special -out_file ./reports/pg_connectivity.rpt
+[12/28 02:39:54     39s] VERIFY_CONNECTIVITY use new engine.
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] ******** Start: VERIFY CONNECTIVITY ********
+[12/28 02:39:54     39s] Start Time: Mon Dec 28 02:39:54 2026
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] Design Name: processing_unit
+[12/28 02:39:54     39s] Database Units: 2000
+[12/28 02:39:54     39s] Design Boundary: (0.0000, 0.0000) (72.5800, 71.9600)
+[12/28 02:39:54     39s] Error Limit = 1000; Warning Limit = 50
+[12/28 02:39:54     39s] Check specified nets
+[12/28 02:39:54     39s] *** Checking Net VDD
+[12/28 02:39:54     39s] *** Checking Net VSS
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] Begin Summary 
+[12/28 02:39:54     39s]   Found no problems or warnings.
+[12/28 02:39:54     39s] End Summary
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] End Time: Mon Dec 28 02:39:54 2026
+[12/28 02:39:54     39s] Time Elapsed: 0:00:00.0
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] ******** End: VERIFY CONNECTIVITY ********
+[12/28 02:39:54     39s]   Verification Complete : 0 Viols.  0 Wrngs.
+[12/28 02:39:54     39s]   (CPU Time: 0:00:00.0  MEM: 0.000M)
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] @@file 7: check_drc -out_file ./reports/pg_drc.rpt
+[12/28 02:39:54     39s] #-check_same_via_cell true               # bool, default=false, user setting
+[12/28 02:39:54     39s] #-report ./reports/pg_drc.rpt            # string, default="", user setting
+[12/28 02:39:54     39s]  *** Starting Verify DRC (MEM: 1295.8) ***
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s]   VERIFY DRC ...... Starting Verification
+[12/28 02:39:54     39s]   VERIFY DRC ...... Initializing
+[12/28 02:39:54     39s]   VERIFY DRC ...... Deleting Existing Violations
+[12/28 02:39:54     39s]   VERIFY DRC ...... Creating Sub-Areas
+[12/28 02:39:54     39s]   VERIFY DRC ...... Using new threading
+[12/28 02:39:54     39s]   VERIFY DRC ...... Sub-Area: {0.000 0.000 72.580 71.960} 1 of 1
+[12/28 02:39:54     39s]   VERIFY DRC ...... Sub-Area : 1 complete 0 Viols.
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s]   Verification Complete : 0 Viols.
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s]  *** End Verify DRC (CPU: 0:00:00.0  ELAPSED TIME: 0.00  MEM: 256.1M) ***
+[12/28 02:39:54     39s] 
+[12/28 02:39:54     39s] @@file 8: write_db ./db/DB.$::env(ENV_DESIGN).Floorplan.enc
+[12/28 02:39:54     39s] report_message: '-start_cmd/-end_cmd' can not be nested. Interior calls do nothing. Ignore.
+[12/28 02:39:54     39s] #% Begin save design ... (date=12/28 02:39:54, mem=1154.1M)
+[12/28 02:39:54     39s] % Begin Save ccopt configuration ... (date=12/28 02:39:54, mem=1154.2M)
+[12/28 02:39:54     39s] % End Save ccopt configuration ... (date=12/28 02:39:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1155.2M, current mem=1155.2M)
+[12/28 02:39:54     40s] % Begin Save netlist data ... (date=12/28 02:39:54, mem=1155.2M)
+[12/28 02:39:54     40s] Writing Binary DB to ./db/DB.processing_unit.Floorplan.enc/processing_unit.v.bin in single-threaded mode...
+[12/28 02:39:54     40s] % End Save netlist data ... (date=12/28 02:39:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1155.3M, current mem=1155.3M)
+[12/28 02:39:54     40s] Saving symbol-table file ...
+[12/28 02:39:54     40s] Saving congestion map file ./db/DB.processing_unit.Floorplan.enc/processing_unit.route.congmap.gz ...
+[12/28 02:39:54     40s] % Begin Save AAE data ... (date=12/28 02:39:54, mem=1155.4M)
+[12/28 02:39:54     40s] Saving AAE Data ...
+[12/28 02:39:54     40s] % End Save AAE data ... (date=12/28 02:39:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1155.4M, current mem=1155.4M)
+[12/28 02:39:54     40s] Saving preference file ./db/DB.processing_unit.Floorplan.enc/gui.pref.tcl ...
+[12/28 02:39:54     40s] Saving mode setting ...
+[12/28 02:39:54     40s] Saving root attributes to be loaded post write_db ...
+[12/28 02:39:55     40s] Saving global file ...
+[12/28 02:39:55     40s] Saving root attributes to be loaded previous write_db ...
+[12/28 02:39:56     41s] % Begin Save floorplan data ... (date=12/28 02:39:56, mem=1159.8M)
+[12/28 02:39:56     41s] Saving floorplan file ...
+[12/28 02:39:56     41s] % End Save floorplan data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1159.9M, current mem=1159.9M)
+[12/28 02:39:56     41s] Saving PG file ./db/DB.processing_unit.Floorplan.enc/processing_unit.pg.gz, version#2, (Created by Innovus v21.14-s109_1 on Mon Dec 28 02:39:56 2026)
+[12/28 02:39:56     41s] *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1296.5M) ***
+[12/28 02:39:56     41s] Saving Drc markers ...
+[12/28 02:39:56     41s] ... No Drc file written since there is no markers found.
+[12/28 02:39:56     41s] % Begin Save placement data ... (date=12/28 02:39:56, mem=1160.0M)
+[12/28 02:39:56     41s] ** Saving stdCellPlacement_binary (version# 2) ...
+[12/28 02:39:56     41s] Save Adaptive View Pruning View Names to Binary file
+[12/28 02:39:56     41s] *** Completed savePlace (cpu=0:00:00.0 real=0:00:00.0 mem=1300.5M) ***
+[12/28 02:39:56     41s] % End Save placement data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1160.0M, current mem=1160.0M)
+[12/28 02:39:56     41s] % Begin Save routing data ... (date=12/28 02:39:56, mem=1160.0M)
+[12/28 02:39:56     41s] Saving route file ...
+[12/28 02:39:56     41s] *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1297.5M) ***
+[12/28 02:39:56     41s] % End Save routing data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1160.1M, current mem=1160.1M)
+[12/28 02:39:56     41s] Saving property file ./db/DB.processing_unit.Floorplan.enc/processing_unit.prop
+[12/28 02:39:56     41s] *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1300.5M) ***
+[12/28 02:39:56     41s] Saving preRoute extracted patterns in file './db/DB.processing_unit.Floorplan.enc/processing_unit.techData.gz' ...
+[12/28 02:39:56     41s] Saving preRoute extraction data in directory './db/DB.processing_unit.Floorplan.enc/extraction/' ...
+[12/28 02:39:56     41s] Checksum of RCGrid density data::120
+[12/28 02:39:56     41s] % Begin Save power constraints data ... (date=12/28 02:39:56, mem=1160.7M)
+[12/28 02:39:56     41s] % End Save power constraints data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1160.8M, current mem=1160.8M)
+[12/28 02:39:56     41s] Generated self-contained design DB.processing_unit.Floorplan.enc
+[12/28 02:39:56     41s] #% End save design ... (date=12/28 02:39:56, total cpu=0:00:01.3, real=0:00:02.0, peak res=1190.6M, current mem=1164.0M)
+[12/28 02:39:56     41s] report_message: '-start_cmd/-end_cmd' can not be nested. Interior calls do nothing. Ignore.
+[12/28 02:39:56     41s] *** Message Summary: 0 warning(s), 0 error(s)
+[12/28 02:39:56     41s] 
+[12/28 02:39:56     41s] @file 9:
+[12/28 02:39:56     41s] @file 10: if {$::env(ENV_BATCH)} {
+[12/28 02:39:56     41s] @file 10: exit 
+[12/28 02:39:56     41s] 
+[12/28 02:39:56     41s] *** Memory Usage v#1 (Current mem = 1328.801M, initial mem = 376.109M) ***
+[12/28 02:39:56     41s] 
+[12/28 02:39:56     41s] *** Summary of all messages that are not suppressed in this session:
+[12/28 02:39:56     41s] Severity  ID               Count  Summary                                  
+[12/28 02:39:56     41s] WARNING   IMPFP-325            1  Floorplan of the design is resized. All ...
+[12/28 02:39:56     41s] WARNING   IMPTS-124            2  Timing library description of pin '%s' i...
+[12/28 02:39:56     41s] WARNING   IMPVL-159            2  Pin '%s' of cell '%s' is defined in LEF ...
+[12/28 02:39:56     41s] WARNING   IMPSR-4302           1  Cap-table/qrcTechFile is found in the de...
+[12/28 02:39:56     41s] *** Message Summary: 6 warning(s), 0 error(s)
+[12/28 02:39:56     41s] 
+[12/28 02:39:56     41s] --- Ending "Innovus" (totcpu=0:00:41.3, real=0:00:29.0, mem=1328.8M) ---

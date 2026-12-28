@@ -1,0 +1,782 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.14-s109_1, built Wed Jun 29 09:53:08 PDT 2022
+Options:	-stylus -log /home/d.zavarnitsyn/digital_flow_2026/lab5/run/innovus_fp/logs/innovus_fp.log -files /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl 
+Date:		Mon Dec 28 02:10:27 2026
+Host:		miet-cad-edu (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (32cores*32cpus*Common KVM processor 512KB)
+OS:		CentOS Linux release 7.9.2009 (Core)
+
+License:
+		[02:10:27.185185] Configured Lic search path (21.01-s002): 5280@srv-eda-05
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_21939_miet-cad-edu_d.zavarnitsyn_rGmNuF.
+
+The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+
+**INFO:  MMMC transition support version v31-84 
+
+#@ Processing -files option
+@innovus 1> source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl
+#@ Begin verbose source (pre): source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl
+@file 1: source $::env(FLOW_DIR)/steps.innovus.tcl
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/steps.innovus.tcl (pre)
+@file 1:
+@file 2: proc user_clock_tree_synthesis {args} \
+{
+    
+    #   ____ _            _       _                                    _   _               _     
+    #  / ___| | ___   ___| | __  | |_ _ __ ___  ___    ___ _   _ _ __ | |_| |__   ___  ___(_)___ 
+    # | |   | |/ _ \ / __| |/ /  | __| '__/ _ \/ _ \  / __| | | | '_ \| __| '_ \ / _ \/ __| / __|
+    # | |___| | (_) | (__|   <   | |_| | |  __/  __/  \__ \ |_| | | | | |_| | | |  __/\__ \ \__ \
+    #  \____|_|\___/ \___|_|\_\   \__|_|  \___|\___|  |___/\__, |_| |_|\__|_| |_|\___||___/_|___/
+    #                                                      |___/     
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "Clock_tree_synthesis"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+    # ------------------
+    # CTS options
+    # ------------------
+
+    # NDR for clock routing
+    create_route_rule -name CTS_2W2S -width_multiplier "$::env(TOP_CTS_LAYER_name):$::env(BOT_CTS_LAYER_name) 2"  -spacing_multiplier "$::env(TOP_CTS_LAYER_name):$::env(BOT_CTS_LAYER_name) 2"
+    create_route_type -name CTS_RULE   -bottom_preferred_layer $::env(BOT_CTS_LAYER_num) -top_preferred_layer $::env(TOP_CTS_LAYER_num) -route_rule CTS_2W2S
+
+    # Use specified route rules for clock nets
+    set_db cts_route_type_leaf   CTS_RULE
+    set_db cts_route_type_trunk  CTS_RULE
+    set_db cts_route_type_top    CTS_RULE
+
+    create_clock_tree_spec -out_file ccopt_default.spec
+    source ccopt_default.spec  
+    if {$::env(ENV_DESIGN) eq "processing_unit"} {
+        ccopt_design
+    } else {
+        # PODv2 flow used by the NanGate45 reference.
+        clock_opt_design
+    }
+    # ------------------
+    # reports
+    # ------------------
+    time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+    # write db 
+    write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+
+}    
+@file 47:
+@file 48:
+@file 49:
+@file 50: proc user_write_lef {top_layer} \
+{
+    write_lef_abstract -stripe_pins -top_layer $top_layer -no_cut_obs ./out/[get_db current_design .name].lef
+}
+@file 54:
+@file 55:
+@file 56: proc user_route {args} \
+{
+
+    #  ____             _       
+    # |  _ \ ___  _   _| |_ ___ 
+    # | |_) / _ \| | | | __/ _ \
+    # |  _ < (_) | |_| | ||  __/
+    # |_| \_\___/ \__,_|\__\___|
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "Route"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+
+
+    route_design -global_detail
+    add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER
+    route_eco -fix_drc
+
+    # ------------------
+    # reports
+    # ------------------
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+}
+@file 82:
+@file 83:
+@file 84: proc user_write_spef {args} \
+{
+    write_parasitics -spef_file $::env(VOLTUS_SPEF_FILE) -rc_corner $::env(VOLTUS_RC_CORNER)
+}
+@file 88:
+@file 89:
+@file 90: proc user_write_gds {args} \
+{
+    write_stream ./out/[get_db current_design .name].gds -lib_name DesignLib -unit 1000 -mode ALL
+}
+@file 94:
+@file 95:
+@file 96:
+@file 97: proc user_init_design {} \
+{
+ 
+    # ------------------
+    # Init design
+    # ------------------
+    if {[info exists ::env(TECH_SIZE)] && $::env(TECH_SIZE) ne ""} {
+        set_db design_process_node $::env(TECH_SIZE)
+    }
+
+    set_db init_netlist_files  $::env(ENV_NETLIST)
+    set_db init_lef_files      $::env(ENV_LEF_FILES)
+    set_db init_power_nets     $::env(ENV_POWER_NETS)
+    set_db init_ground_nets    $::env(ENV_GROUND_NETS)
+    set_db init_mmmc_files     $::env(ENV_MMMC)
+
+    read_mmmc     $::env(ENV_MMMC)
+    read_physical -lef $::env(ENV_LEF_FILES)
+
+    read_netlist  $::env(ENV_NETLIST) -top $::env(ENV_DESIGN)
+    init_design
+
+
+}
+@file 121:
+@file 122:
+@file 123: proc global_net {} \
+{
+    connect_global_net VDD -type pg_pin -pin_base_name VDD -inst_base_name *
+    connect_global_net VSS -type pg_pin -pin_base_name VSS -inst_base_name *
+}
+@file 128:
+@file 129:
+@file 130:
+@file 131: proc user_read_floorplan {} {
+    set fp $::env(ENV_FLOORPLAN_FILE)
+    file mkdir ./in ./reports
+    foreach input [list $fp ${fp}.spr] {
+        if {![file isfile $input]} { error "Missing floorplan input: $input" }
+        file copy -force $input ./in
+    }
+    read_floorplan $fp
+    global_net
+
+    # The SG13G2 floorplan from lab4 already includes both rings and rails.
+    if {$::env(ENV_DESIGN) eq "s13207"} { close_nangate_rings $fp }
+    user_check_sources ./reports/sources.rpt
+}
+@file 145:
+@file 146: proc close_nangate_rings {fp} {
+    # The supplied SPR has M1 follow-pins and two M9 sides per net.
+    # Close the outer VDD and inner VSS rings without rerouting the rows.
+    foreach {net bottom top} {VDD 0.5 92.8 VSS 4.5 88.8} {
+        set sides [get_db net:$net .special_wires -if {.layer.name == metal9}]
+        if {[llength $sides] != 2} {
+            error "Expected two metal9 sides for $net in ${fp}.spr, got [llength $sides]"
+        }
+        set rects [lsort -real -index 0 [get_db $sides .rect]]
+        set left [lindex $rects 0 0]
+        set right [lindex $rects 1 2]
+        foreach rect $rects {
+            lassign $rect x0 y0 x1 y1
+            if {$y0 > $bottom || $y1 < $top + 2.0} {
+                error "M9 does not span the $net ring: $rect"
+            }
+        }
+        foreach y [list $bottom $top] {
+            create_shape -net $net -layer metal10 -shape stripe -status fixed \
+                -rect [list $left $y $right [expr {$y + 2.0}]]
+        }
+        set before [llength [get_db net:$net .special_vias]]
+        update_power_vias -nets $net -add_vias 1 -bottom_layer metal9 -top_layer metal10
+        set added [expr {[llength [get_db net:$net .special_vias]] - $before}]
+        if {$added < 4} { error "$net ring: only $added new M9-M10 via objects" }
+        puts "INFO: $net M9 sides $rects, M10 starts at y=$bottom and $top, added $added vias"
+    }
+}
+@file 174:
+@file 175: # Check the actual shapes before placement and again on the routed design.
+@file 176: proc user_check_sources {report} {
+    set lines [list "Design: [get_db current_design .name]" \
+                    "Floorplan: [file tail $::env(ENV_FLOORPLAN_FILE)]"]
+    set expected [expr {$::env(ENV_DESIGN) eq "processing_unit" ? "TopMetal2" : "metal9"}]
+    foreach net {VDD VSS} {
+        set path $::env(VOLTUS_${net}_PAD_FILE)
+        set fd [open $path r]
+        set data [read $fd]
+        close $fd
+        set points {}
+        foreach line [split $data "\n"] {
+            set line [string trim $line]
+            if {$line ne "" && [string index $line 0] ne "*"} { lappend points $line }
+        }
+        if {[llength $points] != 1 || [llength [lindex $points 0]] != 4} {
+            error "Expected exactly one 'name x y layer' in $path"
+        }
+        lassign [lindex $points 0] name x y layer
+        if {$layer ne $expected || ![string is double -strict $x] || ![string is double -strict $y]} {
+            error "Invalid $expected source in $path"
+        }
+        set found 0
+        set sides [get_db [get_db pg_nets $net] .special_wires -if ".layer.name == $layer"]
+        if {![llength $sides]} { error "No $net wires on $layer" }
+        foreach rect [get_db $sides .rect] {
+            lassign $rect x0 y0 x1 y1
+            if {$x0 < $x && $x < $x1 && $y0 < $y && $y < $y1} {
+                lappend lines "$net $name ($x, $y) um inside $layer rectangle $rect"
+                set found 1
+                break
+            }
+        }
+        if {!$found} { error "$path does not land inside a $net $layer conductor" }
+        file copy -force $path ./in
+    }
+    set fd [open $report w]
+    puts $fd [join $lines "\n"]
+    close $fd
+}
+@file 215:
+@file 216: proc user_preplace {args} \
+{
+    
+    #                       _                
+    #  _ __  _ __ ___ _ __ | | __ _  ___ ___ 
+    # | '_ \| '__/ _ \ '_ \| |/ _` |/ __/ _ \
+    # | |_) | | |  __/ |_) | | (_| | (_|  __/
+    # | .__/|_|  \___| .__/|_|\__,_|\___\___|
+    # |_|            |_|  
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "prePlace"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+        
+    delete_buffer_trees
+
+    # ------------------
+    # reports
+    # ------------------
+    time_design -pre_place -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -pre_place -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+    # write db 
+    write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+
+
+
+
+}
+@file 246:
+@file 247:
+@file 248:
+@file 249: proc user_extract_rc {args} \
+{
+   
+    #            _                  _   ____   ____ 
+    #   _____  _| |_ _ __ __ _  ___| |_|  _ \ / ___|
+    #  / _ \ \/ / __| '__/ _` |/ __| __| |_) | |    
+    # |  __/>  <| |_| | | (_| | (__| |_|  _ <| |___ 
+    #  \___/_/\_\\__|_|  \__,_|\___|\__|_| \_\\____|
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "extract_rc"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+                  
+    set_db extract_rc_engine post_route
+    if {$::env(ENV_DESIGN) eq "processing_unit"} {
+        # Match the LEF-based RC extraction used with lab4's MMMC.
+        set_db extract_rc_effort_level low
+    }
+    reset_parasitics
+    extract_rc
+}
+@file 269:
+@file 270:
+@file 271: proc user_sta {args} \
+{
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta 
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta -hold
+}
+@file 276:
+@file 277: proc user_write_netlist {args} \
+{
+    write_netlist ./out/[get_db current_design .name].v
+    # write_netlist ./out/[get_db current_design .name]_flat.v -flat -line_length 10000
+
+}
+@file 283:
+@file 284: proc user_write_sdf {sdf_view} \
+{
+    
+    write_sdf ./out/[get_db current_design .name].sdf -target_application verilog -precision 4 \
+        -view "${sdf_view}"
+}
+@file 290:
+@file 291:
+@file 292:
+@file 293:
+@file 294: proc user_write_lib {setup_views hold_views } \
+{
+
+    set_analysis_view -setup $setup_views -hold $hold_views
+
+    set list [concat $setup_views $hold_views]
+
+    foreach view $list {
+    write_timing_model \
+        -view $view \
+        -blackbox_2d -force -include_power_ground \
+        -lib_name [get_db current_design .name]_${view} -cell_name [get_db current_design .name] \
+        ./out/[get_db current_design .name]_${view}.lib
+    }
+    
+}
+@file 310:
+@file 311:
+@file 312: proc user_write_def {args} \
+{
+    write_def ./out/[get_db current_design .name].def.gz -floorplan -netlist -routing -routing_to_specialnet -scan_chain 
+}
+@file 316:
+@file 317:
+@file 318:
+@file 319:
+@file 320:
+@file 321: proc user_reports {} {
+    upvar 1 STAGE STAGE
+    file mkdir ./reports/R.${STAGE}
+    check_timing -verbose > ./reports/R.${STAGE}/checkTiming.rpt
+    check_netlist -out_file ./reports/R.${STAGE}/checkNetlist.rpt
+    report_area > ./reports/R.${STAGE}/report_area.rpt
+    report_power -out_file ./reports/R.${STAGE}/report_power.rep
+    if {!$::env(ENV_BATCH)} { user_report_Screenshot }
+    set log [open ./reports/time_log.rep a]
+    puts $log "$STAGE [clock format [clock seconds]]"
+    close $log
+}
+@file 333:
+@file 334:
+@file 335: proc user_report_Screenshot {} {
+        upvar 1 STAGE STAGE
+        set_layer_preference node_layer -is_visible 1
+        set_layer_preference node_net -is_visible 1
+        set_layer_preference phyCell -is_visible 1
+        gui_set_draw_view place
+        gui_show
+        gui_fit
+        write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_place_mode.gif
+        delete_drc_markers
+        set_layer_preference node_net -is_visible 0
+        set_layer_preference clock -is_visible 1
+        write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_clock_mode.gif
+
+        set_layer_preference node_layer -is_visible 0
+        write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_cells_mode.gif
+
+        set_layer_preference node_layer -is_visible 1
+        set_layer_preference node_cell -is_visible 0
+        set_layer_preference node_net -is_visible 1
+        gui_hide
+
+    }
+@file 358:
+@file 359:
+@file 360: proc user_place {args} \
+{
+
+
+    #        _                
+    #  _ __ | | __ _  ___ ___ 
+    # | '_ \| |/ _` |/ __/ _ \
+    # | |_) | | (_| | (_|  __/
+    # | .__/|_|\__,_|\___\___|
+    # |_| 
+        
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "place"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+
+    place_opt_design
+
+    # ------------------
+    # reports
+    # ------------------
+    time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+    # write db 
+    write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+
+}
+@file 388:
+@file 389:
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/steps.innovus.tcl
+@file 2:
+@file 3: file mkdir ./db ./reports
+@file 4: user_init_design
+##  Process: 130           (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 130nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.4.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(extract_rc_cap_filter_mode option of the set_db) is 'relative_and_coupling' for all engines.
+	The accuracy mode for post_route extract_rc_effort_level low extraction will be set to 'standard'.
+	Default value for EffortLevel(extract_rc_effort_level option of the set_db) in post_route extraction mode is 'low'.
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/mmmc.view (pre)
+@file 1: # ################
+@file 2: # WORST
+@file 3: # ################
+@file 4: set lib_list_worst {}
+@file 5:
+@file 6: lappend lib_list_worst " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib"
+@file 7:
+@@file 8: create_rc_corner -name worst -temperature {125} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+@@file 9: create_library_set -name worst -timing $lib_list_worst
+@@file 10: create_opcond -name worst -process {1} -voltage {1.08} -temperature {125}
+@@file 11: create_timing_condition -name worst -opcond {worst} -library_sets {worst}
+@@file 12: create_delay_corner -name worst -timing_condition {worst} -rc_corner {worst}
+@file 13:
+@file 14: # ################
+@file 15: # TYP
+@file 16: # ################
+@file 17: set lib_list_typ {}
+@file 18:
+@file 19: lappend lib_list_typ  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
+@file 20:
+@@file 21: create_rc_corner -name typ -temperature {25} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+@@file 22: create_library_set -name typ -timing $lib_list_typ
+@@file 23: create_opcond -name typ -process {1} -voltage {1.20} -temperature {25}
+@@file 24: create_timing_condition -name typ -opcond {typ} -library_sets {typ}
+@@file 25: create_delay_corner -name typ -timing_condition {typ} -rc_corner {typ}
+@file 26:
+@file 27: # ################
+@file 28: # BEST
+@file 29: # ################
+@file 30: set lib_list_best {}
+@file 31:
+@file 32: lappend lib_list_best  " $::env(PDK_DIR)/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_fast_1p32V_m40C.lib"
+@file 33:
+@@file 34: create_rc_corner -name best -temperature {-40} -pre_route_res {1} -pre_route_cap {1} -pre_route_clock_res {0} -pre_route_clock_cap {0} -post_route_res {1} -post_route_cap {1} -post_route_cross_cap {1} -post_route_clock_res {0} -post_route_clock_cap {0}
+@@file 35: create_library_set -name best -timing $lib_list_best
+@@file 36: create_opcond -name best -process {1} -voltage {1.32} -temperature {-40}
+@@file 37: create_timing_condition -name best -opcond {best} -library_sets {best}
+@@file 38: create_delay_corner -name best -timing_condition {best} -rc_corner {best}
+@file 39:
+@file 40: # ################
+@file 41: # FINAL 
+@file 42: # ################
+@file 43:
+@@file 44: create_constraint_mode -name func -sdc_files "$::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc"
+@@file 45: create_analysis_view -name view_worst -constraint_mode {func} -delay_corner {worst}
+@@file 46: create_analysis_view -name view_best -constraint_mode {func} -delay_corner {best}
+@@file 47: set_analysis_view -setup {view_worst} -hold {view_best}
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/mmmc.view
+Reading worst timing library '/home/d.zavarnitsyn/digital_flow_2026/PDK/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib' ...
+Read 78 cells in library 'sg13g2_stdcell_slow_1p08V_125C' 
+Reading best timing library '/home/d.zavarnitsyn/digital_flow_2026/PDK/IHP_Open_PDK/sg13g2_stdcell/lib/sg13g2_stdcell_fast_1p32V_m40C.lib' ...
+Read 78 cells in library 'sg13g2_stdcell_fast_1p32V_m40C' 
+
+Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/PDK/IHP_Open_PDK/sg13g2_stdcell/lef/sg13g2_tech.lef ...
+
+Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/PDK/IHP_Open_PDK/sg13g2_stdcell/lef/sg13g2_stdcell.lef ...
+Set DBUPerIGU to M1 pitch 480.
+**WARN: (IMPLF-200):	Pin 'A' in macro 'sg13g2_antennanp' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+viaInitial starts at Mon Dec 28 02:10:51 2026
+viaInitial ends at Mon Dec 28 02:10:51 2026
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+#% Begin Load netlist data ... (date=12/28 02:10:51, mem=745.3M)
+*** Begin netlist parsing (mem=879.3M) ***
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_xor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_xor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_xnor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_xnor2_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_tielo' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_tielo' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_tiehi' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_tiehi' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_slgcp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_slgcp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_sighold' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_sighold' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_sdfbbp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_sdfbbp_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or4_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or4_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or4_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or4_1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'sg13g2_or3_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'sg13g2_or3_2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (EMS-27):	Message (IMPVL-159) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+Created 78 new cells from 2 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/d.zavarnitsyn/digital_flow_2026/lab5/run/genus.syn/out/syn_opt/processing_unit.v'
+
+*** Memory Usage v#1 (Current mem = 882.328M, initial mem = 376.109M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=882.3M) ***
+#% End Load netlist data ... (date=12/28 02:10:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=750.1M, current mem=750.1M)
+Set top cell to processing_unit.
+Hooked 156 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell processing_unit ...
+*** Netlist is unique.
+** info: there are 157 modules.
+** info: there are 1408 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 945.801M, initial mem = 376.109M) ***
+Adjust TopMetal1 preferred direction offset from 1.64 to 0.
+Start create_tracks
+Generated pitch 2.52 in TopMetal1 is different from 2.28 defined in technology file in preferred direction.
+Extraction setup Started 
+Initializing multi-corner RC extraction with 2 active RC Corners ...
+**WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+Type 'man IMPEXT-2773' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M5 and M6 is not defined in the capacitance table file. The via resistance of 4 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M6 and M7 is not defined in the capacitance table file. The via resistance of 2.2 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.135 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M6 is not defined in the cap table. Therefore, the LEF value 0.021 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M7 is not defined in the cap table. Therefore, the LEF value 0.0145 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+Type 'man IMPEXT-2773' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 20 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M5 and M6 is not defined in the capacitance table file. The via resistance of 4 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M6 and M7 is not defined in the capacitance table file. The via resistance of 2.2 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.135 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.103 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M6 is not defined in the cap table. Therefore, the LEF value 0.021 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M7 is not defined in the cap table. Therefore, the LEF value 0.0145 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+Summary of Active RC-Corners : 
+ 
+ Analysis View: view_worst
+    RC-Corner Name        : worst
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 125 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+ 
+ Analysis View: view_best
+    RC-Corner Name        : best
+    RC-Corner Index       : 1
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+*Info: initialize multi-corner CTS.
+Reading timing constraints file '/home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/processing_unit.sdc' ...
+Current (total cpu=0:00:37.2, real=0:00:25.0, peak res=1048.5M, current mem=1048.5M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1066.3M, current mem=1066.3M)
+Current (total cpu=0:00:37.2, real=0:00:25.0, peak res=1066.3M, current mem=1066.3M)
+Total number of combinational cells: 62
+Total number of sequential cells: 10
+Total number of tristate cells: 6
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+List of usable buffers: sg13g2_buf_1 sg13g2_buf_16 sg13g2_buf_2 sg13g2_buf_4 sg13g2_buf_8
+Total number of usable buffers: 5
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: sg13g2_inv_1 sg13g2_inv_16 sg13g2_inv_2 sg13g2_inv_4 sg13g2_inv_8
+Total number of usable inverters: 5
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: sg13g2_dlygate4sd2_1 sg13g2_dlygate4sd1_1 sg13g2_dlygate4sd3_1
+Total number of identified usable delay cells: 3
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+@file 5: user_read_floorplan
+Reading floorplan file - /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_floorplan_4.fp (mem = 1244.0M).
+#% Begin Load floorplan data ... (date=12/28 02:10:52, mem=1088.3M)
+*info: reset 1480 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 223680 217980)
+Adjust TopMetal1 preferred direction offset from 1.64 to 0.
+Start create_tracks
+Generated pitch 2.52 in TopMetal1 is different from 2.28 defined in technology file in preferred direction.
+ ... processed partition successfully.
+Reading binary special route file /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_floorplan_4.fp.spr (Created by Innovus v21.14-s109_1 on Sun Dec 13 19:19:56 2026, version: 1)
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1089.0M, current mem=1089.0M)
+Extracting standard cell pins and blockage ...... 
+**WARN: (IMPTR-2104):	Layer M6: Pitch=2280 is less than min width=1640 + min spacing=1640.
+**WARN: (IMPTR-2108):	For layer M6, the gaps of 85 out of 85 tracks are narrower than 3.280um (space 1.640 + width 1.640).
+Type 'man IMPTR-2108' for more detail.
+ As a result, your trialRoute congestion could be incorrect.
+Pin and blockage extraction finished
+Delete all existing relative floorplan constraints.
+#% End Load floorplan data ... (date=12/28 02:10:52, total cpu=0:00:00.0, real=0:00:00.0, peak res=1089.6M, current mem=1089.6M)
+@@file 6: check_connectivity -nets {VDD VSS} -type special -out_file ./reports/pg_connectivity.rpt
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Mon Dec 28 02:10:52 2026
+
+Design Name: processing_unit
+Database Units: 1000
+Design Boundary: (0.0000, 0.0000) (223.6800, 217.9800)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+*** Checking Net VDD
+*** Checking Net VSS
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Mon Dec 28 02:10:52 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+@@file 7: check_drc -out_file ./reports/pg_drc.rpt
+#-check_same_via_cell true               # bool, default=false, user setting
+#-report ./reports/pg_drc.rpt            # string, default="", user setting
+ *** Starting Verify DRC (MEM: 1243.0) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+
+  Verification Complete : 0 Viols.
+
+ *** End Verify DRC (CPU: 0:00:00.0  ELAPSED TIME: 0.00  MEM: 258.1M) ***
+
+@@file 8: write_db ./db/DB.$::env(ENV_DESIGN).Floorplan.enc
+worst best typ
+#% Begin save design ... (date=12/28 02:10:52, mem=1102.9M)
+% Begin Save ccopt configuration ... (date=12/28 02:10:52, mem=1102.9M)
+% End Save ccopt configuration ... (date=12/28 02:10:52, total cpu=0:00:00.0, real=0:00:00.0, peak res=1103.9M, current mem=1103.9M)
+% Begin Save netlist data ... (date=12/28 02:10:52, mem=1103.9M)
+Writing Binary DB to ./db/DB.processing_unit.Floorplan.enc/processing_unit.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/28 02:10:52, total cpu=0:00:00.0, real=0:00:00.0, peak res=1104.2M, current mem=1104.0M)
+Saving symbol-table file ...
+Saving congestion map file ./db/DB.processing_unit.Floorplan.enc/processing_unit.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/28 02:10:53, mem=1104.7M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/28 02:10:53, total cpu=0:00:00.0, real=0:00:00.0, peak res=1104.7M, current mem=1104.7M)
+Saving preference file ./db/DB.processing_unit.Floorplan.enc/gui.pref.tcl ...
+Saving mode setting ...
+Saving root attributes to be loaded post write_db ...
+Saving global file ...
+Saving root attributes to be loaded previous write_db ...
+% Begin Save floorplan data ... (date=12/28 02:10:54, mem=1109.6M)
+Saving floorplan file ...
+Convert 0 swires and 0 svias from compressed groups
+% End Save floorplan data ... (date=12/28 02:10:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1110.1M, current mem=1110.1M)
+Saving PG file ./db/DB.processing_unit.Floorplan.enc/processing_unit.pg.gz, version#2, (Created by Innovus v21.14-s109_1 on Mon Dec 28 02:10:54 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1253.6M) ***
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/28 02:10:54, mem=1110.5M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/28 02:10:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1110.6M, current mem=1110.6M)
+% Begin Save routing data ... (date=12/28 02:10:54, mem=1110.6M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1254.6M) ***
+% End Save routing data ... (date=12/28 02:10:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1110.7M, current mem=1110.7M)
+Saving property file ./db/DB.processing_unit.Floorplan.enc/processing_unit.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1257.6M) ***
+% Begin Save power constraints data ... (date=12/28 02:10:55, mem=1111.2M)
+% End Save power constraints data ... (date=12/28 02:10:55, total cpu=0:00:00.0, real=0:00:00.0, peak res=1111.3M, current mem=1111.3M)
+worst best typ
+Generated self-contained design DB.processing_unit.Floorplan.enc
+#% End save design ... (date=12/28 02:10:55, total cpu=0:00:01.4, real=0:00:03.0, peak res=1139.9M, current mem=1115.2M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+@file 9:
+@file 10: if {$::env(ENV_BATCH)} {
+@file 10: exit 
+
+*** Memory Usage v#1 (Current mem = 1289.902M, initial mem = 376.109M) ***
+*** Message Summary: 187 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:38.8, real=0:00:28.0, mem=1289.9M) ---

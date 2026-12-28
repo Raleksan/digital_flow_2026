@@ -1,0 +1,76 @@
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+*  Voltus Scheduler (RC extraction scheduler)
+*  Copyright 2013 Cadence Design Systems, Inc.
+*  Version: v23.10-p002_1 (11/19/2023 21:54:33)
+*  Excecutable: /local/tools/cadence/SSV/23.10.000/tools.lnx86/ssvtools/bin/64bit/voltus_scheduler
+*  Command Line: -nt 1 -usecellid -session_file ./work/sfe.session -cmd ./work/voltus_scheduler.cmd 
+*  Run by d.zavarnitsyn on Mon Dec 28 02:52:40 2026
+*  Hostname: miet-cad-edu
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+Started Voltus Scheduler at 02:52:39 12/28/2026
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Preparing Data for Parasitic Extraction
+ * Begin Load cell library
+ * Ended Load cell library: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=10.30MB/6705.08MB/2870.38MB) TimeFromStart: 1.67s Mem: 10.41MB
+
+ * Begin Pre-parse DEF and build hierachy
+Number of cell instances that miss model definition from library (.cl): 5
+Please see ./work/missingLibModelCell.out for model names. Those cells will be ignored in analysis.
+ * Ended Pre-parse DEF and build hierachy: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=31.44MB/6720.09MB/2891.44MB) TimeFromStart: 2.22s Mem: 31.47MB
+
+ * Begin Flatten, partition and dump design
+ * Begin Create cell name DB
+ * Ended Create cell name DB: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=546.89MB/8258.51MB/3407.09MB) TimeFromStart: 2.38s Mem: 547.12MB
+
+ * Begin Write cell name DB
+ * Ended Write cell name DB: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=547.12MB/8258.51MB/3407.10MB) TimeFromStart: 2.39s Mem: 547.13MB
+
+ * Ended Flatten, partition and dump design: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=545.99MB/8258.51MB/3407.10MB) TimeFromStart: 2.45s Mem: 545.99MB
+
+Extracting following DFM effects:
+MetalFill        : n/a
+WEE Effects      : n/a
+Erosion Effects  : n/a
+T/B Enlargements : n/a
+R(w) Effects     : n/a
+R(w,s) Effects   : n/a
+R(sw,st) Effects : n/a
+TC(w) Effects    : n/a
+Some effects indicate n/a because of non-availability of relevant input data (or) requested to be off.
+Ended Preparing Data for Parasitic Extraction: (cpu=0:00:01, real=0:00:00, mem(process/total/peak)=18.79MB/8258.48MB/3407.10MB)
+
+Finished Voltus Scheduler at 02:52:41 12/28/2026 (cpu=0:00:01, real=0:00:02, peak mem=3407.10MB)
+Current Voltus IC Power Integrity Solution resource usage: (total cpu=0:00:45, real=0:00:33, mem=2878.77MB)
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+*  Voltus Scheduler (RC extraction scheduler)
+*  Copyright 2013 Cadence Design Systems, Inc.
+*  Version: v23.10-p002_1 (11/19/2023 21:54:33)
+*  Excecutable: /local/tools/cadence/SSV/23.10.000/tools.lnx86/ssvtools/bin/64bit/voltus_scheduler
+*  Command Line: -skip_prep -nt 1 -usecellid -session_file ./work/sfe.session -cmd ./work/voltus_scheduler.cmd -zx /local/tools/cadence/SSV/23.10.000/tools.lnx86/ssvtools/bin/64bit/voltus_extractor 
+*  Run by d.zavarnitsyn on Mon Dec 28 02:52:41 2026
+*  Hostname: miet-cad-edu
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+Started Voltus Scheduler at 02:52:40 12/28/2026
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Parasitic Extraction
+Extracting Progress:
+    0% at 02:52:41 12/28/2026
+Extraction command for partition 0: /local/tools/cadence/SSV/23.10.000/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 0 -partition_bbox 0 -2147483648 725800 2147483647 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_32598_r2EAmA/zx_tmp_miet-cad-edu_1441/hgnmAK -cmd ./work/VSS.cmd
+Extraction command for partition 0: /local/tools/cadence/SSV/23.10.000/tools.lnx86/ssvtools/bin/64bit/voltus_extractor -vstorm -partition 0 -partition_bbox 0 -2147483648 725800 2147483647 -sfedb ./work/SFEDB -cachedir /tmp/ssv_tmpdir_32598_r2EAmA/zx_tmp_miet-cad-edu_1441/hgnmAK -cmd ./work/VDD.cmd
+   50% at 02:52:46 12/28/2026
+  100% at 02:52:52 12/28/2026
+Ended Parasitic Extraction: (cpu=0:00:01, real=0:00:10, mem(process/total/peak)=7.86MB/6705.06MB/3407.10MB)
+
+Finished Voltus Scheduler at 02:52:52 12/28/2026 (cpu=0:00:01, real=0:00:12, peak mem=3060.50MB)
+Current Voltus IC Power Integrity Solution resource usage: (total cpu=0:00:45, real=0:00:44, mem=2867.96MB)

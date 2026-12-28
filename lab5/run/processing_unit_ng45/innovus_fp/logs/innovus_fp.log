@@ -1,0 +1,973 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.14-s109_1, built Wed Jun 29 09:53:08 PDT 2022
+Options:	-stylus -log /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_fp/logs/innovus_fp.log -files /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl 
+Date:		Mon Dec 28 02:39:27 2026
+Host:		miet-cad-edu (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (32cores*32cpus*Common KVM processor 512KB)
+OS:		CentOS Linux release 7.9.2009 (Core)
+
+License:
+		[02:39:27.185273] Configured Lic search path (21.01-s002): 5280@srv-eda-05
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_28080_miet-cad-edu_d.zavarnitsyn_nGWoYM.
+
+The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+
+**INFO:  MMMC transition support version v31-84 
+
+#@ Processing -files option
+@innovus 1> source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl
+#@ Begin verbose source (pre): source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.innovus.fp.tcl
+@file 1: source $::env(FLOW_DIR)/steps.innovus.tcl
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/steps.innovus.tcl (pre)
+@file 1:
+@file 2: proc user_clock_tree_synthesis {args} \
+{
+    
+    #   ____ _            _       _                                    _   _               _     
+    #  / ___| | ___   ___| | __  | |_ _ __ ___  ___    ___ _   _ _ __ | |_| |__   ___  ___(_)___ 
+    # | |   | |/ _ \ / __| |/ /  | __| '__/ _ \/ _ \  / __| | | | '_ \| __| '_ \ / _ \/ __| / __|
+    # | |___| | (_) | (__|   <   | |_| | |  __/  __/  \__ \ |_| | | | | |_| | | |  __/\__ \ \__ \
+    #  \____|_|\___/ \___|_|\_\   \__|_|  \___|\___|  |___/\__, |_| |_|\__|_| |_|\___||___/_|___/
+    #                                                      |___/     
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "Clock_tree_synthesis"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+    # ------------------
+    # CTS options
+    # ------------------
+
+    # NDR for clock routing
+    create_route_rule -name CTS_2W2S -width_multiplier "$::env(TOP_CTS_LAYER_name):$::env(BOT_CTS_LAYER_name) 2"  -spacing_multiplier "$::env(TOP_CTS_LAYER_name):$::env(BOT_CTS_LAYER_name) 2"
+    create_route_type -name CTS_RULE   -bottom_preferred_layer $::env(BOT_CTS_LAYER_num) -top_preferred_layer $::env(TOP_CTS_LAYER_num) -route_rule CTS_2W2S
+
+    # Use specified route rules for clock nets
+    set_db cts_route_type_leaf   CTS_RULE
+    set_db cts_route_type_trunk  CTS_RULE
+    set_db cts_route_type_top    CTS_RULE
+
+    create_clock_tree_spec -out_file ccopt_default.spec
+    source ccopt_default.spec  
+    if {$::env(ENV_DESIGN) eq "processing_unit"} {
+        ccopt_design
+    } else {
+        # PODv2 flow used by the NanGate45 reference.
+        clock_opt_design
+    }
+    # ------------------
+    # reports
+    # ------------------
+    time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -post_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+    # write db 
+    write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+
+}    
+@file 47:
+@file 48:
+@file 49:
+@file 50: proc user_write_lef {top_layer} \
+{
+    write_lef_abstract -stripe_pins -top_layer $top_layer -no_cut_obs ./out/[get_db current_design .name].lef
+}
+@file 54:
+@file 55:
+@file 56: proc user_route {args} \
+{
+
+    #  ____             _       
+    # |  _ \ ___  _   _| |_ ___ 
+    # | |_) / _ \| | | | __/ _ \
+    # |  _ < (_) | |_| | ||  __/
+    # |_| \_\___/ \__,_|\__\___|
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "Route"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+
+
+    route_design -global_detail
+    add_fillers -base_cells $::env(ENV_FILLER_CELLS) -prefix FILLER
+    route_eco -fix_drc
+
+    # ------------------
+    # reports
+    # ------------------
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+}
+@file 82:
+@file 83:
+@file 84: proc user_write_spef {args} \
+{
+    write_parasitics -spef_file $::env(VOLTUS_SPEF_FILE) -rc_corner $::env(VOLTUS_RC_CORNER)
+}
+@file 88:
+@file 89:
+@file 90: proc user_write_gds {args} \
+{
+    write_stream ./out/[get_db current_design .name].gds -lib_name DesignLib -unit 1000 -mode ALL
+}
+@file 94:
+@file 95:
+@file 96:
+@file 97: proc user_init_design {} \
+{
+ 
+    # ------------------
+    # Init design
+    # ------------------
+    if {[info exists ::env(TECH_SIZE)] && $::env(TECH_SIZE) ne ""} {
+        set_db design_process_node $::env(TECH_SIZE)
+    }
+
+    set_db init_netlist_files  $::env(ENV_NETLIST)
+    set_db init_lef_files      $::env(ENV_LEF_FILES)
+    set_db init_power_nets     $::env(ENV_POWER_NETS)
+    set_db init_ground_nets    $::env(ENV_GROUND_NETS)
+    set_db init_mmmc_files     $::env(ENV_MMMC)
+
+    read_mmmc     $::env(ENV_MMMC)
+    read_physical -lef $::env(ENV_LEF_FILES)
+
+    read_netlist  $::env(ENV_NETLIST) -top $::env(ENV_DESIGN)
+    init_design
+
+
+}
+@file 121:
+@file 122:
+@file 123: proc global_net {} \
+{
+    connect_global_net VDD -type pg_pin -pin_base_name VDD -inst_base_name *
+    connect_global_net VSS -type pg_pin -pin_base_name VSS -inst_base_name *
+}
+@file 128:
+@file 129:
+@file 130:
+@file 131: proc user_read_floorplan {} {
+    set fp $::env(ENV_FLOORPLAN_FILE)
+    file mkdir ./in ./out ./reports
+    file copy -force $fp ./in
+    if {[file extension $fp] eq ".tcl"} {
+        file copy -force $::env(ENV_PIN_FLOORPLAN) ./in
+        source $fp
+    } else {
+        file copy -force ${fp}.spr ./in
+        read_floorplan $fp
+        global_net
+        if {$::env(ENV_DESIGN) eq "s13207"} { close_nangate_rings $fp }
+    }
+    user_check_sources ./reports/sources.rpt
+}
+@file 146:
+@file 147: proc close_nangate_rings {fp} {
+    # The supplied SPR has M1 follow-pins and two M9 sides per net.
+    # Close the outer VDD and inner VSS rings without rerouting the rows.
+    foreach {net bottom top} {VDD 0.5 92.8 VSS 4.5 88.8} {
+        set sides [get_db net:$net .special_wires -if {.layer.name == metal9}]
+        if {[llength $sides] != 2} {
+            error "Expected two metal9 sides for $net in ${fp}.spr, got [llength $sides]"
+        }
+        set rects [lsort -real -index 0 [get_db $sides .rect]]
+        set left [lindex $rects 0 0]
+        set right [lindex $rects 1 2]
+        foreach rect $rects {
+            lassign $rect x0 y0 x1 y1
+            if {$y0 > $bottom || $y1 < $top + 2.0} {
+                error "M9 does not span the $net ring: $rect"
+            }
+        }
+        foreach y [list $bottom $top] {
+            create_shape -net $net -layer metal10 -shape stripe -status fixed \
+                -rect [list $left $y $right [expr {$y + 2.0}]]
+        }
+        set before [llength [get_db net:$net .special_vias]]
+        update_power_vias -nets $net -add_vias 1 -bottom_layer metal9 -top_layer metal10
+        set added [expr {[llength [get_db net:$net .special_vias]] - $before}]
+        if {$added < 4} { error "$net ring: only $added new M9-M10 via objects" }
+        puts "INFO: $net M9 sides $rects, M10 starts at y=$bottom and $top, added $added vias"
+    }
+}
+@file 175:
+@file 176: # Check the actual shapes before placement and again on the routed design.
+@file 177: proc user_check_sources {report} {
+    set lines [list "Design: [get_db current_design .name]" \
+                    "Technology: $::env(TECHNOLOGY)" \
+                    "Floorplan: [file tail $::env(ENV_FLOORPLAN_FILE)]"]
+    set expected [expr {$::env(TECH_SIZE) == 130 ? "TopMetal2" : "metal9"}]
+    if {[file extension $::env(ENV_FLOORPLAN_FILE)] eq ".tcl"} {
+        lappend lines "Pin layout: [file tail $::env(ENV_PIN_FLOORPLAN)]"
+    }
+    foreach net {VDD VSS} {
+        set path $::env(VOLTUS_${net}_PAD_FILE)
+        # Both floorplan preview and implementation generate their own sources.
+        if {[file extension $::env(ENV_FLOORPLAN_FILE)] eq ".tcl"} {
+            set path ./out/${net}.pp
+        }
+        set fd [open $path r]
+        set data [read $fd]
+        close $fd
+        set points {}
+        foreach line [split $data "\n"] {
+            set line [string trim $line]
+            if {$line ne "" && [string index $line 0] ne "*"} { lappend points $line }
+        }
+        if {[llength $points] != 1 || [llength [lindex $points 0]] != 4} {
+            error "Expected exactly one 'name x y layer' in $path"
+        }
+        lassign [lindex $points 0] name x y layer
+        if {$layer ne $expected || ![string is double -strict $x] || ![string is double -strict $y]} {
+            error "Invalid $expected source in $path"
+        }
+        set found 0
+        set sides [get_db [get_db pg_nets $net] .special_wires -if ".layer.name == $layer"]
+        if {![llength $sides]} { error "No $net wires on $layer" }
+        foreach rect [get_db $sides .rect] {
+            lassign $rect x0 y0 x1 y1
+            if {$x0 < $x && $x < $x1 && $y0 < $y && $y < $y1} {
+                lappend lines "$net $name ($x, $y) um inside $layer rectangle $rect"
+                set found 1
+                break
+            }
+        }
+        if {!$found} { error "$path does not land inside a $net $layer conductor" }
+        file copy -force $path ./in
+    }
+    set fd [open $report w]
+    puts $fd [join $lines "\n"]
+    close $fd
+}
+@file 224:
+@file 225: proc user_preplace {args} \
+{
+    
+    #                       _                
+    #  _ __  _ __ ___ _ __ | | __ _  ___ ___ 
+    # | '_ \| '__/ _ \ '_ \| |/ _` |/ __/ _ \
+    # | |_) | | |  __/ |_) | | (_| | (_|  __/
+    # | .__/|_|  \___| .__/|_|\__,_|\___\___|
+    # |_|            |_|  
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "prePlace"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+        
+    delete_buffer_trees
+
+    # ------------------
+    # reports
+    # ------------------
+    time_design -pre_place -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -pre_place -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+    # write db 
+    write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+
+
+
+
+}
+@file 255:
+@file 256:
+@file 257:
+@file 258: proc user_extract_rc {args} \
+{
+   
+    #            _                  _   ____   ____ 
+    #   _____  _| |_ _ __ __ _  ___| |_|  _ \ / ___|
+    #  / _ \ \/ / __| '__/ _` |/ __| __| |_) | |    
+    # |  __/>  <| |_| | | (_| | (__| |_|  _ <| |___ 
+    #  \___/_/\_\\__|_|  \__,_|\___|\__|_| \_\\____|
+
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "extract_rc"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+                  
+    set_db extract_rc_engine post_route
+    if {$::env(TECH_SIZE) == 130} {
+        # Match the LEF-based RC extraction used with lab4's MMMC.
+        set_db extract_rc_effort_level low
+    }
+    reset_parasitics
+    extract_rc
+}
+@file 278:
+@file 279:
+@file 280: proc user_sta {args} \
+{
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta 
+    time_design -post_route -report_only -expanded_views -report_dir ./reports/sta -report_prefix sta -hold
+}
+@file 285:
+@file 286: proc user_write_netlist {args} \
+{
+    write_netlist ./out/[get_db current_design .name].v
+    # write_netlist ./out/[get_db current_design .name]_flat.v -flat -line_length 10000
+
+}
+@file 292:
+@file 293: proc user_write_sdf {sdf_view} \
+{
+    
+    write_sdf ./out/[get_db current_design .name].sdf -target_application verilog -precision 4 \
+        -view "${sdf_view}"
+}
+@file 299:
+@file 300:
+@file 301:
+@file 302:
+@file 303: proc user_write_lib {setup_views hold_views } \
+{
+
+    set_analysis_view -setup $setup_views -hold $hold_views
+
+    set list [concat $setup_views $hold_views]
+
+    foreach view $list {
+    write_timing_model \
+        -view $view \
+        -blackbox_2d -force -include_power_ground \
+        -lib_name [get_db current_design .name]_${view} -cell_name [get_db current_design .name] \
+        ./out/[get_db current_design .name]_${view}.lib
+    }
+    
+}
+@file 319:
+@file 320:
+@file 321: proc user_write_def {args} \
+{
+    write_def ./out/[get_db current_design .name].def.gz -floorplan -netlist -routing -routing_to_specialnet -scan_chain 
+}
+@file 325:
+@file 326:
+@file 327:
+@file 328:
+@file 329:
+@file 330: proc user_reports {} {
+    upvar 1 STAGE STAGE
+    file mkdir ./reports/R.${STAGE}
+    check_timing -verbose > ./reports/R.${STAGE}/checkTiming.rpt
+    check_netlist -out_file ./reports/R.${STAGE}/checkNetlist.rpt
+    report_area > ./reports/R.${STAGE}/report_area.rpt
+    report_power -out_file ./reports/R.${STAGE}/report_power.rep
+    if {!$::env(ENV_BATCH)} { user_report_Screenshot }
+    set log [open ./reports/time_log.rep a]
+    puts $log "$STAGE [clock format [clock seconds]]"
+    close $log
+}
+@file 342:
+@file 343:
+@file 344: proc user_report_Screenshot {} {
+        upvar 1 STAGE STAGE
+        set_layer_preference node_layer -is_visible 1
+        set_layer_preference node_net -is_visible 1
+        set_layer_preference phyCell -is_visible 1
+        gui_set_draw_view place
+        gui_show
+        gui_fit
+        write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_place_mode.gif
+        delete_drc_markers
+        set_layer_preference node_net -is_visible 0
+        set_layer_preference clock -is_visible 1
+        write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_clock_mode.gif
+
+        set_layer_preference node_layer -is_visible 0
+        write_to_gif ./reports/R.${STAGE}/R.${STAGE}_Screenshot_cells_mode.gif
+
+        set_layer_preference node_layer -is_visible 1
+        set_layer_preference node_cell -is_visible 0
+        set_layer_preference node_net -is_visible 1
+        gui_hide
+
+    }
+@file 367:
+@file 368:
+@file 369: proc user_place {args} \
+{
+
+
+    #        _                
+    #  _ __ | | __ _  ___ ___ 
+    # | '_ \| |/ _` |/ __/ _ \
+    # | |_) | | (_| | (_|  __/
+    # | .__/|_|\__,_|\___\___|
+    # |_| 
+        
+    puts "\033\]2;[file tail $::env(PWD)] - [get_db current_design .name] \
+        - [set STAGE "place"] [clock format [clock seconds] -format "%R     %d / %m / %C%y"]\a"
+
+    place_opt_design
+
+    # ------------------
+    # reports
+    # ------------------
+    time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} 
+    time_design -pre_cts -report_only -expanded_views -report_dir ./reports/R.${STAGE} -report_prefix R.${STAGE} -hold
+
+    user_reports
+
+    # write db 
+    write_db ./db/DB.$::env(ENV_DESIGN).${STAGE}.enc
+
+}
+@file 397:
+@file 398:
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/steps.innovus.tcl
+@file 2:
+@file 3: file mkdir ./db ./reports
+@file 4: user_init_design
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Applying the recommended capacitance filtering threshold values for 45nm process node: total_c_th=0, relative_c_th=1 and coupling_c_th=0.1.
+	These values will be used by all post-route extraction engines, including TQuantus, IQuantus and Quantus QRC extraction.
+	Capacitance filtering mode(extract_rc_cap_filter_mode option of the set_db) is 'relative_and_coupling' for all engines.
+	The accuracy mode for post_route extract_rc_effort_level low extraction will be set to 'high'.
+	Default value for EffortLevel(extract_rc_effort_level option of the set_db) in post_route extraction mode will be 'medium' if Quantus QRC technology file is specified else 'low'.
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/mmmc_45Gate.view (pre)
+@file 1: # Shared NanGate45 typical corner, 1 ns Liberty time unit. Each top has its own SDC.
+@@file 2: create_rc_corner -name typ -temperature 25 \
+    -qrc_tech $::env(VOLTUS_QRC_TECH_FILE)
+@@file 4: create_library_set -name typ -timing [list $::env(NG45_LIB)]
+@@file 5: create_opcond -name typ -process 1 -voltage 1.10 -temperature 25
+@@file 6: create_timing_condition -name typ -opcond typ -library_sets typ
+@@file 7: create_delay_corner -name typ -timing_condition typ -rc_corner typ
+@file 8:
+@@file 9: create_constraint_mode -name func -sdc_files [list $::env(ENV_DESIGN_DIR)/$::env(ENV_DESIGN).sdc]
+@@file 10: create_analysis_view -name typ -constraint_mode func -delay_corner typ
+@@file 11: set_analysis_view -setup typ -hold typ
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/mmmc_45Gate.view
+Reading typ timing library '/home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/lib/NangateOpenCellLibrary_typical.lib' ...
+Read 135 cells in library 'NangateOpenCellLibrary' 
+
+Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/lef/NangateOpenCellLibrary.tech.lef ...
+
+Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef ...
+Set DBUPerIGU to M2 pitch 380.
+
+viaInitial starts at Mon Dec 28 02:39:50 2026
+viaInitial ends at Mon Dec 28 02:39:50 2026
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+#% Begin Load netlist data ... (date=12/28 02:39:50, mem=748.8M)
+*** Begin netlist parsing (mem=886.9M) ***
+**WARN: (IMPVL-159):	Pin 'Z' of cell 'LOGIC1_X1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'Z' of cell 'LOGIC0_X1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+Created 135 new cells from 1 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/genus.syn/out/syn_opt/processing_unit.v'
+
+*** Memory Usage v#1 (Current mem = 888.930M, initial mem = 376.109M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=888.9M) ***
+#% End Load netlist data ... (date=12/28 02:39:50, total cpu=0:00:00.0, real=0:00:00.0, peak res=753.4M, current mem=753.4M)
+Set top cell to processing_unit.
+**WARN: (IMPTS-124):	Timing library description of pin 'Z' is missing from cell 'LOGIC1_X1' in timing library 'NangateOpenCellLibrary'.
+**WARN: (IMPTS-124):	Timing library description of pin 'Z' is missing from cell 'LOGIC0_X1' in timing library 'NangateOpenCellLibrary'.
+Hooked 135 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell processing_unit ...
+*** Netlist is unique.
+** info: there are 136 modules.
+** info: there are 663 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 953.402M, initial mem = 376.109M) ***
+Start create_tracks
+Generated pitch 1.68 in metal10 is different from 1.6 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.8 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal7 is different from 0.8 defined in technology file in preferred direction.
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+/home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/qrc/NG45.tch
+Generating auto layer map file.
+Completed (cpu: 0:00:02.3 real: 0:00:02.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: typ
+    RC-Corner Name        : typ
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/qrc/NG45.tch'
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for post_route extraction mode's extract_rc_effort_level (extract_rc_effort_level option of set_db) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Reading timing constraints file '/home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/processing_unit.sdc' ...
+Current (total cpu=0:00:39.2, real=0:00:26.0, peak res=1091.5M, current mem=1091.5M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1108.6M, current mem=1108.6M)
+Current (total cpu=0:00:39.3, real=0:00:26.0, peak res=1108.6M, current mem=1108.6M)
+Total number of combinational cells: 100
+Total number of sequential cells: 29
+Total number of tristate cells: 6
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+List of usable buffers: BUF_X1 BUF_X2 BUF_X4 BUF_X8 BUF_X16 BUF_X32 CLKBUF_X1 CLKBUF_X2 CLKBUF_X3
+Total number of usable buffers: 9
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: INV_X1 INV_X2 INV_X4 INV_X8 INV_X16 INV_X32
+Total number of usable inverters: 6
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells:
+Total number of identified usable delay cells: 0
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+No delay cells were detected in the set of buffers. Buffers will be used to fix hold violations.
+@file 5: user_read_floorplan
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_ng45.tcl (pre)
+@file 1: # Lab4 pin groups and target density, rebuilt on NanGate45 rows and tracks.
+@file 2: namespace eval ::ng45 {}
+@file 3:
+@file 4: # Reuse the signal pin locations of lab4, without importing IHP layers,
+@file 5: # rows or special routing into the NanGate45 database.
+@file 6: proc ::ng45::place_pins {fp} {
+    set fd [open $fp r]
+    set lines [split [read $fd] "\n"]
+    close $fd
+    lassign [concat {*}[get_db current_design .bbox]] x0 y0 x1 y1
+    set side(W) Left
+    set side(E) Right
+    set side(S) Bottom
+    set side(N) Top
+    set count 0
+    foreach line $lines {
+        if {[regexp {^Head Box:\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)} $line -> a b c d]} {
+            set sx [expr {double($x1-$x0)/($c-$a)}]
+            set sy [expr {double($y1-$y0)/($d-$b)}]
+        } elseif {[regexp {^\s*<Pin name="([^"]+)"} $line -> pin]} {
+            set pending $pin
+        } elseif {[info exists pending] && [regexp {^\s*<Pref x=(\S+) y=(\S+) side=([WESN])} $line -> u v edge]} {
+            set x [expr {$x0+($u-$a)*$sx}]
+            set y [expr {$y0+($v-$b)*$sy}]
+            set layer [expr {$edge in {W E} ? "metal3" : "metal4"}]
+            edit_pin -pin [list $pending] -side $side($edge) -layer $layer \
+                -assign $x $y -snap track -fixed_pin 1
+            unset pending
+            incr count
+        }
+    }
+    if {$count != 70} { error "Expected 70 processing_unit pins in $fp, found $count" }
+    puts "Imported $count signal pin locations from $fp"
+}
+@file 35:
+@file 36: # Measure rings before adding other special wires. Select the lower/left
+@file 37: # or upper/right side by geometry, independent of Innovus object order.
+@file 38: proc ::ng45::write_pad {net name index} {
+    foreach {layer axis} {metal8 0 metal9 1} {
+        set wires [get_db [get_db pg_nets $net] .special_wires -if ".layer.name == $layer"]
+        if {[llength $wires] != 2} {
+            error "Expected two $net ring sides on $layer, got [llength $wires]"
+        }
+        set side($layer) [lindex [lsort -real -index $axis [get_db $wires .rect]] $index]
+    }
+    lassign $side(metal8) xl yb xr yt
+    lassign $side(metal9) left bottom right top
+    set x0 [expr {max($xl,$left)}]
+    set x1 [expr {min($xr,$right)}]
+    set y0 [expr {max($yb,$bottom)}]
+    set y1 [expr {min($yt,$top)}]
+    if {$x0 >= $x1 || $y0 >= $y1} { error "No M8/M9 overlap for $name" }
+    set fd [open ./out/${net}.pp w]
+    puts $fd "*vsrc_name x y layer_name"
+    puts $fd [format "%s %.4f %.4f metal9" $name [expr {($x0+$x1)/2.0}] [expr {($y0+$y1)/2.0}]]
+    close $fd
+}
+@file 58:
+@@file 59: create_floorplan -site FreePDK45_38x28_10R_NP_162NW_34O \
+    -core_density_size 1.0 0.50 10 10 10 10
+Adjusting coreMargin left    to finFet grid (PlacementGrid) : after adjusting :10.07
+Adjusting coreMargin bottom  to finFet grid (PlacementGrid) : after adjusting :10.08
+Adjusting coreMargin right   to finFet grid (PlacementGrid) : after adjusting :10.07
+Adjusting coreMargin top     to finFet grid (PlacementGrid) : after adjusting :10.08
+Start create_tracks
+Generated pitch 1.68 in metal10 is different from 1.6 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.8 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal7 is different from 0.8 defined in technology file in preferred direction.
+**WARN: (IMPFP-325):	Floorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+@file 61: global_net
+@file 62: ::ng45::place_pins $::env(ENV_PIN_FLOORPLAN)
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:01.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+To speed up, if you have to run multiple edit_pin commands then wrap all edit_pin commands within  'set_db assign_pins_edit_in_batch true' (then edit_pin commands) and 'set_db assign_pins_edit_in_batch false'
+editPin : finished (cpu = 0:00:00.0 real = 0:00:00.0, mem = 1292.6M).
+Imported 70 signal pin locations from /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_floorplan_4.fp
+@@file 63: check_pin_assignment
+Checking pins of top cell processing_unit ... completed
+
+=================================================================================================================================
+                                                   checkPinAssignment Summary
+=================================================================================================================================
+Partition         | pads  | pins   | legal  | illegal | internal | internal illegal | FT     | FT illegal | constant | unplaced |
+=================================================================================================================================
+processing_unit   |     0 |     70 |     70 |       0 |        0 |                0 |      0 |          0 |        0 |        0 |
+=================================================================================================================================
+TOTAL             |     0 |     70 |     70 |       0 |        0 |                0 |      0 |          0 |        0 |        0 |
+=================================================================================================================================
+@@file 64: add_rings -nets {VDD VSS} -type core_rings -follow core \
+    -layer {top metal9 bottom metal9 left metal8 right metal8} \
+    -width {top 2 bottom 2 left 2 right 2} \
+    -spacing {top 2 bottom 2 left 2 right 2} \
+    -offset {top 2 bottom 2 left 2 right 2} \
+    -center 0 -threshold 0 -jog_distance 0 -snap_wire_center_to_grid none
+
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1292.6M)
+Ring generation is complete.
+vias are now being generated.
+add_rings created 8 wires.
+ViaGen created 8 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+| metal8 |        4       |       NA       |
+|  via8  |        8       |        0       |
+| metal9 |        4       |       NA       |
++--------+----------------+----------------+
+@file 70: ::ng45::write_pad VDD vdd_bottom_left 0
+@file 71: ::ng45::write_pad VSS vss_top_right 1
+@@file 72: route_special -nets {VDD VSS} -connect {core_pin} \
+    -core_pin_target {first_after_row_end} -allow_layer_change 1 -allow_jogging 1 \
+    -layer_change_range {metal1 metal9} -crossover_via_layer_range {metal1 metal9} \
+    -target_via_layer_range {metal1 metal9}
+*** Begin SPECIAL ROUTE on Mon Dec 28 02:39:54 2026 ***
+SPECIAL ROUTE ran on directory: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_fp
+SPECIAL ROUTE ran on machine: miet-cad-edu (Linux 3.10.0-1160.119.1.el7.x86_64 x86_64 2.45Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "VDD VSS"
+routeSpecial set to true
+srouteBottomLayerLimit set to 1
+srouteBottomTargetLayerLimit set to 1
+srouteConnectBlockPin set to false
+srouteConnectConverterPin set to false
+srouteConnectPadPin set to false
+srouteConnectStripe set to false
+srouteCrossoverViaBottomLayer set to 1
+srouteCrossoverViaTopLayer set to 9
+srouteFollowCorePinEnd set to 3
+srouteFollowPadPin set to false
+srouteJogControl set to "preferWithChanges differentLayer"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteTopLayerLimit set to 9
+srouteTopTargetLayerLimit set to 9
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 2716.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+**WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+Read in 20 layers, 10 routing layers, 1 overlap layer
+Read in 135 macros, 21 used
+Read in 21 components
+  21 core components: 21 unplaced, 0 placed, 0 fixed
+Read in 70 physical pins
+  70 physical pins: 0 unplaced, 0 placed, 70 fixed
+Read in 70 nets
+Read in 2 special nets, 2 routed
+Read in 112 terminals
+2 nets selected.
+
+Begin power routing ...
+CPU time for VDD FollowPin 0 seconds
+CPU time for VSS FollowPin 0 seconds
+  Number of Core ports routed: 76
+  Number of Followpin connections: 38
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 2719.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 70 io pins ...
+ Updating DB with 0 via definition ...Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+
+route_special created 114 wires.
+ViaGen created 532 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+| metal1 |       114      |       NA       |
+|  via1  |       76       |        0       |
+|  via2  |       76       |        0       |
+|  via3  |       76       |        0       |
+|  via4  |       76       |        0       |
+|  via5  |       76       |        0       |
+|  via6  |       76       |        0       |
+|  via7  |       76       |        0       |
++--------+----------------+----------------+
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/data/processing_unit/floorplan/processing_unit_ng45.tcl
+@@file 6: check_connectivity -nets {VDD VSS} -type special -out_file ./reports/pg_connectivity.rpt
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Mon Dec 28 02:39:54 2026
+
+Design Name: processing_unit
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (72.5800, 71.9600)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+*** Checking Net VDD
+*** Checking Net VSS
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Mon Dec 28 02:39:54 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+@@file 7: check_drc -out_file ./reports/pg_drc.rpt
+#-check_same_via_cell true               # bool, default=false, user setting
+#-report ./reports/pg_drc.rpt            # string, default="", user setting
+ *** Starting Verify DRC (MEM: 1295.8) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+
+  Verification Complete : 0 Viols.
+
+ *** End Verify DRC (CPU: 0:00:00.0  ELAPSED TIME: 0.00  MEM: 256.1M) ***
+
+@@file 8: write_db ./db/DB.$::env(ENV_DESIGN).Floorplan.enc
+typ
+#% Begin save design ... (date=12/28 02:39:54, mem=1154.1M)
+% Begin Save ccopt configuration ... (date=12/28 02:39:54, mem=1154.2M)
+% End Save ccopt configuration ... (date=12/28 02:39:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1155.2M, current mem=1155.2M)
+% Begin Save netlist data ... (date=12/28 02:39:54, mem=1155.2M)
+Writing Binary DB to ./db/DB.processing_unit.Floorplan.enc/processing_unit.v.bin in single-threaded mode...
+% End Save netlist data ... (date=12/28 02:39:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1155.3M, current mem=1155.3M)
+Saving symbol-table file ...
+Saving congestion map file ./db/DB.processing_unit.Floorplan.enc/processing_unit.route.congmap.gz ...
+% Begin Save AAE data ... (date=12/28 02:39:54, mem=1155.4M)
+Saving AAE Data ...
+% End Save AAE data ... (date=12/28 02:39:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=1155.4M, current mem=1155.4M)
+Saving preference file ./db/DB.processing_unit.Floorplan.enc/gui.pref.tcl ...
+Saving mode setting ...
+Saving root attributes to be loaded post write_db ...
+Saving global file ...
+Saving root attributes to be loaded previous write_db ...
+% Begin Save floorplan data ... (date=12/28 02:39:56, mem=1159.8M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1159.9M, current mem=1159.9M)
+Saving PG file ./db/DB.processing_unit.Floorplan.enc/processing_unit.pg.gz, version#2, (Created by Innovus v21.14-s109_1 on Mon Dec 28 02:39:56 2026)
+*** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1296.5M) ***
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=12/28 02:39:56, mem=1160.0M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1160.0M, current mem=1160.0M)
+% Begin Save routing data ... (date=12/28 02:39:56, mem=1160.0M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1297.5M) ***
+% End Save routing data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1160.1M, current mem=1160.1M)
+Saving property file ./db/DB.processing_unit.Floorplan.enc/processing_unit.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1300.5M) ***
+Saving preRoute extracted patterns in file './db/DB.processing_unit.Floorplan.enc/processing_unit.techData.gz' ...
+Saving preRoute extraction data in directory './db/DB.processing_unit.Floorplan.enc/extraction/' ...
+% Begin Save power constraints data ... (date=12/28 02:39:56, mem=1160.7M)
+% End Save power constraints data ... (date=12/28 02:39:56, total cpu=0:00:00.0, real=0:00:00.0, peak res=1160.8M, current mem=1160.8M)
+typ
+typ
+typ
+Generated self-contained design DB.processing_unit.Floorplan.enc
+#% End save design ... (date=12/28 02:39:56, total cpu=0:00:01.3, real=0:00:02.0, peak res=1190.6M, current mem=1164.0M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+@file 9:
+@file 10: if {$::env(ENV_BATCH)} {
+@file 10: exit 
+
+*** Memory Usage v#1 (Current mem = 1328.801M, initial mem = 376.109M) ***
+*** Message Summary: 6 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:41.3, real=0:00:29.0, mem=1328.8M) ---

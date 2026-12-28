@@ -1,0 +1,25 @@
+RAIL ANALYSIS REPORT
+Generated Date: Mon Dec 28 02:53:04 2026
+Host Name: miet-cad-edu
+
+
+==============================
+
+==============================
+User: d.zavarnitsyn 
+Hostname: miet-cad-edu 
+Peak Memory: 0 Mbytes 
+Total CPU time: 00:00:12 
+Total Wall Clock time: 00:00:24 
+Exit status: Successful 
+State Directory: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.static/reports/static_rail/CORE_25C_avg_1 
+Units: Volt, Amp, Ohm, fF 
+
+
+==============================
+POWER NETS
+==============================
+Net Name: VSS
+Net Name: VDD
+Analysis Method: static 
+

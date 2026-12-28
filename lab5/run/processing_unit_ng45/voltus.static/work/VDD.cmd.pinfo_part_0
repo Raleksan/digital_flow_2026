@@ -1,0 +1,31 @@
+
+Begin Preparing Data for Parasitic Extraction
+.
+Dump of cell mapping and ignore
+Cell FILLCELL_X2 is ignored.
+Cell FILLCELL_X16 is ignored.
+Cell FILLCELL_X8 is ignored.
+Cell FILLCELL_X32 is ignored.
+Cell FILLCELL_X4 is ignored.
+Cell FILLCELL_X1 is ignored.
+
+Ended Preparing Data for Parasitic Extraction: (cpu=0:00:00, real=0:00:01, mem(process/total/peak)=187.91MB/6982.35MB/3407.10MB)
+
+Begin Parasitic Extraction
+
+Nets to Extract:
+VDD
+
+   0% at 02:52:52 12/28/2026 
+
+ 100% at 02:52:52 12/28/2026 
+
+Ended Parasitic Extraction: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=192.48MB/6982.36MB/3407.10MB)
+
+Hostname miet-cad-edu
+
+Wall clock 5.353196
+
+CPU time 0.474380
+
+Peak memory (process): 290762752

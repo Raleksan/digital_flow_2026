@@ -1,0 +1,13 @@
+DESIGN processing_unit
+TECHNOLOGY NanGate45
+DESIGN_DB /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc
+SPEF_FILE /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/out/processing_unit.typ.spef.gz
+PGV_LIBRARY /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.pgv/out/pgv/tech_pgv/techonly.cl
+ANALYSIS_VIEW typ
+RC_CORNER typ
+VOLTAGE 1.1
+TEMPERATURE 25
+INPUT_ACTIVITY 0.2
+ACTIVITY_PERIOD 10.0
+CLOCK_GATE_RATIO 0.5
+IR_DROP_FRACTION 0.02

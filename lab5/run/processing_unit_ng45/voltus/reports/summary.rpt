@@ -1,0 +1,30 @@
+Design: processing_unit
+TECHNOLOGY: NanGate45
+ANALYSIS_VIEW: typ
+RC_CORNER: typ
+VOLTAGE: 1.1
+TEMPERATURE: 25
+DESIGN_DB: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc
+SPEF_FILE: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/out/processing_unit.typ.spef.gz
+VDD source: vdd_bottom_left (7.0700, 7.0800) um on metal9
+VSS source: vss_top_right (69.5100, 68.8800) um on metal9
+
+static  CORE_25C_avg_1
+*	Power Units = 1mW
+Total Internal Power:        0.17512212 	   55.7913%
+Total Switching Power:       0.11069206 	   35.2648%
+Total Leakage Power:         0.02807386 	    8.9439%
+Total Power:                 0.31388803
+Worst cell (DIV): mul_18_31_g6033__2398
+VDD-VSS 1.09823 V, loss 1.77 mV (VDD drop 0.85 mV, VSS rise 0.92 mV)
+Cells below 1.07800 V: 0 / 666
+
+dynamic  CORE_25C_dynamic_1
+*	Power Units = 1mW
+Total Internal Power:        0.17508042 	   56.2014%
+Total Switching Power:       0.10836903 	   34.7868%
+Total Leakage Power:         0.02807386 	    9.0118%
+Total Power:                 0.31152330
+Worst cell (ELAPSE_EIV): result_reg\[6\]
+VDD-VSS 1.07445 V, loss 25.55 mV (VDD drop 9.92 mV, VSS rise 15.62 mV)
+Cells below 1.07800 V: 6 / 666

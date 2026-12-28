@@ -1,0 +1,1227 @@
+
+Cadence Voltus(TM) IC Power Integrity Solution.
+Copyright 2023 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.10-p001_1, built Wed Nov 29 19:09:55 PST 2023
+Options:	-stylus -log /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/logs/voltus_dynamic.log -init /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.voltus.dynamic.tcl 
+Date:		Mon Dec 28 02:53:25 2026
+Host:		miet-cad-edu (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (32cores*32cpus*Common KVM processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[02:53:25.357259] Configured Lic search path (23.02-s003): 5280@srv-eda-01:5280@srv-eda-05:1717@srv-eda-01
+
+		vtsxl	Voltus Power Integrity Solution XL	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+environment variable TMPDIR is '/tmp/ssv_tmpdir_3001_tQOiny'.
+#@ Processing -execute option
+@voltus 1> 
+#@ Processing -files option
+Sourcing tcl/tk file '/home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.voltus.dynamic.tcl' ...
+@voltus 1> source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.voltus.dynamic.tcl
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/flow.voltus.dynamic.tcl (pre)
+@file 1: set mode dynamic
+@file 2: source $::env(FLOW_DIR)/voltus_analysis.tcl
+#@ Begin verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/voltus_analysis.tcl (pre)
+@file 1: # Common operating point, source locations and activity for both analyses.
+@file 2: set kind [string toupper $mode]
+@file 3: set POWER_DIR $::env(VOLTUS_${kind}_POWER_DIR)
+@file 4: set RAIL_DIR $::env(VOLTUS_${kind}_RAIL_DIR)
+@file 5: set DESIGN_DB $::env(VOLTUS_DESIGN_DB)
+@file 6: set SPEF_FILE $::env(VOLTUS_SPEF_FILE)
+@file 7: set PGV_FILE $::env(VOLTUS_PGV_LIBRARY)
+@file 8: set ANALYSIS_VIEW $::env(VOLTUS_ANALYSIS_VIEW)
+@file 9: set RC_CORNER $::env(VOLTUS_RC_CORNER)
+@file 10: set VOLTAGE $::env(VOLTUS_VOLTAGE)
+@file 11: set TEMPERATURE $::env(VOLTUS_TEMPERATURE)
+@file 12: set POWER_NET $::env(VOLTUS_POWER_NET)
+@file 13: set GROUND_NET $::env(VOLTUS_GROUND_NET)
+@file 14:
+@file 15: file mkdir $POWER_DIR $RAIL_DIR
+@file 16: foreach input [list $DESIGN_DB $SPEF_FILE $PGV_FILE] {
+    if {![file readable $input]} { error "Missing Voltus input: $input" }
+}
+@file 19: # Reject pad edits after Innovus checked the routed conductors.
+@file 20: foreach net {VDD VSS} {
+    set path $::env(VOLTUS_${net}_PAD_FILE)
+    set saved [file join $::env(INNOVUS_IMPL_RUN_DIR) in [file tail $path]]
+    foreach src [list $path $saved] {
+        set fd [open $src r]
+        set contents($src) [read $fd]
+        close $fd
+    }
+    if {$contents($path) ne $contents($saved)} {
+        error "Source changed since innovus.impl: $path. Recheck the floorplan."
+    }
+}
+@file 32:
+@@file 33: read_db -physical_data $DESIGN_DB
+Set Default Input Pin Transition as 0.1 ps.
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Set Default Input Pin Transition as 0.1 ps.
+Set Using Default Delay Limit as 1000.
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+**WARN: (IMPSYC-6134):	Setting analysis mode to setup does not have any impact on timing analysis as simultaneous setup/hold mode analysis is on. Use '-late' option to report setup timing reports.
+**WARN: (IMPDBTCL-321):	The attribute 'timing_enable_separate_device_slew_effect_sensitivities' still works but will be obsolete in a future major release. You should remove it from your script before the next major release to avoid errors.
+Loading design 'processing_unit' saved by 'Innovus' '21.14-s109_1' on 'Mon Dec 28 02:42:25 2026'.
+Number of views requested 1 are allowed with the current licenses... continuing with set_analysis_view.
+Reading typ timing library '/home/d.zavarnitsyn/digital_flow_2026/PDK/NanGate45/lib/NangateOpenCellLibrary_typical.lib' ...
+Read 135 cells in library 'NangateOpenCellLibrary' 
+typ
+typ
+
+Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/libs/lef/NangateOpenCellLibrary.tech.lef ...
+
+Loading LEF file /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/libs/lef/NangateOpenCellLibrary.macro.mod.lef ...
+Set DBUPerIGU to M2 pitch 380.
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+Loading view definition file from /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/viewDefinition.tcl
+#% Begin Load netlist data ... (date=12/28 02:53:48, mem=1474.5M)
+*** Begin netlist parsing (mem=1577.8M) ***
+**WARN: (IMPVL-159):	Pin 'Z' of cell 'LOGIC1_X1' is defined in LEF but not in the timing library.
+**WARN: (IMPVL-159):	Pin 'Z' of cell 'LOGIC0_X1' is defined in LEF but not in the timing library.
+Reading verilogBinary netlist '/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit.v.bin'
+
+*** Memory Usage v#1 (Current mem = 1741.820M, initial mem = 803.562M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1741.8M) ***
+#% End Load netlist data ... (date=12/28 02:53:48, total cpu=0:00:00.6, real=0:00:00.0, peak res=1577.0M, current mem=1568.9M)
+Set top cell to processing_unit.
+**WARN: (IMPTS-124):	Timing library description of pin 'Z' is missing from cell 'LOGIC1_X1' in timing library 'NangateOpenCellLibrary'.
+**WARN: (IMPTS-124):	Timing library description of pin 'Z' is missing from cell 'LOGIC0_X1' in timing library 'NangateOpenCellLibrary'.
+Building hierarchical netlist for Cell processing_unit ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 136 modules.
+** info: there are 666 stdCell insts.
+** info: there are 0 insts with no signal pins.
+
+*** Memory Usage v#1 (Current mem = 2106.824M, initial mem = 803.562M) ***
+*info: set bottom ioPad orient R0
+Start create_tracks
+Generated pitch 1.68 in metal10 is different from 1.6 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.8 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal7 is different from 0.8 defined in technology file in preferred direction.
+Set Default Input Pin Transition as 0.1 ps.
+Loading preference file /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/gui.pref.tcl ...
+**WARN: (UI-156):	preference name 'MinFPModuleSize' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'MinFlightLineWidth' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'MaxFlightLineNetTerms' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'LevelFlight' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DirectionSink' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DirectionSource' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ShowNumberBlockConnection' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'StrecthRestriction' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'StretchRectilinear' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'MoveRestriction' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DisplayRelFPlan' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'LegalizeMacro' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DisplayFPlanFlightLine' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'DisplayPinName' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ExclusiveFlight' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ShowToUnplace' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'FlightLineInMove' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ShowConnectionInOutNumber' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'ConnectionColorType' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (UI-156):	preference name 'OnlyBundleNetFlight' is not supported in Voltus IC Power Integrity Solution.
+**WARN: (EMS-27):	Message (UI-156) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+##  Process: 45            (User Set)               
+##     Node: (not set)                           
+
+##  Check design process and node:  
+##  Design tech node is not set.
+
+**WARN: (IMPSYC-6134):	Setting analysis mode to setup does not have any impact on timing analysis as simultaneous setup/hold mode analysis is on. Use '-late' option to report setup timing reports.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+**WARN: (IMPTCM-77):	Option "-drouteStartIteration" for command setNanoRouteMode is obsolete and will be removed in a future release. The obsolete option still works in this release but to avoid this warning and to ensure compatibility with future releases, remove the obsolete option from your script.
+Change floorplan default-technical-site to 'FreePDK45_38x28_10R_NP_162NW_34O'.
+siFlow : Timing analysis mode is single, using late cdB files
+Total number of combinational cells: 93
+Total number of sequential cells: 29
+Total number of tristate cells: 6
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 7
+List of usable buffers: BUF_X1 BUF_X2 BUF_X4 BUF_X8/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/mmmc/modes/func/func.sdc
+ BUF_X16 BUF_X32 CLKBUF_X1 CLKBUF_X2 CLKBUF_X3
+Total number of usable buffers: 9
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: INV_X1 INV_X2 INV_X4 INV_X8 INV_X16 INV_X32
+Total number of usable inverters: 6
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells:
+Total number of identified usable delay cells: 0
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+No delay cells were detected in the set of buffers. Buffers will be used to fix hold violations.
+Reading floorplan file - /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit.fp.gz (mem = 2367.1M).
+#% Begin Load floorplan data ... (date=12/28 02:53:49, mem=2149.1M)
+*info: reset 878 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 145160 143920)
+Start create_tracks
+Generated pitch 1.68 in metal10 is different from 1.6 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal8 is different from 0.8 defined in technology file in preferred direction.
+Generated pitch 0.84 in metal7 is different from 0.8 defined in technology file in preferred direction.
+ ... processed partition successfully.
+Reading binary special route file /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit.fp.spr.gz (Created by Innovus v21.14-s109_1 on Mon Dec 28 02:42:24 2026, version: 1)
+Convert 0 swires and 0 svias from compressed groups
+12 swires and 22 svias were compressed
+12 swires and 22 svias were decompressed from small or sparse groups
+Ending "Read special route file" (total cpu=0:00:00.0, real=0:00:00.0, peak res=2150.0M, current mem=2150.0M)
+There are 1 nets with weight being set
+There are 1 nets with bottomPreferredRoutingLayer being set
+There are 1 nets with avoidDetour being set
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Delete all existing relative floorplan constraints.
+#% End Load floorplan data ... (date=12/28 02:53:50, total cpu=0:00:00.1, real=0:00:01.0, peak res=2162.3M, current mem=2162.3M)
+#% Begin Load SymbolTable ... (date=12/28 02:53:50, mem=2162.3M)
+#% End Load SymbolTable ... (date=12/28 02:53:50, total cpu=0:00:00.0, real=0:00:00.0, peak res=2162.5M, current mem=2162.5M)
+Loading place ...
+#% Begin Load placement data ... (date=12/28 02:53:50, mem=2162.5M)
+Reading placement file - /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v21.14-s109_1 on Mon Dec 28 02:42:24 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** applyConnectGlobalNets disabled.
+*** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=2383.1M) ***
+Total net length = 8.002e+03 (4.942e+03 3.060e+03) (ext = 3.067e+03)
+#% End Load placement data ... (date=12/28 02:53:50, total cpu=0:00:00.0, real=0:00:00.0, peak res=2163.1M, current mem=2163.0M)
+Reading PG file /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit.pg.gz, version#2, (Created by Innovus v21.14-s109_1 on       Mon Dec 28 02:42:24 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2380.1M) ***
+#% Begin Load routing data ... (date=12/28 02:53:50, mem=2163.1M)
+Reading routing file - /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit.route.gz.
+Reading Innovus routing data (Created by Innovus v21.14-s109_1 on Mon Dec 28 02:42:24 2026 Format: 20.1) ...
+*** Total 878 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2380.1M) ***
+#% End Load routing data ... (date=12/28 02:53:50, total cpu=0:00:00.0, real=0:00:00.0, peak res=2165.4M, current mem=2164.5M)
+Reading property file /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2383.1M) ***
+typ
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Warning: setOptMode is ignored by Voltus IC Power Integrity Solution.
+Loading preRoute extraction data from directory '/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/extraction/' ...
+Extraction setup Started for TopCell processing_unit 
+Summary of Active RC-Corners : 
+ 
+ Analysis View: typ
+    RC-Corner Name        : typ
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/libs/mmmc/typ/NG45.tch'
+Initializing multi-corner resistance tables ...
+#% Begin Load power constraints ... (date=12/28 02:53:50, mem=2166.0M)
+source /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/processing_unit_power_constraints.tcl
+'set_default_switching_activity' finished successfully.
+#% End Load power constraints ... (date=12/28 02:53:50, total cpu=0:00:00.0, real=0:00:00.0, peak res=2173.2M, current mem=2173.2M)
+typ
+#% Begin load AAE data ... (date=12/28 02:53:50, mem=2187.8M)
+AAE DB initialization (MEM=2428.63 CPU=0:00:00.0 REAL=0:00:00.0) 
+**WARN: (IMPESI-641):	Restoring an older version: 8, of persistent AaeDB using a newer version: 9, code is not recommended.
+#% End load AAE data ... (date=12/28 02:53:51, total cpu=0:00:00.6, real=0:00:01.0, peak res=2193.1M, current mem=2193.1M)
+Restoring CCOpt config...
+  Extracting original clock gating for clk...
+    clock_tree clk contains 33 sinks and 0 clock gates.
+  Extracting original clock gating for clk done.
+  The skew group clk/func was created. It contains 33 sinks and 1 sources.
+  The skew group clk/func was created. It contains 33 sinks and 1 sources.
+Restoring CCOpt config done.
+**WARN: (IMPCTE-107):	The following globals have been obsoleted since version . They will be removed in the next release. 
+timing_enable_separate_device_slew_effect_sensitivities
+Ending "read_design" (total cpu=0:00:04.4, real=0:00:05.0, peak res=2218.3M, current mem=2197.2M)
+@@file 34: read_spef -rc_corner $RC_CORNER -decoupled $SPEF_FILE
+
+SPEF files for RC Corner typ:
+Top-level spef file '/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/out/processing_unit.typ.spef.gz'.
+Start spef parsing (MEM=2428.63).
+SPEF file /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/out/processing_unit.typ.spef.gz.
+Number of Resistors     : 3982
+Number of Ground Caps   : 4461
+Number of Coupling Caps : 0
+
+End spef parsing (MEM=2439.63 CPU=0:00:00.1 REAL=0:00:00.0).
+33 nets are missing in SPEF file. The names of these nets are saved in ./typ.missing_nets.rpt.
+@file 35: set_power_rail $POWER_NET -power -voltage $VOLTAGE -force
+**WARN: (UI-636):	The set_power_rail command is found after the read_spef command. All power supplies must be set prior to reading in the SPEF. This might cause issues while saving/restoring RCDB or subsequent stability issues. Correct the Tcl file and re-run.
+*INFO: createPowerSupply VDD  -power -voltage 1.100
+@file 36: set_power_rail $GROUND_NET -ground
+**WARN: (UI-636):	The set_power_rail command is found after the read_spef command. All power supplies must be set prior to reading in the SPEF. This might cause issues while saving/restoring RCDB or subsequent stability issues. Correct the Tcl file and re-run.
+*INFO: createPowerSupply VSS -ground -voltage 0.000
+@file 37:
+@@file 38: set_db power_view $ANALYSIS_VIEW
+** WARN:  (VOLTUS_POWR-3212): The 'set_power_analysis_mode -leakage_power_view |-dynamic_power_view|-analysis_view' will be obsolete in 18.20 release. Use 'set_analysis_view -leakage <> | -dynamic <>' to set leakage and dynamic power views.
+
+@file 39: if {$mode eq "dynamic"} {
+@@file 40: set_db power_method dynamic_vectorless
+@@file 41: set_db power_disable_static false
+@file 42: set rail_options {-save_voltage_waveforms true -write_movies false}
+@file 43: }
+@@file 47: set_db power_write_static_currents true
+@@file 48: set_db power_write_db true
+@@file 49: set_db power_db_name ${mode}_power.db
+@@file 50: set_db power_grid_libraries [list $PGV_FILE]
+@@file 51: set_power_output_dir $POWER_DIR
+@file 52:
+@file 53: # clk is defined in the SDC. Keep the active-low synchronous reset inactive.
+@@file 54: set_default_switching_activity -reset
+@@file 55: set_switching_activity -reset
+@@file 56: set_default_switching_activity \
+    -input_activity $::env(VOLTUS_INPUT_ACTIVITY) \
+    -period $::env(VOLTUS_ACTIVITY_PERIOD) \
+    -clock_gates_output_ratio $::env(VOLTUS_CLOCK_GATE_RATIO)
+** INFO:  (VOLTUS_POWR-3229): Using user defined default frequency 100MHz for power calculation.
+
+'set_default_switching_activity' finished successfully.
+@file 60: if {$::env(ENV_DESIGN) eq "processing_unit"} {
+@@file 61: set_switching_activity -input_port rst_n -activity 0.0 -duty 1.0
+'set_switching_activity' finished successfully.
+@file 62: }
+@@file 63: propagate_activity
+AAE_INFO: opIsDesignInPostRouteState() is 1
+**ERROR: (IMPESI-4001):	CTE single analysis mode does not support SI analysis. It continues with -siAware false.
+#################################################################################
+# Design Name: processing_unit
+# Design Mode: 45nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2269.72)
+End delay calculation. (MEM=2323.31 CPU=0:00:00.3 REAL=0:00:00.0)
+/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/mmmc/modes/func/func.sdc
+End delay calculation (fullDC). (MEM=2322.68 CPU=0:00:00.3 REAL=0:00:01.0)
+clk(100MHz) CK: assigning clock clk to net clk
+
+Starting Levelizing
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT)
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 10%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 20%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 30%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 40%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 50%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 60%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 70%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 80%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 90%
+
+Finished Levelizing
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT)
+
+Starting Activity Propagation
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT)
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 10%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 20%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 30%
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT): 40%
+
+Finished Activity Propagation
+2026-Dec-28 02:53:53 (2026-Dec-27 23:53:53 GMT)
+@file 64: if {$mode eq "dynamic"} {
+@@file 65: set_dynamic_power_simulation -reset
+@@file 66: set_dynamic_power_simulation -resolution $::env(VOLTUS_TIME_RESOLUTION)
+@file 67: }
+@file 68:
+@file 69: # Invalidate the previous state selection before overwriting the power DB.
+@file 70: set marker [file join $POWER_DIR rail_state.txt]
+@file 71: close [open $marker w]
+@file 72: set fd [open $POWER_DIR/conditions.txt w]
+@file 73: puts $fd [list DESIGN $::env(ENV_DESIGN)]
+@file 74: puts $fd [list TECHNOLOGY $::env(TECHNOLOGY)]
+@file 75: foreach setting {DESIGN_DB SPEF_FILE PGV_LIBRARY ANALYSIS_VIEW RC_CORNER VOLTAGE TEMPERATURE
+                 INPUT_ACTIVITY ACTIVITY_PERIOD CLOCK_GATE_RATIO IR_DROP_FRACTION} {
+    puts $fd [list $setting $::env(VOLTUS_$setting)]
+}
+@file 79: foreach net {VDD VSS} {
+    set path $::env(VOLTUS_${net}_PAD_FILE)
+    file copy -force $path $POWER_DIR
+}
+@file 83: close $fd
+@@file 84: report_power -out_file ${mode}.rpt
+env CDS_WORKAREA is set to /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+           1.1V	    VDD
+** INFO:  (VOLTUS_POWR-3201): No DEF file specified by the user, translating from Verilog or DB.
+
+
+
+
+Started Power Analysis at 02:53:52 12/28/2026
+
+
+Begin Processing Timing Library for Power Calculation
+/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/db/DB.processing_unit.Route.enc/libs/mmmc/NangateOpenCellLibrary_typical.lib
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=95.73MB/5314.57MB/2416.12MB)
+
+
+Begin Loading PGV Libraries for Power Calculation
+/home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.pgv/out/pgv/tech_pgv/techonly.cl
+Ended Loading PGV Libraries for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=96.88MB/5314.57MB/2417.25MB)
+
+
+Begin Processing Netlist for Power Calculation
+** INFO:  (VOLTUS_POWR-3013): Loading DEF file "/tmp/ssv_tmpdir_3001_tQOiny/eps_out_3001.def.gz".
+
+
+  Netlist Statistics:
+    Cell         :  135
+    Instance     :  666
+    Decap/Filler :  0
+    Net          :  878
+    Port         :  70
+
+Ended Processing Netlist for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=610.15MB/6852.99MB/2930.53MB)
+
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+
+Rail status:
+  1.1V    VDD
+  0V    VSS
+  
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=610.49MB/6852.99MB/2930.87MB)
+
+
+Begin Processing Signal Net Parasitic for Power Calculation
+
+  SPEF    : /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/out/processing_unit.typ.spef.gz
+    Name matched: 843/843
+    Annotation coverage for this file      : 843/876 (96.2329%)
+
+Ended Processing Signal Net Parasitic for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=610.61MB/6852.99MB/2930.98MB)
+Begin Processing Timing Window Data for Power Calculation
+   clk(100MHz) 
+
+  Timing Window Statistics:
+    File name                                           : design.twf.gz
+    Generator                                           : Voltus IC Power Integrity Solution
+    Block of current design (read_twf -scope)           : ""
+    Remove hierarchy from TWF (read_twf -strip_prefix)  : ""
+    Waveform definitions parsed                         : 1
+    Clock roots assigned/parsed                         : 1/1 (100%)
+    Timing windows assigned/parsed                      : 1754/1754 (100%)
+    Nets with timing windows/Nets in design             : 876/876 (100%)
+    Constants assigned/parsed                           : 0/0 (0%)
+    Nets with constants/Nets in design                  : 0/876 (0%)
+    External loads assigned/parsed                      : 0/0 (0%)
+    Slews assigned/parsed                               : 1756/1756 (100%)
+    Nets with slew/Nets in design                       : 876/876 (100%)
+    Slew range                                          : 5e-12s - 2.9e-10s
+
+
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=610.93MB/6855.00MB/2931.32MB)
+
+
+Begin Processing VCD Vectors
+Ended Processing VCD Vectors: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=610.99MB/6855.00MB/2931.36MB)
+
+
+Begin Processing FSDB Vectors
+Ended Processing FSDB Vectors: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=611.00MB/6855.00MB/2931.37MB)
+
+
+Begin Processing User Attributes
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=611.01MB/6855.00MB/2931.40MB)
+
+
+Begin Processing Signal Activity
+
+Starting Levelizing
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT)
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 10%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 20%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 30%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 40%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 50%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 60%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 70%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 80%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 90%
+
+Finished Levelizing
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT)
+
+Starting Activity Propagation
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT)
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 10%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 20%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 30%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 40%
+
+Finished Activity Propagation
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT)
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=611.27MB/6855.00MB/2931.64MB)
+
+
+Begin Power Analysis
+  ----------------------------------------------------------
+  # of cell(s) missing both power/leakage table: 0
+  # of cell(s) missing power table: 5
+  # of cell(s) missing leakage table: 5
+  ----------------------------------------------------------
+  CellName                                  Missing Table(s)
+  FILLCELL_X1                               internal power, leakage power, 
+  FILLCELL_X16                              internal power, leakage power, 
+  FILLCELL_X32                              internal power, leakage power, 
+  FILLCELL_X4                               internal power, leakage power, 
+  FILLCELL_X8                               internal power, leakage power, 
+  
+
+
+Starting Calculating power
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT)
+ ... Calculating switching power
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 10%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 20%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 30%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 40%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 50%
+ ... Calculating internal and leakage power
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 60%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 70%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 80%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 90%
+
+Finished Calculating power
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT)
+  # of MSMV cell(s) missing power_level: 0
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=611.88MB/6855.00MB/2932.30MB)
+Begin Processing set_power stats
+Ended Processing set_power stats: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=611.96MB/6855.00MB/2932.33MB)
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=611.96MB/6855.00MB/2932.33MB)
+
+
+Begin Writing Current Files
+  CPU              : 1
+  Simulation Period: 20ns
+  Step Size        : 50ps
+
+
+Scheduling events using timing window information
+
+
+
+Starting Writing current file while scheduling
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT)
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 10%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 20%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 30%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 40%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 50%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 60%
+2026-Dec-28 02:53:56 (2026-Dec-27 23:53:56 GMT): 70%
+2026-Dec-28 02:53:57 (2026-Dec-27 23:53:57 GMT): 80%
+2026-Dec-28 02:53:57 (2026-Dec-27 23:53:57 GMT): 90%
+
+Finished Writing current file while scheduling
+2026-Dec-28 02:53:57 (2026-Dec-27 23:53:57 GMT)
+Ended Writing Current Files: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=612.76MB/6855.00MB/2933.13MB)
+
+
+Power Analysis Statistics:
+  Warning messages: 0
+  Error messages: 0
+
+
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.17508042 	   56.2014%
+Total Switching Power:       0.10836903 	   34.7868%
+Total Leakage Power:         0.02807386 	    9.0118%
+Total Power:                 0.31152330
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=613.07MB/6855.00MB/2933.47MB)
+
+
+Begin Creating Binary Database
+Ended Creating Binary Database: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=1129.22MB/8393.42MB/3449.59MB)
+Finished Power Analysis at 02:53:57 12/28/2026 (cpu=0:00:01, real=0:00:05, peak mem=3449.59MB)
+Current Voltus IC Power Integrity Solution resource usage: (total cpu=0:00:45, real=0:00:34, mem=3449.59MB)
+
+
+
+Exit code 0.
+Voltus Power Analysis exited successfully.
+@file 85:
+@@file 86: set_rail_analysis_config -method $mode -accuracy xd \
+    -analysis_view $ANALYSIS_VIEW -temperature $TEMPERATURE \
+    -power_grid_libraries [list $PGV_FILE] {*}$rail_options
+typ
+**WARN: (VOLTUS-1007):	The distributed processing (DP) mode will be made obsolete in a future release and it is recommended to use the Extensively Parallel (XP) mode. The obsolete DP mode still works in this release, but to avoid this warning and to ensure compatibility with future releases, update your scripts to use the set_rail_analysis_mode -enable_xp true..
+typ
+**WARN: (VOLTUS-1179):	Settings of all PG nets have been reset to default due to change in the analysis view using set_rail_analysis_mode. Re-run set_pg_nets to set threshold values based on design requirements.
+@@file 89: set_pg_nets -net $POWER_NET -voltage $VOLTAGE
+@@file 90: set_pg_nets -net $GROUND_NET -voltage 0.0
+@@file 91: set_rail_analysis_domain -domain_name CORE \
+    -power_nets $POWER_NET -ground_nets $GROUND_NET \
+    -threshold $::env(VOLTUS_IR_DROP_FRACTION)
+@file 94:
+@@file 95: set_power_pads -reset
+@@file 96: set_power_pads -net $POWER_NET -format xy -file $::env(VOLTUS_VDD_PAD_FILE)
+@@file 97: set_power_pads -net $GROUND_NET -format xy -file $::env(VOLTUS_VSS_PAD_FILE)
+@file 98:
+@file 99: set currents [list $POWER_DIR/${mode}_${POWER_NET}.ptiavg $POWER_DIR/${mode}_${GROUND_NET}.ptiavg]
+@file 100: foreach input $currents {
+    if {![file exists $input]} { error "Missing $mode current data: $input" }
+}
+@@file 103: set_power_data -reset
+@@file 104: set_power_data -format current $currents
+@file 105:
+@file 106: # Keep the exact new state even on repeated runs (e.g. _9 followed by _10).
+@file 107: set previous [glob -nocomplain -types d -directory $RAIL_DIR CORE_*]
+@@file 108: report_rail -output_dir $RAIL_DIR -type domain CORE
+Both domain threshold and net threshold of associated nets have been specified for domain CORE. Net threshold will be used.
+
+
+Started Rail Analysis at 02:54:06 12/28/2026
+
+
+Multi-CPU Configuration:
+	#CPU: 1
+	Mode: local
+	Host: miet-cad-edu
+
+
+
+Running OCI  extraction for /tmp/ssv_tmpdir_3001_tQOiny/eps_out_3001.def.gz ...
+
+INFO: Ignoring filler cells during extraction.
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Preparing Data for Parasitic Extraction
+Number of cell instances that miss model definition from library (.cl): 5
+Please see ./work/missingLibModelCell.out for model names. Those cells will be ignored in analysis.
+Extracting following DFM effects:
+MetalFill        : n/a
+WEE Effects      : n/a
+Erosion Effects  : n/a
+T/B Enlargements : n/a
+R(w) Effects     : n/a
+R(w,s) Effects   : n/a
+R(sw,st) Effects : n/a
+TC(w) Effects    : n/a
+Some effects indicate n/a because of non-availability of relevant input data (or) requested to be off.
+Ended Preparing Data for Parasitic Extraction: (cpu=0:00:01, real=0:00:00, mem(process/total/peak)=19.34MB/6735.34MB/3449.59MB)
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Parasitic Extraction
+Extracting Progress:
+    0% at 02:54:08 12/28/2026
+   50% at 02:54:13 12/28/2026
+  100% at 02:54:19 12/28/2026
+Ended Parasitic Extraction: (cpu=0:00:01, real=0:00:10, mem(process/total/peak)=7.86MB/5181.91MB/3449.59MB)
+
+
+Analyze Rail Settings:
+	Temp directory: /tmp/ssv_tmpdir_3001_tQOiny
+	Output directory: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail
+	Run directory: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/
+
+
+Invoking: "/local/tools/cadence/SSV/23.10.000/tools.lnx86/ssvtools/bin/64bit/voltus_rail_smg -cmd /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/voltus_rail_smg.VSS.cmd -l /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/voltus_rail_smg.VSS.log" ...
+Begin Merging power grid
+Tech reference temperature: 25
+Target temperature: 25
+
+Grid Statistics of Net VSS:
+- NODE
+  Total node: 1112
+    Top Level grid node: 1112
+      Top level interface node: 666
+    Missing interface node: 0
+    Cell internal node: 0
+- ELEM
+  Total element: 1131
+    Top Level grid element: 1131
+    Cell internal element: 0
+- INST
+  Instance logically connected: 666
+    Tech: 666
+    StdCell: 0
+    Macro:
+      Early: 0
+      IR: 0
+      EM: 0
+    Current Region:  0
+  Dropped instance due to missing/incomplete cell library: 0
+- TAP
+  Total tap: 666
+
+Ended Merging power grid: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=26.99MB/5175.70MB/3449.59MB)
+Invoking: "/local/tools/cadence/SSV/23.10.000/tools.lnx86/ssvtools/bin/64bit/voltus_rail_smg -cmd /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/voltus_rail_smg.VDD.cmd -l /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/voltus_rail_smg.VDD.log" ...
+Begin Merging power grid
+Tech reference temperature: 25
+Target temperature: 25
+
+Grid Statistics of Net VDD:
+- NODE
+  Total node: 1162
+    Top Level grid node: 1162
+      Top level interface node: 666
+    Missing interface node: 0
+    Cell internal node: 0
+- ELEM
+  Total element: 1181
+    Top Level grid element: 1181
+    Cell internal element: 0
+- INST
+  Instance logically connected: 666
+    Tech: 666
+    StdCell: 0
+    Macro:
+      Early: 0
+      IR: 0
+      EM: 0
+    Current Region:  0
+  Dropped instance due to missing/incomplete cell library: 0
+- TAP
+  Total tap: 666
+
+Ended Merging power grid: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=27.00MB/5175.70MB/3449.59MB)
+
+Begin Preparing Data for Rail Analysis
+
+Net VSS
+  Power Pin Location File: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/out/VSS.pp
+  # Voltage Source Added/Total (%): 1/1 (100.00%)
+
+  Power Database: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/out/dynamic_power/dynamic_VSS.ptiavg
+  # Current Taps Matched/Total (%): 666/666 (100.00%)
+  # Instances Matched: 666
+
+Net VDD
+  Power Pin Location File: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/innovus_impl/out/VDD.pp
+  # Voltage Source Added/Total (%): 1/1 (100.00%)
+
+  Power Database: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/out/dynamic_power/dynamic_VDD.ptiavg
+  # Current Taps Matched/Total (%): 666/666 (100.00%)
+  # Instances Matched: 666
+
+Begin PowerGrid Integrity Analysis
+
+Begin Redistribute Disconnected Cap
+Ended Redistribute Disconnected Cap: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=87.62MB/6651.06MB/3449.59MB)
+
+Ended PowerGrid Integrity Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=87.82MB/6651.06MB/3449.59MB)
+
+Ended Preparing Data for Rail Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=87.26MB/6651.06MB/3449.59MB)
+
+
+Begin Steady-State Analysis
+Ended Steady-State Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=92.46MB/6845.17MB/3449.59MB)
+
+** WARN: (VOLTUS_RAIL-5063): The following cells are not tagged as filler
+cell and is missing intrinsic capacitance.  Check the cell library by
+running "check_power_library -report_file <file> <cell_library>" to examine
+its content. Recharacterize this cell for more accurate IR Drop results. 
+  AND2_X1, AND2_X2, AOI221_X1, AOI222_X1, AOI22_X1, CLKBUF_X1, DFF_X1,
+FA_X1, HA_X1, INV_X1, MUX2_X1, NAND2_X1, NAND3_X1, NOR2_X1, NOR2_X2,
+NOR3_X1, OAI21_X1, OAI22_X1, OAI33_X1, OR3_X1, XNOR2_X1, XOR2_X1 
+
+Begin Dynamic Rail Simulation
+  Start Time: 0s
+  End Time: 2e-08s
+  Steps: 400
+  Resolution: 5e-11s
+    0% at 02:54:20 12/28/26 
+   10% at 02:54:20 12/28/26 
+   20% at 02:54:20 12/28/26 
+   30% at 02:54:20 12/28/26 
+   40% at 02:54:20 12/28/26 
+   50% at 02:54:20 12/28/26 
+   60% at 02:54:21 12/28/26 
+   70% at 02:54:21 12/28/26 
+   80% at 02:54:21 12/28/26 
+   90% at 02:54:21 12/28/26 
+  100% at 02:54:21 12/28/26 
+Ended Dynamic Rail Simulation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=104.55MB/6846.15MB/3449.59MB)
+
+Begin Report Generation
+
+
+Net VSS:
+
+
+Begin Preparing Database for Report Generation
+
+Circuit profile:
+                                                      Current    Voltage
+Layer Name                       Nodes   Resistors    Sources    Sources
+----- --------------------  ----------  ----------  ---------  ---------
+0     metal9                         6           4          0          1
+1     via8                           0           4          0          0
+2     metal8                        44          42          0          0
+3     via7                           0          38          0          0
+4     metal7                        38           0          0          0
+5     via6                           0          38          0          0
+6     metal6                        38           0          0          0
+7     via5                           0          38          0          0
+8     metal5                        38           0          0          0
+9     via4                           0          38          0          0
+10    metal4                        38           0          0          0
+11    via3                           0          38          0          0
+12    metal3                        38           0          0          0
+13    via2                           0          38          0          0
+14    metal2                        38           0          0          0
+15    via1                           0          38          0          0
+16    metal1                       834         815        651          0
+                            ----------  ----------  ---------  ---------
+17    Circuit total               1113        1131        651          1
+Ended Preparing Database for Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=584.55MB/7103.36MB/3449.59MB)
+
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=584.59MB/7103.36MB/3449.59MB)
+
+Begin IR Drop (Linear) Report Generation
+  Voltage: 0
+  Threshold: 0.011
+  Minimum, Average, Maximum IR Drop: 0.000V, 4.912mV, 15.620mV
+    Range 1(  13.668mV  -    15.622mV ):        15 (  1.35%)
+    Range 2(  11.715mV  -    13.668mV ):         6 (  0.54%)
+    Range 3(   9.763mV  -    11.715mV ):        34 (  3.06%)
+    Range 4(   7.810mV  -     9.763mV ):        82 (  7.37%)
+    Range 5(   5.858mV  -     7.810mV ):       146 ( 13.13%)
+    Range 6(   3.905mV  -     5.858mV ):       387 ( 34.80%)
+    Range 7(   1.953mV  -     3.905mV ):       404 ( 36.33%)
+    Range 8(    0.000V  -     1.953mV ):        38 (  3.42%)
+    Layer with maximum IR Drop:  metal1
+      metal9: 0.003178 [0 - 0.003178]
+      metal8: 0.0026516 [0.00059692 - 0.0032485]
+      metal7: 0.0021199 [0.0012251 - 0.003345]
+      metal6: 0.0022244 [0.0012266 - 0.003451]
+      metal5: 0.0023139 [0.0012279 - 0.0035418]
+      metal4: 0.0024034 [0.0012291 - 0.0036326]
+      metal3: 0.0024905 [0.0012304 - 0.0037208]
+      metal2: 0.0025708 [0.0012315 - 0.0038023]
+      metal1: 0.014388 [0.0012326 - 0.01562]
+  Worst case interval: 200
+  IR Report: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/VSS.main.rpt
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/ir_linear.gif
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=630.10MB/7103.36MB/3449.59MB)
+
+
+Begin IR Drop (Limit) Report Generation
+  Voltage: 0
+  Threshold: 0.011
+  Minimum, Average, Maximum IR Drop: 0.000V, 4.912mV, 15.620mV
+    Range 1(  11.000mV  -    15.622mV ):        25 (  2.25%)
+    Range 2(  10.083mV  -    11.000mV ):        18 (  1.62%)
+    Range 3(   9.167mV  -    10.083mV ):        37 (  3.33%)
+    Range 4(   8.250mV  -     9.167mV ):        40 (  3.60%)
+    Range 5(   7.333mV  -     8.250mV ):        35 (  3.15%)
+    Range 6(   6.417mV  -     7.333mV ):        63 (  5.67%)
+    Range 7(   5.500mV  -     6.417mV ):       104 (  9.35%)
+    Range 8(  -1.000uV  -     5.500mV ):       790 ( 71.04%)
+    Layer with maximum IR Drop:  metal1
+      metal9: 0.003178 [0 - 0.003178]
+      metal8: 0.0026516 [0.00059692 - 0.0032485]
+      metal7: 0.0021199 [0.0012251 - 0.003345]
+      metal6: 0.0022244 [0.0012266 - 0.003451]
+      metal5: 0.0023139 [0.0012279 - 0.0035418]
+      metal4: 0.0024034 [0.0012291 - 0.0036326]
+      metal3: 0.0024905 [0.0012304 - 0.0037208]
+      metal2: 0.0025708 [0.0012315 - 0.0038023]
+      metal1: 0.014388 [0.0012326 - 0.01562]
+  Worst case interval: 200
+  IR Report: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/VSS.main.rpt
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/ir_limit.gif
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=632.47MB/7103.36MB/3449.59MB)
+
+
+Begin Tap Current Report Generation
+  Minimum, Average, Maximum Tap Current: -0.128mA, -12.590uA, -1.385uA
+  Total Current: -8.196mA
+    Range 1(  -1.000GA  -    -1.000mA ):         0 (  0.00%)
+    Range 2(  -1.000mA  -  -100.000uA ):        23 (  3.53%)
+    Range 3(-100.000uA  -   -10.000uA ):       166 ( 25.50%)
+    Range 4( -10.000uA  -    -1.000uA ):       462 ( 70.97%)
+    Range 5(  -1.000uA  -  -100.000nA ):         0 (  0.00%)
+    Range 6(-100.000nA  -   -10.000nA ):         0 (  0.00%)
+    Range 7( -10.000nA  -    -1.000nA ):         0 (  0.00%)
+    Range 8(  -1.000nA  -      0.000A ):         0 (  0.00%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/tc.gif
+Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=632.61MB/7103.36MB/3449.59MB)
+
+
+Begin Instance Based IR Drop Report Generation
+  Minimum, Average, Maximum Instance Based IR Drop: 2.919mV, 5.946mV, 15.620mV
+    Range 1(  11.000mV  -    15.622mV ):        23 (  3.53%)
+    Range 2(  10.083mV  -    11.000mV ):        15 (  2.30%)
+    Range 3(   9.167mV  -    10.083mV ):        33 (  5.07%)
+    Range 4(   8.250mV  -     9.167mV ):        34 (  5.22%)
+    Range 5(   7.333mV  -     8.250mV ):        35 (  5.38%)
+    Range 6(   6.417mV  -     7.333mV ):        59 (  9.06%)
+    Range 7(   5.500mV  -     6.417mV ):        83 ( 12.75%)
+    Range 8(  -1.000uV  -     5.500mV ):       369 ( 56.68%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/iv.gif
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=632.73MB/7103.36MB/3449.59MB)
+
+
+Begin Effective Instance Voltage Report Generation
+Ended Effective Instance Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=632.73MB/7103.36MB/3449.59MB)
+
+
+Begin Voltage Source Current Report Generation
+  Minimum, Average, Maximum Voltage Source Current: 3.503mA, 3.503mA, 3.503mA
+  Total Current: 3.503mA
+    Range 1(   3.503mA  -     3.504mA ):         1 (100.00%)
+    Range 2(   3.503mA  -     3.503mA ):         0 (  0.00%)
+    Range 3(   3.503mA  -     3.503mA ):         0 (  0.00%)
+    Range 4(   3.503mA  -     3.503mA ):         0 (  0.00%)
+    Range 5(   3.503mA  -     3.503mA ):         0 (  0.00%)
+    Range 6(   3.503mA  -     3.503mA ):         0 (  0.00%)
+    Range 7(   3.503mA  -     3.503mA ):         0 (  0.00%)
+    Range 8(   3.503mA  -     3.503mA ):         0 (  0.00%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/vc.gif
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=634.16MB/7103.36MB/3449.59MB)
+
+
+Begin Power Gate I/Idsat Report Generation
+  No data found.
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=634.16MB/7103.36MB/3449.59MB)
+
+
+Begin Power Gate Voltage Report Generation
+  No data found.
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=634.20MB/7103.36MB/3449.59MB)
+
+
+Begin Decoupling Cap Density Report Generation
+  Minimum, Average, Maximum Decoupling Cap Density: 0.000F/um^2, 0.000F/um^2, 0.000F/um^2
+    Range 1(    0.000F/um^2  -      0.000F/um^2 ):      1112 (100.00%)
+    Range 2(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 3(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 4(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 5(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 6(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 7(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 8(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VSS/dd.gif
+Ended Decoupling Cap Density Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=636.47MB/7103.36MB/3449.59MB)
+
+
+Begin Capacitance Report Generation
+	Type                  disconnected          connected             used                
+	Intrinsic-decap/filler  0.000F                0.000F                0.000F              
+	Intrinsic-standard    0.000F                0.000F                0.000F              
+	Intrinsic-macro       0.000F                0.000F                0.000F              
+	Load Cap              0.000F                1.827pF               1.827pF             
+	Grid Cap              0.000F                0.139pF               0.139pF             
+	Total Cap             0.000F                1.967pF               1.967pF             
+Ended Capacitance Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=636.49MB/7103.36MB/3449.59MB)
+
+
+Begin Voltage Across Vias and Contacts Report Generation
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=636.51MB/7103.36MB/3449.59MB)
+
+
+Begin Weak Grid Connectivity Report
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=636.53MB/7103.36MB/3449.59MB)
+
+
+Begin Grid Integrity Report Generation
+  # Missing Cell Power-Grid Views: 0
+  # Physically Disconnected Instances: 0
+  # Instances with Floating Power Pins: 0
+  # Disconnected Wire Segments: 0
+  # Weakly Connected Metal Segments: 1
+  # Dropped Voltage Sources: 0
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=636.59MB/7103.36MB/3449.59MB)
+
+
+
+Net VDD:
+
+
+Begin Preparing Database for Report Generation
+
+Circuit profile:
+                                                      Current    Voltage
+Layer Name                       Nodes   Resistors    Sources    Sources
+----- --------------------  ----------  ----------  ---------  ---------
+0     metal9                         6           4          0          1
+1     via8                           0           4          0          0
+2     metal8                        44          42          0          0
+3     via7                           0          38          0          0
+4     metal7                        38           0          0          0
+5     via6                           0          38          0          0
+6     metal6                        38           0          0          0
+7     via5                           0          38          0          0
+8     metal5                        38           0          0          0
+9     via4                           0          38          0          0
+10    metal4                        38           0          0          0
+11    via3                           0          38          0          0
+12    metal3                        38           0          0          0
+13    via2                           0          38          0          0
+14    metal2                        38           0          0          0
+15    via1                           0          38          0          0
+16    metal1                       884         865        645          0
+                            ----------  ----------  ---------  ---------
+17    Circuit total               1163        1181        645          1
+Ended Preparing Database for Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=636.65MB/7103.36MB/3449.59MB)
+
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=636.71MB/7103.36MB/3449.59MB)
+
+Begin IR Drop (Linear) Report Generation
+  Voltage: 1.1
+  Threshold: 1.089
+  Minimum, Average, Maximum IR Drop: 1.089V, 1.097V, 1.100V
+    Range 1(    1.089V  -      1.091V ):        12 (  1.03%)
+    Range 2(    1.091V  -      1.092V ):         5 (  0.43%)
+    Range 3(    1.092V  -      1.093V ):        11 (  0.95%)
+    Range 4(    1.093V  -      1.095V ):        65 (  5.59%)
+    Range 5(    1.095V  -      1.096V ):       211 ( 18.16%)
+    Range 6(    1.096V  -      1.097V ):       481 ( 41.39%)
+    Range 7(    1.097V  -      1.099V ):       311 ( 26.76%)
+    Range 8(    1.099V  -      1.100V ):        66 (  5.68%)
+    Layer with maximum IR Drop:  metal1
+      metal9: 0.0025743 [1.0974 - 1.1]
+      metal8: 0.0024993 [1.0972 - 1.0997]
+      metal7: 0.0024168 [1.0971 - 1.0995]
+      metal6: 0.002481 [1.097 - 1.0995]
+      metal5: 0.0025362 [1.097 - 1.0995]
+      metal4: 0.0025911 [1.0969 - 1.0995]
+      metal3: 0.0026447 [1.0969 - 1.0995]
+      metal2: 0.002694 [1.0968 - 1.0995]
+      metal1: 0.010157 [1.0893 - 1.0995]
+  Worst case interval: 199
+  IR Report: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/VDD.main.rpt
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/ir_linear.gif
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=675.23MB/7103.36MB/3449.59MB)
+
+
+Begin IR Drop (Limit) Report Generation
+  Voltage: 1.1
+  Threshold: 1.089
+  Minimum, Average, Maximum IR Drop: 1.089V, 1.097V, 1.100V
+    Range 1(    1.089V  -      1.089V ):         0 (  0.00%)
+    Range 2(    1.089V  -      1.090V ):         7 (  0.60%)
+    Range 3(    1.090V  -      1.091V ):         5 (  0.43%)
+    Range 4(    1.091V  -      1.092V ):         5 (  0.43%)
+    Range 5(    1.092V  -      1.093V ):         2 (  0.17%)
+    Range 6(    1.093V  -      1.094V ):        14 (  1.20%)
+    Range 7(    1.094V  -      1.095V ):        46 (  3.96%)
+    Range 8(    1.095V  -      1.100V ):      1083 ( 93.20%)
+    Layer with maximum IR Drop:  metal1
+      metal9: 0.0025743 [1.0974 - 1.1]
+      metal8: 0.0024993 [1.0972 - 1.0997]
+      metal7: 0.0024168 [1.0971 - 1.0995]
+      metal6: 0.002481 [1.097 - 1.0995]
+      metal5: 0.0025362 [1.097 - 1.0995]
+      metal4: 0.0025911 [1.0969 - 1.0995]
+      metal3: 0.0026447 [1.0969 - 1.0995]
+      metal2: 0.002694 [1.0968 - 1.0995]
+      metal1: 0.010157 [1.0893 - 1.0995]
+  Worst case interval: 199
+  IR Report: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/VDD.main.rpt
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/ir_limit.gif
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=677.58MB/7103.36MB/3449.59MB)
+
+
+Begin Tap Current Report Generation
+  Minimum, Average, Maximum Tap Current: 1.256uA, 11.145uA, 0.173mA
+  Total Current: 7.188mA
+    Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):         6 (  0.93%)
+    Range 3(  10.000uA  -   100.000uA ):       176 ( 27.29%)
+    Range 4(   1.000uA  -    10.000uA ):       463 ( 71.78%)
+    Range 5( 100.000nA  -     1.000uA ):         0 (  0.00%)
+    Range 6(  10.000nA  -   100.000nA ):         0 (  0.00%)
+    Range 7(   1.000nA  -    10.000nA ):         0 (  0.00%)
+    Range 8(    0.000A  -     1.000nA ):         0 (  0.00%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/tc.gif
+Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=677.59MB/7103.36MB/3449.59MB)
+
+
+Begin Instance Based IR Drop Report Generation
+  Minimum, Average, Maximum Instance Based IR Drop: 1.089V, 1.096V, 1.098V
+    Range 1(    1.089V  -      1.089V ):         0 (  0.00%)
+    Range 2(    1.089V  -      1.090V ):         6 (  0.93%)
+    Range 3(    1.090V  -      1.091V ):         4 (  0.62%)
+    Range 4(    1.091V  -      1.092V ):         4 (  0.62%)
+    Range 5(    1.092V  -      1.093V ):         2 (  0.31%)
+    Range 6(    1.093V  -      1.094V ):        11 (  1.71%)
+    Range 7(    1.094V  -      1.094V ):        40 (  6.20%)
+    Range 8(    1.094V  -      1.100V ):       578 ( 89.61%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/iv.gif
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=677.85MB/7103.36MB/3449.59MB)
+
+
+Begin Effective Instance Voltage Report Generation
+
+ Worst EIV:
+  Minimum, Average, Maximum Effective Instance Voltage: 1.074V, 1.093V, 1.097V
+    Range 1(    1.074V  -      1.077V ):         3 (  0.45%)
+    Range 2(    1.077V  -      1.080V ):         2 (  0.30%)
+    Range 3(    1.080V  -      1.083V ):         4 (  0.60%)
+    Range 4(    1.083V  -      1.086V ):        18 (  2.70%)
+    Range 5(    1.086V  -      1.089V ):        23 (  3.45%)
+    Range 6(    1.089V  -      1.092V ):        58 (  8.71%)
+    Range 7(    1.092V  -      1.095V ):       356 ( 53.45%)
+    Range 8(    1.095V  -      1.098V ):       202 ( 30.33%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD_VSS.worst_eiv.gif
+  GIF Limit plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD_VSS.worst_limit_eiv.gif
+  **** Note: Histogram and gif file are generated based on window-based EIV results.
+Ended Effective Instance Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.72MB/7103.36MB/3449.59MB)
+
+
+Begin Voltage Source Current Report Generation
+  Minimum, Average, Maximum Voltage Source Current: -2.660mA, -2.660mA, -2.660mA
+  Total Current: -2.660mA
+    Range 1(  -2.660mA  -    -2.659mA ):         1 (100.00%)
+    Range 2(  -2.660mA  -    -2.660mA ):         0 (  0.00%)
+    Range 3(  -2.660mA  -    -2.660mA ):         0 (  0.00%)
+    Range 4(  -2.660mA  -    -2.660mA ):         0 (  0.00%)
+    Range 5(  -2.660mA  -    -2.660mA ):         0 (  0.00%)
+    Range 6(  -2.660mA  -    -2.660mA ):         0 (  0.00%)
+    Range 7(  -2.660mA  -    -2.660mA ):         0 (  0.00%)
+    Range 8(  -2.660mA  -    -2.660mA ):         0 (  0.00%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/vc.gif
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+
+Begin Power Gate I/Idsat Report Generation
+  No data found.
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+
+Begin Power Gate Voltage Report Generation
+  No data found.
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+
+Begin Decoupling Cap Density Report Generation
+  Minimum, Average, Maximum Decoupling Cap Density: 0.000F/um^2, 0.000F/um^2, 0.000F/um^2
+    Range 1(    0.000F/um^2  -      0.000F/um^2 ):      1162 (100.00%)
+    Range 2(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 3(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 4(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 5(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 6(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 7(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+    Range 8(    0.000F/um^2  -      0.000F/um^2 ):         0 (  0.00%)
+  GIF plot: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1/Reports/VDD/dd.gif
+Ended Decoupling Cap Density Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+
+Begin Capacitance Report Generation
+	Type                  disconnected          connected             used                
+	Intrinsic-decap/filler  0.000F                0.000F                0.000F              
+	Intrinsic-standard    0.000F                0.000F                0.000F              
+	Intrinsic-macro       0.000F                0.000F                0.000F              
+	Load Cap              0.000F                1.827pF               1.827pF             
+	Grid Cap              0.000F                0.127pF               0.127pF             
+	Total Cap             0.000F                1.954pF               1.954pF             
+Ended Capacitance Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+
+Begin Voltage Across Vias and Contacts Report Generation
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+
+Begin Weak Grid Connectivity Report
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+
+Begin Grid Integrity Report Generation
+  # Missing Cell Power-Grid Views: 0
+  # Physically Disconnected Instances: 0
+  # Instances with Floating Power Pins: 0
+  # Disconnected Wire Segments: 0
+  # Weakly Connected Metal Segments: 1
+  # Dropped Voltage Sources: 0
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=693.74MB/7103.36MB/3449.59MB)
+
+Ended Report Generation: (cpu=0:00:08, real=0:00:08, mem(process/total/peak)=693.73MB/7103.36MB/3449.59MB)
+
+
+Rail Analysis Statistics:
+Warning messages:      1
+Error messages:        0
+
+Rail Analysis completed successfully.
+
+Finished Rail Analysis at 02:54:29 12/28/2026 (cpu=0:00:13, real=0:00:23, peak mem=3014.87MB)
+Current Voltus IC Power Integrity Solution resource usage: (total cpu=0:00:55, real=0:01:06, mem=3014.87MB)
+@file 109: set created {}
+@file 110: foreach state [glob -nocomplain -types d -directory $RAIL_DIR CORE_*] {
+    if {$state ni $previous} { lappend created $state }
+}
+@file 113: if {[llength $created] == 1 && [file isdirectory [lindex $created 0]/Reports]} {
+@file 114: set fd [open $marker w]
+@file 115: puts $fd [file tail [lindex $created 0]]
+@file 116: close $fd
+@file 117: puts "INFO: $mode rail state: [lindex $created 0]"
+INFO: dynamic rail state: /home/d.zavarnitsyn/digital_flow_2026/lab5/run/processing_unit_ng45/voltus.dynamic/reports/dynamic_rail/CORE_25C_dynamic_1
+@file 118: }
+#@ End verbose source /home/d.zavarnitsyn/digital_flow_2026/lab5/flow_scripts/voltus_analysis.tcl
+@file 3: if {$::env(ENV_BATCH)} {
+@file 3: exit 
+
+--------------------------------------------------------------------------------
+Exiting Voltus IC Power Integrity Solution on Mon Dec 28 02:54:29 2026
+  Total CPU time:     0:01:02
+  Total real time:    0:01:06
+  Peak memory (main): 3449.59MB
+

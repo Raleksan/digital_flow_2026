@@ -1,0 +1,27 @@
+{
+    "nets": {
+        "VSS": {
+            "name": "VSS",
+            "output_path": "\/home\/d.zavarnitsyn\/digital_flow_2026\/lab5\/run\/processing_unit_ng45\/voltus.dynamic\/reports\/dynamic_rail\/CORE_25C_dynamic_1\/VSS",
+            "nominal_voltage": "0"
+        }
+    },
+    "cellview_file": ".\/work\/VSS.cell.views",
+    "temporary_directory": "\/tmp\/ssv_tmpdir_3001_tQOiny",
+    "pgdb_path": ".\/work\/",
+    "use_def_pins": "true",
+    "sfedb_path": ".\/work\/SFEDB",
+    "thread_num": "1",
+    "cell_lib_path": "\/home\/d.zavarnitsyn\/digital_flow_2026\/lab5\/run\/processing_unit_ng45\/voltus.pgv\/out\/pgv\/tech_pgv\/techonly.cl",
+    "temperature": "25",
+    "accuracy_mode": "xd",
+    "extraction_backend": "zx",
+    "unified_power_switch_flow": {
+        "enable": "true",
+        "net_meta_file": ".\/work\/net_meta.json"
+    },
+    "disallow_tolerance": "false",
+    "disallow_via_tolerance": "true",
+    "tolerance_variated_side": "2",
+    "tolerance_fixed_side": "1"
+}
