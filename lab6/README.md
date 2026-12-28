@@ -1,5 +1,23 @@
 # Лабораторная работа №6. Post-layout моделирование с учётом задержек
 
+## Решение для processing_unit на IHP SG13G2
+
+Задание из [раздела 6](#6-лабораторное-задание) использует [результаты трассировки lab4](../lab4/results/innovus_impl/out) и [общий тест](data/processing_unit/processing_unit_tb.sv). Сценарий и расчёт ожидаемого перехода приведены в [REPORT.md](REPORT.md). Повторный синтез и трассировка не требуются.
+
+Из каталога `lab6` на сервере с GNU Make, Python 3 и Xcelium достаточно выполнить `make lab6`. Сначала сверяются экземпляры netlist и SDF, затем выполняются три консольных запуска. Сводка записывается в `run/comparison.md`. Отдельная проверка файлов без Cadence доступна по `make check`.
+
+| Режим | SimVision | Консоль |
+|---|---|---|
+| RTL | `make sim_rtl` | `make sim_rtl_no_gui` |
+| Netlist без SDF | `make sim_netlist_no_sdf` | `make sim_netlist_no_sdf_no_gui` |
+| Netlist с SDF | `make sim_netlist` | `make sim_netlist_no_gui` |
+
+В каждом каталоге `run/<цель>/` сохраняются журнал `logs/xrun.log`, осциллограмма `waves.vcd`, отсчёты `samples.csv` и измерение `transition.csv`. Для режима с SDF дополнительно проверяется `sdf.log`. Повторение одной цели обновляет её результаты. Сводку можно пересобрать по `make compare`.
+
+В SimVision загрузите [signals.svwf](data/processing_unit/signals.svwf), выполните тест до `$stop` и сравните фронт `clk` на 105 нс с переходом `result[6]`. Для двух вентильных моделей доступен [register.svwf](data/processing_unit/register.svwf) с внутренними сигналами триггера. После завершения трёх GUI-сеансов выполните `make compare GUI_RUNS=1`. Снимки осциллограмм сохраните отдельно.
+
+Оба вентильных запуска используют одну выборку моделей IHP в `run/sg13g2_used.v`. Скрипт оставляет определения задействованных ячеек с исходными блоками `specify` и все UDP. Файлы PDK не меняются. Примеры со счётчиком ниже относятся к исходному учебному [Makefile.demo](Makefile.demo).
+
 ## Цель работы
 
 Проверить в Xcelium, как проект после размещения и трассировки выполняет сценарий из ЛР №1, и измерить в SimVision время появления сигнала на выходе.

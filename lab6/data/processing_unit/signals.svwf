@@ -1,0 +1,13 @@
+# SimVision, common signals for RTL and both post-route simulations.
+waveform add -signals {
+    {processing_unit_tb.clk}
+    {processing_unit_tb.rst_n}
+    {processing_unit_tb.valid_in}
+    {processing_unit_tb.operation[1:0]}
+    {processing_unit_tb.data_a[15:0]}
+    {processing_unit_tb.data_b[15:0]}
+    {processing_unit_tb.valid_out}
+    {processing_unit_tb.result[31:0]}
+    {processing_unit_tb.result[6]}
+}
+waveform xview limits 96000ps 108000ps

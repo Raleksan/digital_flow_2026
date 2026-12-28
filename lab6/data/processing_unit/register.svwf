@@ -1,0 +1,10 @@
+# Additional signals for the two gate-level runs only.
+waveform add -signals {
+    {processing_unit_tb.clk}
+    {processing_unit_tb.dut.\result_reg[6] .CLK}
+    {processing_unit_tb.dut.\result_reg[6] .D}
+    {processing_unit_tb.dut.\result_reg[6] .Q}
+    {processing_unit_tb.dut.\result_reg[6] .notifier}
+    {processing_unit_tb.result[6]}
+}
+waveform xview limits 104800ps 105900ps
